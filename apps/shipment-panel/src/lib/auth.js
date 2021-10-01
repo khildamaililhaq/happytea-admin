@@ -1,0 +1,27 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+const { reducer, actions } = createSlice({
+  name: 'auth',
+  initialState: {
+    boot: false,
+    hydrated: true,
+    isLoggedIn: false,
+    user: {},
+    isLoading: false,
+  },
+  reducers: {
+    logInAction: (state, { payload }) => ({
+      ...state,
+      isLoggedIn: true,
+      user: payload,
+    }),
+    logOutAction: (state) => ({ ...state, isLoggedIn: false }),
+    loadingAction: (state, { payload }) => ({ ...state, isLoading: payload }),
+    bootAction: (state) => ({ ...state, boot: true }),
+  },
+})
+
+const { logInAction, logOutAction, bootAction } = actions
+export { logInAction, logOutAction, bootAction }
+
+export default reducer
