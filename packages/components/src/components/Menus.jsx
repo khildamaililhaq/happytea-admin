@@ -8,11 +8,11 @@ import {
   AccordionSummary,
   AccordionDetails,
   Typography,
+  alpha,
 } from '@mui/material'
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
-import { alpha } from '@material-ui/core/styles'
 import clsx from 'clsx'
 
 const sx = {

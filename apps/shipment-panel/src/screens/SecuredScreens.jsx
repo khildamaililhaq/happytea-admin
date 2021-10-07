@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { Switch, Route } from 'react-router-dom'
+import { Switch, Route, Redirect } from 'react-router-dom'
 import Layout from '@layouts/Main'
 import path from '@config/path'
 import Dashboard from '@screens/Dashboard'
@@ -9,14 +9,15 @@ import MasterDataAddress from '@screens/MasterData/Address'
 import MasterDataCheckpoint from '@screens/MasterData/Checkpoint'
 import MasterDataCostRate from '@screens/MasterData/CostRate'
 import MasterDataDriver from '@screens/MasterData/Driver'
-import MasterDataGarage from '@screens/MasterData/Garage'
-import MasterDataPayload from '@screens/MasterData/Payload'
+import MasterDataGarage from '@screens/MasterData/Garage/Garage'
+import MasterDataPayload from '@screens/MasterData/Payload/Payload'
 import MasterDataRoleAccess from '@screens/MasterData/RoleAccess'
-import MasterDataRoute from '@screens/MasterData/Route'
+import MasterDataRouteTrip from '@screens/MasterData/RouteTrip'
 import MasterDataTruck from '@screens/MasterData/Truck'
 import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 
-import NoContent from './NoContent'
+import NoContent from '@screens/NoContent'
+import NotFound from '@screens/NotFound'
 
 function SecuredScreens() {
   return (
@@ -26,7 +27,7 @@ function SecuredScreens() {
         {/*  */}
         <Route component={MasterDataTruck} path={path.masterTruck} />
         <Route component={MasterDataDriver} path={path.masterDriver} />
-        <Route component={MasterDataRoute} path={path.masterRoute} />
+        <Route component={MasterDataRouteTrip} path={path.masterRouteTrip} />
         <Route component={MasterDataCostRate} path={path.masterCostRate} />
         <Route component={MasterDataGarage} path={path.masterGarage} />
         <Route component={MasterDataCheckpoint} path={path.masterCheckpoint} />
@@ -50,6 +51,12 @@ function SecuredScreens() {
         <Route component={NoContent} path={path.reportShipping} />
         <Route component={NoContent} path={path.reportFieldOfficer} />
         <Route component={NoContent} path={path.reportCoordinator} />
+        {/*  */}
+        <Route component={NotFound} path={path.secureError404} />
+        {/*  */}
+        <Route path="*">
+          <Redirect to={path.secureError404} />
+        </Route>
       </Switch>
     </Layout>
   )
