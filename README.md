@@ -30,6 +30,13 @@ Sanlog Front End Mono Repo
   - run `npm install -g npm`
   - run `npm install`
 
+## Environment
+
+```
+  REACT_APP_MAPBOX_API_ACCESS_TOKEN=
+  REACT_APP_SENTRY_DSN=
+```
+
 ## Command
 
 ```sh

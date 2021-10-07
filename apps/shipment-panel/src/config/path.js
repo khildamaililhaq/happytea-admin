@@ -9,9 +9,25 @@ const path = {
   // secured
   dashboard: '/s/dashboard',
   monitoring: '/s/monitoring',
-  master_data: '/s/master_data',
-  report: '/s/report',
+  masterTruck: '/s/master/truck',
+  masterDriver: '/s/master/driver',
+  masterRoute: '/s/master/route',
+  masterCostRate: '/s/master/cost-rate',
+  masterGarage: '/s/master/garage',
+  masterCheckpoint: '/s/master/checkpoint',
+  masterAddress: '/s/master/address',
+  masterPayload: '/s/master/payload',
+  masterRoleAccess: '/s/master/role-access',
+  masterUserAccount: '/s/master/user-account',
+  order: '/s/order',
+  queue: '/s/queue',
+  monitoringOverview: '/s/monitoring/overview',
+  monitoringVehicleRoute: '/s/monitoring/vehicle-route',
+  monitoringTrip: '/s/monitoring/trip',
   shipment: '/s/shipment',
+  reportShipping: '/s/report/shipping',
+  reportFieldOfficer: '/s/report/field-officer',
+  reportCoordinator: '/s/report/coordinator',
 }
 
 export default path
