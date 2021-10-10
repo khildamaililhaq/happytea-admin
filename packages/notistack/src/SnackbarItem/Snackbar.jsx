@@ -52,9 +52,7 @@ const Snackbar = forwardRef((props, ref) => {
 
   const handleResume = useCallback(() => {
     if (autoHideDuration != null) {
-      setAutoHideTimer(
-        resumeHideDuration != null ? resumeHideDuration : autoHideDuration * 0.5
-      )
+      setAutoHideTimer(resumeHideDuration != null ? resumeHideDuration : autoHideDuration * 0.5)
     }
   }, [autoHideDuration, resumeHideDuration, setAutoHideTimer])
 
@@ -93,16 +91,8 @@ const Snackbar = forwardRef((props, ref) => {
   }, [disableWindowBlurListener, handleResume, open])
 
   return (
-    <ClickAwayListener
-      onClickAway={handleClickAway}
-      {...ClickAwayListenerProps}
-    >
-      <div
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        ref={ref}
-        {...other}
-      >
+    <ClickAwayListener onClickAway={handleClickAway} {...ClickAwayListenerProps}>
+      <div onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} ref={ref} {...other}>
         {children}
       </div>
     </ClickAwayListener>

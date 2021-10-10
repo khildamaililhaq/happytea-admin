@@ -1,12 +1,6 @@
 import { Stack, Paper } from '@mui/material'
 import { Sanlog as SanlogIcon } from '@sanlog/icons'
-import {
-  Menus,
-  SvgImage,
-  ProfileMenu,
-  Content,
-  NotificationPanel,
-} from '@sanlog/components'
+import { Menus, SvgImage, ProfileMenu, Content, NotificationPanel } from '@sanlog/components'
 import menus from '@config/menus'
 import { ReactComponent as BellsIcon } from '@assets/bells_icon.svg'
 
@@ -59,9 +53,7 @@ function Layout(props) {
             </Stack>
             <Stack sx={sx.bar_right_content} direction="row" spacing={1}>
               <NotificationPanel
-                icon={
-                  <SvgImage sx={{ width: 33, height: 33 }} icon={BellsIcon} />
-                }
+                icon={<SvgImage sx={{ width: 33, height: 33 }} icon={BellsIcon} />}
               />
               <ProfileMenu />
             </Stack>

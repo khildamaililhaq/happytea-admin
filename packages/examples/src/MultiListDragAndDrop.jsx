@@ -119,20 +119,13 @@ function QuoteApp() {
                   {...provided.droppableProps}
                 >
                   {el.map((item, index) => (
-                    <Draggable
-                      key={item.id}
-                      draggableId={item.id}
-                      index={index}
-                    >
+                    <Draggable key={item.id} draggableId={item.id} index={index}>
                       {(dprovided, dsnapshot) => (
                         <Card
                           elevation={0}
                           ref={dprovided.innerRef}
                           {...dprovided.draggableProps}
-                          style={getItemStyle(
-                            dsnapshot.isDragging,
-                            dprovided.draggableProps.style
-                          )}
+                          style={getItemStyle(dsnapshot.isDragging, dprovided.draggableProps.style)}
                         >
                           <Box
                             sx={{
@@ -150,9 +143,7 @@ function QuoteApp() {
                               onClick={() => {
                                 const newState = [...state]
                                 newState[ind].splice(index, 1)
-                                setState(
-                                  newState.filter((group) => group.length)
-                                )
+                                setState(newState.filter((group) => group.length))
                               }}
                             >
                               <DeleteIcon />

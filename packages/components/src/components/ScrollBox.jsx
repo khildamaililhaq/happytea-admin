@@ -6,9 +6,7 @@ const ScrollBox = forwardRef((props, ref) => {
   const [randomClassName, setRandomClassName] = useState()
 
   useEffect(() => {
-    setRandomClassName(
-      `Scrollbox-root Scrollbox-${Math.round(Math.random() * 1e5)}`
-    )
+    setRandomClassName(`Scrollbox-root Scrollbox-${Math.round(Math.random() * 1e5)}`)
   }, [])
 
   return (

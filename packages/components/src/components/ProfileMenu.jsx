@@ -62,12 +62,7 @@ export default function ProfileMenu() {
   return (
     <Fragment>
       <ClickAwayListener onClickAway={close}>
-        <IconButton
-          color="primary"
-          size="small"
-          onClick={open}
-          sx={sx.icon_button}
-        >
+        <IconButton color="primary" size="small" onClick={open} sx={sx.icon_button}>
           <Avatar>SA</Avatar>
         </IconButton>
       </ClickAwayListener>

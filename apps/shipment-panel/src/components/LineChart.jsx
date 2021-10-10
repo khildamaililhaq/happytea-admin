@@ -1,18 +1,8 @@
 /* eslint-disable indent */
-/* eslint-disable no-unused-vars */
 
-import {
-  Box,
-  Button,
-  Divider,
-  Grid,
-  Paper,
-  Stack,
-  Typography,
-  Grow,
-} from '@mui/material'
+import { Box, Button, Divider, Grid, Paper, Stack, Typography, Grow } from '@mui/material'
 import { useMemo, useRef, useEffect, memo } from 'react'
-import useToggle from '@lib/hooks/useToggle'
+import { useToggle } from '@sanlog/hooks'
 import {
   ArcElement,
   BarController,
@@ -33,7 +23,6 @@ import {
   Tooltip,
 } from 'chart.js'
 import dayjs from 'dayjs'
-import { BeatLoader } from 'react-spinners'
 
 import { ShowChart, Equalizer } from '@mui/icons-material'
 
@@ -98,7 +87,7 @@ function ChartCard(props) {
           scales: {
             y: {
               ticks: {
-                callback: (val, index) => `Rp. ${val}`,
+                callback: (val) => `Rp. ${val}`,
               },
             },
             // yAxis: {

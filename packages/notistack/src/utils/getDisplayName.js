@@ -7,16 +7,12 @@ const getFunctionName = (fn) => {
 }
 
 const getFunctionComponentName = (Component, fallback = '') =>
-  Component.displayName ||
-  Component.name ||
-  getFunctionName(Component) ||
-  fallback
+  Component.displayName || Component.name || getFunctionName(Component) || fallback
 
 const getWrappedName = (outerType, innerType, wrapperName) => {
   const functionName = getFunctionComponentName(innerType)
   return (
-    outerType.displayName ||
-    (functionName !== '' ? `${wrapperName}(${functionName})` : wrapperName)
+    outerType.displayName || (functionName !== '' ? `${wrapperName}(${functionName})` : wrapperName)
   )
 }
 

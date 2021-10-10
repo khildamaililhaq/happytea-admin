@@ -1,11 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useState, forwardRef, Component } from 'react'
 import { Box } from '@mui/material'
-import MapGL, {
-  Marker,
-  NavigationControl,
-  FullscreenControl,
-} from 'react-map-gl'
+import MapGL, { Marker, NavigationControl, FullscreenControl } from 'react-map-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import mapboxgl from 'mapbox-gl' // eslint-disable-line
 import { SvgImage } from '@sanlog/components'
@@ -46,12 +42,7 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
     >
       <FullscreenControl style={fullscreenControlStyle} />
       <NavigationControl style={navControlStyle} />
-      <Marker
-        latitude={-6.905977}
-        longitude={107.613144}
-        offsetLeft={-20}
-        offsetTop={-10}
-      >
+      <Marker latitude={-6.905977} longitude={107.613144} offsetLeft={-20} offsetTop={-10}>
         <SvgImage
           icon={PointerSVG}
           sx={{
@@ -99,11 +90,7 @@ function MapViewer({ mapboxApiAccessToken, ...props }) {
 
   return (
     <Box sx={mapViewerWrapperSX}>
-      <Box
-        component={Mgl}
-        mapboxApiAccessToken={mapboxApiAccessToken}
-        {...props}
-      />
+      <Box component={Mgl} mapboxApiAccessToken={mapboxApiAccessToken} {...props} />
     </Box>
   )
 }

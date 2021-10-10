@@ -1,18 +1,6 @@
 /* eslint-disable indent */
-/* eslint-disable no-unused-vars */
-
-import {
-  Box,
-  Button,
-  Divider,
-  Grid,
-  Paper,
-  Stack,
-  Typography,
-  Grow,
-} from '@mui/material'
+import { Box, Divider, Grid, Paper, Stack, Typography, Grow } from '@mui/material'
 import { useMemo, useRef, useEffect, memo } from 'react'
-import useToggle from '@lib/hooks/useToggle'
 import {
   ArcElement,
   BarController,
@@ -34,9 +22,6 @@ import {
   DoughnutController,
 } from 'chart.js'
 import dayjs from 'dayjs'
-import { BeatLoader } from 'react-spinners'
-
-import { ShowChart, Equalizer } from '@mui/icons-material'
 
 Chart.register(
   ArcElement,
@@ -62,7 +47,6 @@ function ChartCard(props) {
   const { data, title, isLoading } = props
   const ctxRef = useRef(null)
   const chartRef = useRef(null)
-  const [isLine, toggleIsLine] = useToggle(true)
 
   const formatedData = useMemo(() => {
     return data && data.length > 0
@@ -122,7 +106,7 @@ function ChartCard(props) {
         plugins: [
           {
             id: 'text',
-            beforeDraw(chart, a, b) {
+            beforeDraw(chart) {
               const { width } = chart
               const { height } = chart
               const { ctx } = chart
@@ -133,9 +117,7 @@ function ChartCard(props) {
               ctx.textBaseline = 'middle'
 
               const text = '75%'
-              const textX = Math.round(
-                (width - ctx.measureText(text).width) / 2
-              )
+              const textX = Math.round((width - ctx.measureText(text).width) / 2)
               const textY = height / 2
 
               ctx.fillText(text, textX, textY)
@@ -151,7 +133,7 @@ function ChartCard(props) {
       }
       chartRef.current = null
     }
-  }, [title, isLine, formatedData])
+  }, [title, formatedData])
 
   return (
     <Grid item xs={12} md={6}>

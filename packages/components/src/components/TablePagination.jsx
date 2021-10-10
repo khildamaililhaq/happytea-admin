@@ -1,9 +1,9 @@
 import { Pagination } from '@mui/material'
 import { memo } from 'react'
-import useQueryString from '@lib/hooks/useQueryString'
+import { useQueryString } from '@sanlog/hooks'
 
 function TablePagination(props) {
-  const { totalPage, currentPage } = props
+  const { totalPage, currentPage, disabled = false } = props
   const { setPage } = useQueryString()
   const sx = {
     '& .MuiPaginationItem-root': {
@@ -21,6 +21,7 @@ function TablePagination(props) {
       shape="rounded"
       sx={sx}
       onChange={(e, page) => setPage(`${page}`)}
+      disabled={disabled}
     />
   )
 }

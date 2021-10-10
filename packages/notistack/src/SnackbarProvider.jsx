@@ -63,10 +63,7 @@ class SnackbarProvider extends Component {
     }
 
     this.setState((state) => {
-      if (
-        (preventDuplicate === undefined && this.props.preventDuplicate) ||
-        preventDuplicate
-      ) {
+      if ((preventDuplicate === undefined && this.props.preventDuplicate) || preventDuplicate) {
         const compareFunction = (item) =>
           hasSpecifiedKey ? item.key === key : item.message === message
 
@@ -143,8 +140,7 @@ class SnackbarProvider extends Component {
         }
 
         if (item.onClose) item.onClose(null, REASONS.MAXSNACK, item.key)
-        if (this.props.onClose)
-          this.props.onClose(null, REASONS.MAXSNACK, item.key)
+        if (this.props.onClose) this.props.onClose(null, REASONS.MAXSNACK, item.key)
 
         return {
           ...item,
@@ -167,9 +163,7 @@ class SnackbarProvider extends Component {
     }
 
     this.setState(({ snacks }) => ({
-      snacks: snacks.map((item) =>
-        item.key === key ? { ...item, entered: true } : { ...item }
-      ),
+      snacks: snacks.map((item) => (item.key === key ? { ...item, entered: true } : { ...item })),
     }))
   }
 
@@ -192,9 +186,7 @@ class SnackbarProvider extends Component {
           return { ...item }
         }
 
-        return item.entered
-          ? { ...item, open: false }
-          : { ...item, requestClose: true }
+        return item.entered ? { ...item, open: false } : { ...item, requestClose: true }
       }),
       queue: queue.filter((item) => item.key !== key),
     }))
@@ -288,14 +280,8 @@ class SnackbarProvider extends Component {
               hideIconVariant={hideIconVariant}
               classes={omitContainerKeys(classes)}
               onClose={this.handleCloseSnack}
-              onExited={createChainedFunction([
-                this.handleExitedSnack,
-                this.props.onExited,
-              ])}
-              onEntered={createChainedFunction([
-                this.handleEnteredSnack,
-                this.props.onEntered,
-              ])}
+              onExited={createChainedFunction([this.handleExitedSnack, this.props.onExited])}
+              onEntered={createChainedFunction([this.handleEnteredSnack, this.props.onEntered])}
             />
           ))}
         </SnackbarContainer>

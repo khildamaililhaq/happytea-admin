@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useCallback, useRef } from 'react'
 
-const useEnhancedEffect =
-  typeof window !== 'undefined' ? useLayoutEffect : useEffect
+const useEnhancedEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 export default function useEventCallback(fn) {
   const ref = useRef(fn)

@@ -46,12 +46,14 @@ rules:
     - 1
     - 2
     - SwitchCase: 1
+      ignoredNodes:
+        - TemplateLiteral
   no-tabs:
     - error
     - allowIndentationTabs: true
   max-len:
     - error
-    - code: 90
+    - code: 100
       tabWidth: 2
       ignoreUrls: true
   comma-dangle:

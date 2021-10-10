@@ -1,8 +1,9 @@
 import { memo } from 'react'
 import { Switch, Route, Redirect } from 'react-router-dom'
+import loadable from '@loadable/component'
 import Layout from '@layouts/Main'
 import path from '@config/path'
-import Dashboard from '@screens/Dashboard'
+import feature from '@config/feature'
 import Order from '@screens/Order'
 
 import MasterDataAddress from '@screens/MasterData/Address'
@@ -19,27 +20,35 @@ import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
 
+const Dashboard = loadable(() => import('@screens/Dashboard'))
+
 function SecuredScreens() {
   return (
     <Layout>
       <Switch>
         <Route component={Dashboard} path={path.dashboard} />
         {/*  */}
-        <Route component={MasterDataTruck} path={path.masterTruck} />
-        <Route component={MasterDataDriver} path={path.masterDriver} />
-        <Route component={MasterDataRouteTrip} path={path.masterRouteTrip} />
+        <Route
+          component={feature.masterDataTruck ? MasterDataTruck : NoContent}
+          path={path.masterTruck}
+        />
+        <Route
+          component={feature.masterDataDriver ? MasterDataDriver : NoContent}
+          path={path.masterDriver}
+        />
+        <Route
+          component={feature.masterDataRouteTrip ? MasterDataRouteTrip : NoContent}
+          path={path.masterRouteTrip}
+        />
         <Route component={MasterDataCostRate} path={path.masterCostRate} />
         <Route component={MasterDataGarage} path={path.masterGarage} />
         <Route component={MasterDataCheckpoint} path={path.masterCheckpoint} />
         <Route component={MasterDataAddress} path={path.masterAddress} />
         <Route component={MasterDataPayload} path={path.masterPayload} />
         <Route component={MasterDataRoleAccess} path={path.masterRoleAccess} />
-        <Route
-          component={MasterDataUserAccount}
-          path={path.masterUserAccount}
-        />
+        <Route component={MasterDataUserAccount} path={path.masterUserAccount} />
         {/*  */}
-        <Route component={Order} path={path.order} />
+        <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />
         {/*  */}
         <Route component={NoContent} path={path.monitoringOverview} />

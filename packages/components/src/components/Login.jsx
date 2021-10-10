@@ -79,12 +79,7 @@ export default function SignInSide() {
             <Typography component="h1" variant="h5">
               Login to explore more about sanlog
             </Typography>
-            <Box
-              component="form"
-              noValidate
-              onSubmit={handleSubmit}
-              sx={{ mt: 1 }}
-            >
+            <Box component="form" noValidate onSubmit={handleSubmit} sx={{ mt: 1 }}>
               <TextField
                 margin="normal"
                 required

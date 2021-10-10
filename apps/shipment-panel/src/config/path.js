@@ -1,3 +1,4 @@
+const secured_root = '/s/'
 const path = {
   // root
   root: '/',
@@ -7,32 +8,33 @@ const path = {
   register: '/register',
 
   // secured
-  securedRoot: '/s/',
+  securedRoot: secured_root,
 
-  dashboard: '/s/dashboard',
-  monitoring: '/s/monitoring',
-  masterTruck: '/s/master/truck',
-  masterDriver: '/s/master/driver',
-  masterRouteTrip: '/s/master/route-trip',
-  masterCostRate: '/s/master/cost-rate',
-  masterGarage: '/s/master/garage',
-  masterCheckpoint: '/s/master/checkpoint',
-  masterAddress: '/s/master/address',
-  masterPayload: '/s/master/payload',
-  masterRoleAccess: '/s/master/role-access',
-  masterUserAccount: '/s/master/user-account',
-  order: '/s/order',
-  queue: '/s/queue',
-  monitoringOverview: '/s/monitoring/overview',
-  monitoringVehicleRoute: '/s/monitoring/vehicle-route',
-  monitoringTrip: '/s/monitoring/trip',
-  shipment: '/s/shipment',
-  reportShipping: '/s/report/shipping',
-  reportFieldOfficer: '/s/report/field-officer',
-  reportCoordinator: '/s/report/coordinator',
+  dashboard: `${secured_root}dashboard`,
+  monitoring: `${secured_root}monitoring`,
+  masterTruck: `${secured_root}master/truck`,
+  masterDriver: `${secured_root}master/driver`,
+  masterRouteTrip: `${secured_root}master/route-trip`,
+  masterCostRate: `${secured_root}master/cost-rate`,
+  masterGarage: `${secured_root}master/garage`,
+  masterCheckpoint: `${secured_root}master/checkpoint`,
+  masterAddress: `${secured_root}master/address`,
+  masterPayload: `${secured_root}master/payload`,
+  masterRoleAccess: `${secured_root}master/role-access`,
+  masterUserAccount: `${secured_root}master/user-account`,
+  order: `${secured_root}order`,
+  queue: `${secured_root}queue`,
+  monitoringOverview: `${secured_root}monitoring/overview`,
+  monitoringVehicleRoute: `${secured_root}monitoring/vehicle-route`,
+  monitoringTrip: `${secured_root}monitoring/trip`,
+  shipment: `${secured_root}shipment`,
+  reportShipping: `${secured_root}report/shipping`,
+  reportFieldOfficer: `${secured_root}report/field-officer`,
+  reportCoordinator: `${secured_root}report/coordinator`,
 
+  // Error
   error404: '/not-found',
-  secureError404: '/s/not-found',
+  secureError404: `${secured_root}not-found`,
 }
 
 export default path

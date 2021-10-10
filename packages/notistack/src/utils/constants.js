@@ -79,8 +79,7 @@ export const transformer = {
 
 export const isDefined = (value) => !!value || value === 0
 
-const numberOrNull = (numberish) =>
-  typeof numberish === 'number' || numberish === null
+const numberOrNull = (numberish) => typeof numberish === 'number' || numberish === null
 
 // @ts-ignore
 export const merge = (options, props, defaults) => (name) => {

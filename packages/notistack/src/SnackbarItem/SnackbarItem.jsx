@@ -25,10 +25,7 @@ const classes = {
 
 const StyledSnackbar = styled(Snackbar)(({ theme }) => {
   const mode = theme.palette.mode || theme.palette.type
-  const backgroundColor = emphasize(
-    theme.palette.background.default,
-    mode === 'light' ? 0.8 : 0.98
-  )
+  const backgroundColor = emphasize(theme.palette.background.default, mode === 'light' ? 0.8 : 0.98)
 
   return {
     [`&.${classes.wrappedRoot}`]: {
@@ -99,10 +96,7 @@ const SnackbarItem = ({ classes: propClasses, ...props }) => {
     []
   )
 
-  const handleClose = createChainedFunction(
-    [props.snack.onClose, props.onClose],
-    props.snack.key
-  )
+  const handleClose = createChainedFunction([props.snack.onClose, props.onClose], props.snack.key)
 
   const handleEntered = () => {
     if (props.snack.requestClose) {
@@ -206,21 +200,13 @@ const SnackbarItem = ({ classes: propClasses, ...props }) => {
   ].reduce(
     (acc, cbName) => ({
       ...acc,
-      [cbName]: createChainedFunction(
-        [props.snack[cbName], props[cbName]],
-        props.snack.key
-      ),
+      [cbName]: createChainedFunction([props.snack[cbName], props[cbName]], props.snack.key),
     }),
     {}
   )
 
   return (
-    <Collapse
-      unmountOnExit
-      timeout={175}
-      in={collapsed}
-      onExited={callbacks.onExited}
-    >
+    <Collapse unmountOnExit timeout={175} in={collapsed} onExited={callbacks.onExited}>
       <StyledSnackbar
         {...other}
         {...singleSnackProps}
@@ -244,10 +230,7 @@ const SnackbarItem = ({ classes: propClasses, ...props }) => {
           onEntering={callbacks.onEntering}
           // order matters. first callbacks.onEntered to set entered: true,
           // then handleEntered to check if there's a request for closing
-          onEntered={createChainedFunction([
-            callbacks.onEntered,
-            handleEntered,
-          ])}
+          onEntered={createChainedFunction([callbacks.onEntered, handleEntered])}
         >
           {content || (
             <SnackbarContent
@@ -262,10 +245,7 @@ const SnackbarItem = ({ classes: propClasses, ...props }) => {
                 singleClassName
               )}
             >
-              <div
-                id={ariaAttributes['aria-describedby']}
-                className={classes.message}
-              >
+              <div id={ariaAttributes['aria-describedby']} className={classes.message}>
                 {!hideIconVariant ? icon : null}
                 {snackMessage}
               </div>

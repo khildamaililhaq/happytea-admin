@@ -33,11 +33,7 @@ function TableDragAndDrop() {
       return
     }
 
-    const quotes = reorder(
-      state.quotes,
-      result.source.index,
-      result.destination.index
-    )
+    const quotes = reorder(state.quotes, result.source.index, result.destination.index)
 
     setState({ quotes })
   }
