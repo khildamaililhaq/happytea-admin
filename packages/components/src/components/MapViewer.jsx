@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { useState, forwardRef } from 'react'
+import { useState, forwardRef, Component } from 'react'
 import { Box } from '@mui/material'
 import MapGL, {
   Marker,
@@ -8,6 +8,8 @@ import MapGL, {
 } from 'react-map-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import mapboxgl from 'mapbox-gl' // eslint-disable-line
+import { SvgImage } from '@sanlog/components'
+import { ReactComponent as PointerSVG } from './Pointer.svg'
 
 // eslint-disable-next-line
 mapboxgl.workerClass = require('worker-loader!mapbox-gl/dist/mapbox-gl-csp-worker').default
@@ -50,8 +52,36 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
         offsetLeft={-20}
         offsetTop={-10}
       >
-        <div>You are here</div>
+        <SvgImage
+          icon={PointerSVG}
+          sx={{
+            height: '50px',
+            position: 'absolute',
+            left: '-25px',
+            top: '-50px',
+            // transform: 'translate(-50%. -50%)',
+          }}
+        />
+        <Box sx={{ width: '1px', height: '1px', backgroundColor: 'red' }} />
       </Marker>
+      {/* <Marker
+        latitude={-6.958229}
+        longitude={107.633382}
+        offsetLeft={-20}
+        offsetTop={-10}
+      >
+        <SvgImage
+          icon={PointerSVG}
+          sx={{
+            height: '50px',
+            position: 'absolute',
+            left: '-25px',
+            top: '-50px',
+            // transform: 'translate(-50%. -50%)',
+          }}
+        />
+        <Box sx={{ width: '1px', height: '1px', backgroundColor: 'red' }} />
+      </Marker> */}
     </MapGL>
   )
 })

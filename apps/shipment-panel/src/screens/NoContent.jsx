@@ -1,11 +1,13 @@
-import { Box, Typography } from '@mui/material'
+import { Box, Typography, Paper } from '@mui/material'
 import { Fragment } from 'react'
 
 function NoContent() {
   return (
     <Fragment>
       <Box sx={{ p: 2 }}>
-        <Typography>No Content</Typography>
+        <Paper variant="outlined" square sx={{ p: 2, textAlign: 'center' }}>
+          <Typography>No Content</Typography>
+        </Paper>
       </Box>
     </Fragment>
   )

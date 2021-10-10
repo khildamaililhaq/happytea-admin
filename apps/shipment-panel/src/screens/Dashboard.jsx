@@ -10,6 +10,8 @@ import { ReactComponent as DummyDashboardExpenses } from '@assets/dummy_dashboar
 import { ReactComponent as DummyDashboardRevenue } from '@assets/dummy_dashboard_revenue.svg'
 import { useEffect, Fragment } from 'react'
 // import Axios from 'axios'
+import LineChart from '@components/LineChart'
+import DoughnutChart from '@components/DoughnutChart'
 import env from '@config/env'
 
 function Dashboard() {
@@ -66,6 +68,32 @@ function Dashboard() {
           <Box sx={{ flex: 1 }}>
             <SvgImage icon={DummyDashboardRevenue} sx={{ width: '100%' }} />
           </Box>
+        </Stack>
+        <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
+          <DoughnutChart
+            title="Expenses"
+            isLoading={false}
+            data={[
+              { date: '2001-10-10', value: 10 },
+              { date: '2001-11-10', value: 20 },
+              { date: '2001-12-9', value: 15 },
+              { date: '2001-1-10', value: 10 },
+              { date: '2001-4-10', value: 20 },
+              { date: '2001-10-9', value: 15 },
+            ]}
+          />
+          <LineChart
+            title="Revenue"
+            isLoading={false}
+            data={[
+              { date: '2001-10-10', value: 10 },
+              { date: '2001-11-10', value: 20 },
+              { date: '2001-12-9', value: 15 },
+              { date: '2001-1-10', value: 10 },
+              { date: '2001-4-10', value: 20 },
+              { date: '2001-10-9', value: 15 },
+            ]}
+          />
         </Stack>
         <Box sx={{ p: 2 }}>
           <Typography>Dashboard</Typography>

@@ -6,17 +6,21 @@ import { CssBaseline } from '@mui/material'
 import { SnackbarProvider } from '@sanlog/notistack'
 import { Provider as ReduxProvider } from 'react-redux'
 import store from '@lib/store'
+import { QueryClientProvider } from 'react-query'
+import queryClient from '@lib/queryClient'
 
 function App() {
   return (
     <Fragment>
+      <CssBaseline />
       <ReduxProvider store={store}>
-        <CssBaseline />
-        <ThemeProvider theme={theme}>
-          <SnackbarProvider>
-            <Screens />
-          </SnackbarProvider>
-        </ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider theme={theme}>
+            <SnackbarProvider>
+              <Screens />
+            </SnackbarProvider>
+          </ThemeProvider>
+        </QueryClientProvider>
       </ReduxProvider>
     </Fragment>
   )

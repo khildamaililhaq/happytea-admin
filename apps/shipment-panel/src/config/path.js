@@ -7,11 +7,13 @@ const path = {
   register: '/register',
 
   // secured
+  securedRoot: '/s/',
+
   dashboard: '/s/dashboard',
   monitoring: '/s/monitoring',
   masterTruck: '/s/master/truck',
   masterDriver: '/s/master/driver',
-  masterRoute: '/s/master/route',
+  masterRouteTrip: '/s/master/route-trip',
   masterCostRate: '/s/master/cost-rate',
   masterGarage: '/s/master/garage',
   masterCheckpoint: '/s/master/checkpoint',
@@ -28,6 +30,9 @@ const path = {
   reportShipping: '/s/report/shipping',
   reportFieldOfficer: '/s/report/field-officer',
   reportCoordinator: '/s/report/coordinator',
+
+  error404: '/not-found',
+  secureError404: '/s/not-found',
 }
 
 export default path
