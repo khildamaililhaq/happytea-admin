@@ -5,7 +5,7 @@ const path = {
 
   // auth
   login: '/login',
-  register: '/register',
+  forgotPassword: '/forgot-password',
 
   // secured
   securedRoot: secured_root,
