@@ -43,8 +43,7 @@ function NotificationPanel(props) {
     variant: 'popper',
     popupId: 'notification-menu',
   })
-  const { hydrated, list, totalCount, unreadCount, readOneNotification } =
-    useNotification()
+  const { hydrated, list, totalCount, unreadCount, readOneNotification } = useNotification()
 
   const { pathname } = useLocation()
   const history = useHistory()
@@ -142,9 +141,7 @@ function NotificationPanel(props) {
                         }}
                         sx={{
                           '&': {
-                            backgroundColor: !item.is_read
-                              ? '#FFEAED'
-                              : '#FFFFFF',
+                            backgroundColor: !item.is_read ? '#FFEAED' : '#FFFFFF',
                           },
                         }}
                       >

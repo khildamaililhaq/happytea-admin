@@ -20,7 +20,7 @@ const sx = {
     borderRight: (theme) => `1px solid ${theme.palette.grey[200]}`,
   },
   menu_overflow: {
-    width: '250px',
+    width: '235px',
     overflowY: 'auto',
     position: 'relative',
     flex: 1,
@@ -63,10 +63,12 @@ const sx = {
       color: (theme) => theme.palette.primary.main,
     },
   },
+  accordion_title: {},
   menu_icon: {
     mr: 1,
-    width: 24,
-    height: 24,
+    width: 20,
+    height: 20,
+    mt: 0.2,
   },
 }
 
@@ -76,19 +78,10 @@ function useMenuMapper() {
     () => (menu, index) => {
       const [title, icon, paths] = menu
       return Array.isArray(paths) ? (
-        <Accordion
-          key={index}
-          sx={sx.accordion}
-          disableGutters
-          elevation={0}
-          square
-        >
-          <AccordionSummary
-            sx={sx.accordion_summary}
-            expandIcon={<ExpandMoreIcon />}
-          >
+        <Accordion key={index} sx={sx.accordion} disableGutters elevation={0} square>
+          <AccordionSummary sx={sx.accordion_summary} expandIcon={<ExpandMoreIcon />}>
             <SvgImage sx={sx.menu_icon} icon={icon} />
-            <Typography>{title}</Typography>
+            <Typography sx={sx.accordion_title}>{title}</Typography>
           </AccordionSummary>
           <AccordionDetails sx={{ p: 0 }}>
             <Stack>

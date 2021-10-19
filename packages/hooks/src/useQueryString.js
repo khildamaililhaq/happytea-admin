@@ -1,24 +1,22 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-console */
 import { useLocation, useHistory } from 'react-router-dom'
 import { useCallback, useMemo } from 'react'
 import qs from 'qs'
 
 const defaultConfig = {
   key: {
-    orderBy: 'order_by',
-    sortBy: 'sort_by',
+    order: 'order',
+    sort: 'sort',
     page: 'page',
-    perPage: 'per_page',
+    per_page: 'per_page',
     tab: 'tab',
   },
   defaultValue: {
-    perPage: '10',
-    page: '1',
+    per_page: 10,
+    page: 1,
   },
   pageReset: {
     tab: true,
-    perPage: true,
+    per_page: true,
   },
   parse: {
     ignoreQueryPrefix: true,
@@ -47,10 +45,7 @@ function useQueryString(config = {}) {
 
   const flipKey = useMemo(() => {
     const { key } = queryConfig
-    return Object.entries(key).reduce(
-      (prev, [k, v]) => ({ ...prev, [v]: k }),
-      {}
-    )
+    return Object.entries(key).reduce((prev, [k, v]) => ({ ...prev, [v]: k }), {})
   }, [queryConfig])
 
   const parse = useCallback(
@@ -86,40 +81,35 @@ function useQueryString(config = {}) {
 
   const applyQueryParams = useCallback(
     (object) => {
-      const { defaultValue, key: queryKey, alwaysVisible } = queryConfig
+      const { defaultValue, key: queryKey } = queryConfig
       const nextObject = { ...defaultValue, ...object }
       const nextString = `?${stringify(nextObject)}`
       const prevObject = { ...defaultValue, ...queryParams }
       const prevString = `?${stringify(prevObject)}`
       if (nextString !== prevString) {
-        const newParams = Object.entries(nextObject).reduce(
-          (prev, [key, val]) => {
-            return {
-              ...prev,
-              ...(defaultValue[key] === val
-                ? {}
-                : { [queryKey[key] || key]: val }),
-            }
-          },
-          {}
-        )
+        const newParams = Object.entries(nextObject).reduce((prev, [key, val]) => {
+          return {
+            ...prev,
+            ...(defaultValue[key] === val ? {} : { [queryKey[key] || key]: val }),
+          }
+        }, {})
         push(`?${stringify(newParams)}`)
       }
     },
     [stringify, push, queryParams, queryConfig]
   )
 
-  const setOrderBy = useCallback(
-    (orderBy) => {
-      const next = { ...queryParams, orderBy }
+  const setOrder = useCallback(
+    (order) => {
+      const next = { ...queryParams, order }
       applyQueryParams(next)
     },
     [queryParams, applyQueryParams]
   )
 
-  const setSortBy = useCallback(
-    (sortBy) => {
-      const next = { ...queryParams, sortBy }
+  const setSort = useCallback(
+    (sort) => {
+      const next = { ...queryParams, sort }
       applyQueryParams(next)
     },
     [queryParams, applyQueryParams]
@@ -137,7 +127,7 @@ function useQueryString(config = {}) {
     (tab) => {
       let next = { ...queryParams, tab }
       if (queryConfig.pageReset.tab) {
-        next = { ...next, page: '1' }
+        next = { ...next, page: 1 }
       }
       applyQueryParams(next)
     },
@@ -145,10 +135,10 @@ function useQueryString(config = {}) {
   )
 
   const setPerPage = useCallback(
-    (perPage) => {
-      let next = { ...queryParams, perPage }
-      if (queryConfig.pageReset.perPage) {
-        next = { ...next, page: '1' }
+    (per_page) => {
+      let next = { ...queryParams, per_page }
+      if (queryConfig.pageReset.per_page) {
+        next = { ...next, page: 1 }
       }
       applyQueryParams(next)
     },
@@ -165,7 +155,7 @@ function useQueryString(config = {}) {
 
   const setQueries = useCallback(
     (filters) => {
-      const next = { ...queryParams, ...filters, page: '1' }
+      const next = { ...queryParams, ...filters, page: 1 }
       applyQueryParams(next)
     },
     [queryParams, applyQueryParams]
@@ -190,8 +180,8 @@ function useQueryString(config = {}) {
     params: queryParams,
     setPage,
     setPerPage,
-    setOrderBy,
-    setSortBy,
+    setOrder,
+    setSort,
     setTab,
     setQuery,
     setQueries,

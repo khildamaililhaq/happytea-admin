@@ -1,130 +1,74 @@
-/* eslint-disable no-unused-vars */
-import {
-  Box,
-  Typography,
-  Paper,
-  TextField,
-  Stack,
-  Divider,
-  Button,
-} from '@mui/material'
-import { Fragment } from 'react'
-import { useParams, useHistory } from 'react-router-dom'
-import Axios from 'axios'
-import { useQuery } from 'react-query'
-import env from '@config/env'
+import { Grid, Stack } from '@mui/material'
+import { memo, useMemo } from 'react'
+import useDeepCompareEffect from 'use-deep-compare-effect'
+import { useParams } from 'react-router-dom'
+import { useQuery, useMutation } from 'react-query'
+import { useForm } from 'react-hook-form'
+import { driver as api, toFormData } from '@api'
+import TextInput from '@components/TextInput'
+import FileInput from '@components/FileInput'
+import Form from '@components/Form'
+import useHandleDelete from '@lib/useHandleDelete'
+import useDefaultValues from './useDefaultValues'
 
 function Edit() {
   const { id } = useParams()
-  const { goBack } = useHistory()
+  const handleDelete = useHandleDelete(api, 'Anda Akan Menghapus Driver', 'Lanjutkan')
 
-  const result = useQuery(['drivers-edit', { id }], async () => {
-    const response = await Axios.get(
-      `${env.API_HOST}${env.API_NAMESPACE}/drivers/${id}`
-    )
-    return response?.data
-  })
+  const result = useQuery(
+    ['drivers-edit', { id }],
+    async () => (await api?.show?.(id))?.data ?? null
+  )
+
+  const mutation = useMutation(async (data) => api?.update?.(id, toFormData(data)))
+
+  const defaultValues = useDefaultValues()
+
+  const methods = useForm({ defaultValues })
+
+  useDeepCompareEffect(() => {
+    methods.reset({
+      id: result?.data?.id ?? '',
+      name: result?.data?.name ?? '',
+      nik: result?.data?.nik ?? '',
+      phone: result?.data?.phone ?? '',
+      address: result?.data?.address ?? '',
+      bank: result?.data?.bank ?? '',
+      bank_account: result?.data?.bank_account ?? '',
+      avatar: result?.data?.avatar ?? '',
+    })
+  }, [result, methods])
+
+  const onSubmit = useMemo(() => (data) => mutation.mutate(data), [mutation])
 
   return (
-    <Fragment>
-      <Box sx={{ p: 2 }}>
-        <Paper variant="outlined" square sx={{ textAlign: 'center' }}>
-          <Stack sx={{ p: 2 }} justifyContent="flex-start" direction="row">
-            <Typography variant="h6">Ubah Data Pengemudi</Typography>
-          </Stack>
-          <Divider />
-          <Stack spacing={2} p={2}>
-            <TextField
-              label="Nama"
-              value={result?.data?.driver?.name ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-            />
-            <TextField
-              label="NIK"
-              value={result?.data?.driver?.nik ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-            />
-            <TextField
-              label="HP"
-              value={result?.data?.driver?.phone ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-            />
-            <TextField
-              label="Alamat"
-              value={result?.data?.driver?.address ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-              multiline
-            />
-            <TextField
-              label="Bank"
-              value={result?.data?.driver?.bank ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-            />
-            <TextField
-              label="Rekening"
-              value={result?.data?.driver?.bank_account ?? ''}
-              size="small"
-              InputProps={{
-                inputProps: {
-                  autoComplete: 'off',
-                  spellCheck: 'false',
-                },
-              }}
-            />
-          </Stack>
-          <Divider />
-          <Stack
-            sx={{ p: 2 }}
-            justifyContent="flex-end"
-            direction="row"
-            spacing={2}
-          >
-            <Button color="primary" variant="contained" disableElevation>
-              Simpan
-            </Button>
-            <Button
-              color="primary"
-              variant="outlined"
-              disableElevation
-              onClick={goBack}
-            >
-              Batal
-            </Button>
-          </Stack>
-        </Paper>
-      </Box>
-    </Fragment>
+    <Form title="Ubah Data Pengemudi" onSubmit={onSubmit} onDelete={handleDelete(id)} {...methods}>
+      <input type="hidden" name="id" />
+      <Grid rowSpacing={4} columnSpacing={4} p={2} container>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="name" label="Nama" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="nik" label="NIK" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="phone" label="HP" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="address" label="Alamat" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="bank" label="Bank" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <TextInput name="bank_account" label="Rekening" />
+        </Grid>
+        <Grid xs={12} component={Stack} direction="row" justifyContent="flex-start" item>
+          <FileInput name="avatar" label="Avatar" />
+        </Grid>
+      </Grid>
+    </Form>
   )
 }
 
-export default Edit
+export default memo(Edit)

@@ -1,5 +1,5 @@
-const disableEmotionWarnings = () => {
-  if (!process.env.NODE_ENV === 'development') {
+const disableEmotionWarnings = (env) => {
+  if (!env.IS_DEV) {
     return
   }
   /* eslint-disable no-console */
@@ -8,9 +8,7 @@ const disableEmotionWarnings = () => {
     /* eslint-enable no-console */
     if (
       args.indexOf('The pseudo class') &&
-      args.indexOf(
-        'is potentially unsafe when doing server-side rendering. Try changing it to'
-      )
+      args.indexOf('is potentially unsafe when doing server-side rendering. Try changing it to')
     ) {
       return
     }

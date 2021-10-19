@@ -3,14 +3,15 @@
     "baseUrl": ".",
     "jsx": "react",
     "paths": {
-      "@lib/*": ["./src/lib/*"],
-      "@components/*": ["./src/components/*"],
-      "@screens/*": ["./src/screens/*"],
-      "@layouts/*": ["./src/layouts/*"],
-      "@routes/*": ["./src/routes/*"],
+      "@api/*": ["./src/api/*"],
       "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
       "@config/*": ["./src/config/*"],
-      "@root/*": ["./src/*"]
+      "@layouts/*": ["./src/layouts/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@root/*": ["./src/*"],
+      "@routes/*": ["./src/routes/*"],
+      "@screens/*": ["./src/screens/*"]
     }
   },
   "include": ["./src"],

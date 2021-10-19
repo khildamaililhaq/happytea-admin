@@ -8,7 +8,7 @@ Sanlog Front End Mono Repo
 | package | version |
 | ------- | ------- |
 | node    | 16+     |
-| npm     | 7+      |
+| npm     | 8+      |
 | react   | 17+     |
 | mui     | 5+      |
 
@@ -32,11 +32,19 @@ Sanlog Front End Mono Repo
 
 ## Environment
 
+Create Environtment File ```.env``` in ```apps/shipment-panel``` Directory
+
 ```
-  REACT_APP_MAPBOX_API_ACCESS_TOKEN=
-  REACT_APP_SENTRY_DSN=
-  REACT_APP_API_HOST=
-  REACT_APP_API_NAMESPACE=
+  REACT_APP_MAPBOX_API_ACCESS_TOKEN=""
+  REACT_APP_SENTRY_DSN=""
+  REACT_APP_API_HOST=""
+  REACT_APP_MIRAGE_HOST="https://my.api.com"
+  REACT_APP_API_NAMESPACE="/api"
+  REACT_APP_CLIENT_SECRET=""
+  REACT_APP_CLIENT_ID=""
+  REACT_APP_FORCE_MOCK="TRUE"
+  REACT_APP_EXAMPLE_ACCESS_TOKEN=""
+  REACT_APP_EXAMPLE_REFRESH_TOKEN=""
 ```
 
 ## Command
@@ -47,4 +55,4 @@ Sanlog Front End Mono Repo
   npm run serve # run production mode
 ```
 
-![Sanlog Shipment Pane;](./logo.svg)
+![Sanlog Shipment Panel](./logo.svg)

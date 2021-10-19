@@ -69,18 +69,10 @@ function BaseTable(props) {
                 </TableCell>
               )}
               {headerGroup.headers.map((column) => (
-                <TableCell
-                  {...column.getHeaderProps()}
-                  variant="head"
-                  sx={cellSX}
-                >
+                <TableCell {...column.getHeaderProps()} variant="head" sx={cellSX}>
                   {column.render('Header')}
                   {sortable && (
-                    <TableSortLabel
-                      direction="desc"
-                      active
-                      IconComponent={TableSortLabelIcon}
-                    />
+                    <TableSortLabel direction="desc" active IconComponent={TableSortLabelIcon} />
                   )}
                 </TableCell>
               ))}
@@ -91,32 +83,20 @@ function BaseTable(props) {
           {!loading && page.length === 0 && (
             <TableRow>
               <TableCell
-                colSpan={
-                  (selectable
-                    ? visibleColumns?.length + 1
-                    : visibleColumns?.length) || 1
-                }
+                colSpan={(selectable ? visibleColumns?.length + 1 : visibleColumns?.length) || 1}
                 sx={cellSX}
               >
-                <Typography sx={{ '&': { textAlign: 'center' } }}>
-                  Tidak Ada Data
-                </Typography>
+                <Typography sx={{ '&': { textAlign: 'center' } }}>Tidak Ada Data</Typography>
               </TableCell>
             </TableRow>
           )}
           {loading && (
             <TableRow>
               <TableCell
-                colSpan={
-                  (selectable
-                    ? visibleColumns?.length + 1
-                    : visibleColumns?.length) || 1
-                }
+                colSpan={(selectable ? visibleColumns?.length + 1 : visibleColumns?.length) || 1}
                 sx={cellSX}
               >
-                <Typography sx={{ '&': { textAlign: 'center' } }}>
-                  Loading
-                </Typography>
+                <Typography sx={{ '&': { textAlign: 'center' } }}>Loading</Typography>
               </TableCell>
             </TableRow>
           )}

@@ -33,11 +33,7 @@ function ListDragAndDrop() {
       return
     }
 
-    const quotes = reorder(
-      state.quotes,
-      result.source.index,
-      result.destination.index
-    )
+    const quotes = reorder(state.quotes, result.source.index, result.destination.index)
 
     setState({ quotes })
   }
@@ -59,10 +55,7 @@ function ListDragAndDrop() {
                       <ListItemIcon>
                         <LocalShippingIcon />
                       </ListItemIcon>
-                      <ListItemText
-                        primary={`primary ${i.id}`}
-                        secondary={`secondary ${i.id}`}
-                      />
+                      <ListItemText primary={`primary ${i.id}`} secondary={`secondary ${i.id}`} />
                     </ListItem>
                   )}
                 </Draggable>

@@ -1,9 +1,10 @@
-/* eslint-disable no-unused-vars */
 import { Switch, Route, BrowserRouter, Redirect } from 'react-router-dom'
 import path from '@config/path'
 import Login from '@screens/Login'
-import SecuredScreens from '@screens/SecuredScreens'
 import NotFound from '@screens/NotFound'
+import loadable from '@loadable/component'
+
+const SecuredScreens = loadable(() => import('@screens/SecuredScreens'))
 
 function Screens() {
   const is_logged_in = true
