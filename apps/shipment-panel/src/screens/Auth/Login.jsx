@@ -1,35 +1,29 @@
-import { Fragment } from 'react'
-import { Typography, Box, TextField, Button, IconButton } from '@mui/material'
-import { useHistory, Link } from 'react-router-dom'
-import {
-  Email as EmailIcon,
-  Visibility as VisibilityIcon,
-  VisibilityOff as VisibilityOffIcon, // eslint-disable-line no-unused-vars
-  Lock as LockIcon,
-} from '@mui/icons-material'
+import { Fragment, memo, useState } from 'react'
+import { Typography, Box, TextField, Button, Fade } from '@mui/material'
+import { Link } from 'react-router-dom'
+import { Email as EmailIcon, VpnKey as KeyIcon } from '@mui/icons-material'
 import path from '@config/path'
-import { auth as api } from '@api'
-import Layout from './Layout'
+import useAuth from '@lib/auth/useAuth'
+import useInputLabelProps from '@lib/useInputLabelProps'
 import sx from './sx'
+import TogglePassword from './TogglePassword'
 
-export default function Login() {
-  const { push } = useHistory()
+function Login() {
+  const auth = useAuth()
+  const [type, setType] = useState('password')
+  const InputLabelProps = useInputLabelProps()
+
   const handleSubmit = (event) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    ;(async () => {
-      const result = await api.login({
-        username: formData.get('email'),
-        password: formData.get('password'),
-      })
-      console.log(result?.status) // eslint-disable-line
-      console.log(result?.data) // eslint-disable-line
-    })()
-    push(path.dashboard)
+    auth.logIn({
+      username: formData.get('email'),
+      password: formData.get('password'),
+    })
   }
 
   return (
-    <Layout>
+    <Fade in>
       <Box sx={sx.form_container}>
         <Typography component="h1" variant="h3" sx={sx.title}>
           Selamat Datang
@@ -39,7 +33,7 @@ export default function Login() {
         </Typography>
         <Box component="form" noValidate onSubmit={handleSubmit} sx={sx.form}>
           <TextField
-            margin="normal"
+            sx={{ mt: 3 }}
             required
             fullWidth
             id="email"
@@ -47,10 +41,13 @@ export default function Login() {
             name="email"
             autoComplete="email"
             autoFocus
+            InputLabelProps={InputLabelProps}
             InputProps={{
               inputProps: {
                 spellCheck: false,
               },
+              sx: { mt: 1 },
+              notched: false,
               startAdornment: (
                 <Fragment>
                   <EmailIcon color="primary" sx={sx.start_adornment} />
@@ -59,27 +56,32 @@ export default function Login() {
             }}
           />
           <TextField
-            margin="normal"
+            sx={{ mt: 5 }}
             required
             fullWidth
             name="password"
             label="Password"
-            type="password"
+            type={type}
             id="password"
             autoComplete="current-password"
+            InputLabelProps={InputLabelProps}
             InputProps={{
               inputProps: {
                 spellCheck: false,
               },
+              sx: { mt: 1 },
+              notched: false,
               startAdornment: (
                 <Fragment>
-                  <LockIcon color="primary" sx={sx.start_adornment} />
+                  <KeyIcon color="primary" sx={sx.start_adornment} />
                 </Fragment>
               ),
               endAdornment: (
-                <IconButton sx={sx.end_adornment_button} size="small">
-                  <VisibilityIcon color="primary" />
-                </IconButton>
+                <TogglePassword
+                  type={type}
+                  onToggle={() => setType(type === 'password' ? 'type' : 'password')}
+                  sx={sx.end_adornment_button}
+                />
               ),
             }}
           />
@@ -101,6 +103,8 @@ export default function Login() {
           </Button>
         </Box>
       </Box>
-    </Layout>
+    </Fade>
   )
 }
+
+export default memo(Login)

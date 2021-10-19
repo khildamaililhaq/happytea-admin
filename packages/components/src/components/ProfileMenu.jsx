@@ -17,7 +17,8 @@ import PasswordIcon from '@mui/icons-material/Password'
 import { useHistory } from 'react-router-dom'
 import path from '@config/path'
 
-export default function ProfileMenu() {
+export default function ProfileMenu(props) {
+  const { onLogOut = () => null } = props
   const { anchorEl, isOpen, open, close } = usePopupState({
     variant: 'popper',
     popupId: 'profile-menu',
@@ -42,11 +43,6 @@ export default function ProfileMenu() {
         borderRadius: (theme) => theme.spacing(1),
       },
     },
-  }
-
-  const handleClickLogout = async () => {
-    history.push(path.login)
-    close()
   }
 
   const handleClickChangePassword = () => {
@@ -102,7 +98,7 @@ export default function ProfileMenu() {
           <ListItemText primary="Kata Sandi" secondary="Ubah Kata Sandi" />
         </MenuItem>
         <Divider component="li" />
-        <MenuItem onClick={handleClickLogout}>
+        <MenuItem onClick={onLogOut}>
           <ListItemAvatar>
             <Avatar>
               <LogoutIcon />

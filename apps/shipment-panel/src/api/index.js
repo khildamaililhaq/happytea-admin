@@ -10,7 +10,7 @@ const api = Axios.create({
 export const auth = {
   login: (data, config = {}) =>
     api.post(
-      '/auth/login',
+      'auth/login',
       {
         ...data,
         grant_type: 'password',
@@ -20,7 +20,22 @@ export const auth = {
       },
       config
     ),
-  register: () => null,
+  forgotPassword: (data, config = {}) =>
+    api.post(
+      'auth/forgot',
+      {
+        ...data,
+      },
+      config
+    ),
+  resetPassword: (key, data, config = {}) =>
+    api.post(
+      `auth/reset-password/${key}`,
+      {
+        ...data,
+      },
+      config
+    ),
 }
 
 export const driver = {

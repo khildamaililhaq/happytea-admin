@@ -1,11 +1,15 @@
 const secured_root = '/s/'
+const auth_root = '/auth/'
+
 const path = {
   // root
   root: '/',
 
   // auth
-  login: '/login',
-  forgotPassword: '/forgot-password',
+  authRoot: auth_root,
+  login: `${auth_root}login`,
+  forgotPassword: `${auth_root}forgot-password`,
+  resetPassword: `${auth_root}reset-password`,
 
   // secured
   securedRoot: secured_root,

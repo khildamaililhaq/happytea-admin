@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { Switch, Route, Redirect } from 'react-router-dom'
-import loadable from '@loadable/component'
+// import loadable from '@loadable/component'
 import Layout from '@layouts/Main'
 import path from '@config/path'
 import feature from '@config/feature'
@@ -19,8 +19,8 @@ import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
-
-const Dashboard = loadable(() => import('@screens/Dashboard'))
+import Dashboard from '@screens/Dashboard'
+// const Dashboard = loadable(() => import('@screens/Dashboard'))
 
 function SecuredScreens() {
   return (

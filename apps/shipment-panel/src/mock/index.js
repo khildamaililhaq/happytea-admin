@@ -178,6 +178,54 @@ export default (env) => {
         { timing }
       )
 
+      this.post(
+        '/auth/forgot',
+        async (...[, request]) => {
+          const exist = JSON.parse(request?.requestBody)?.email?.startsWith?.('ok')
+          return new Response(
+            exist ? 200 : 404,
+            {},
+            {
+              message: exist
+                ? 'Permintaan anda telah dikirim melalui email'
+                : 'Email yang dimasukan tidak terdaftar',
+            }
+          )
+        },
+        { timing }
+      )
+
+      this.post(
+        '/auth/reset-password/:key',
+        async (...[, request]) => {
+          const body = JSON.parse(request?.requestBody)
+          const key = request?.params?.key
+          const password = body?.password
+          const confirm_password = body?.confirm_password
+          let success = false
+
+          if (
+            key?.startsWith('ok') &&
+            password === confirm_password &&
+            password?.startsWith('ok') &&
+            password?.length >= 6
+          ) {
+            success = true
+          }
+
+          return new Response(
+            success ? 200 : 422,
+            {},
+            {
+              message: success
+                ? 'Perubahan kata sandi sukses dilakukan'
+                : 'pembuatan kata sandi gagal, karena kunci yang dimasukan tidak sesuai!',
+            }
+          )
+        },
+        { timing }
+      )
+
       // users
       this.get('/users', (schema, request) => paginator(schema.users.all(), request), {
         timing,

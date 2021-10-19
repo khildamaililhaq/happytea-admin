@@ -1,8 +1,10 @@
+/* eslint-disable no-unused-vars */
 import { Stack, Paper } from '@mui/material'
 import { Sanlog as SanlogIcon } from '@sanlog/icons'
 import { Menus, SvgImage, ProfileMenu, Content, NotificationPanel } from '@sanlog/components'
 import menus from '@config/menus'
 import { ReactComponent as BellsIcon } from '@assets/bells_icon.svg'
+import useAuth from '@lib/auth/useAuth'
 
 const sx = {
   outer: { width: '100%', height: '100vh' },
@@ -43,6 +45,7 @@ const sx = {
 
 function Layout(props) {
   const { children } = props
+  const { logOut } = useAuth()
   return (
     <Stack sx={sx.outer}>
       <Stack sx={sx.inner}>
@@ -55,7 +58,7 @@ function Layout(props) {
               <NotificationPanel
                 icon={<SvgImage sx={{ width: 33, height: 33 }} icon={BellsIcon} />}
               />
-              <ProfileMenu />
+              <ProfileMenu onLogOut={() => logOut()} />
             </Stack>
           </Paper>
         </Stack>

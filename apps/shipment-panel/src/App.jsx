@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { ThemeProvider } from '@sanlog/components'
 import theme from '@config/theme'
 import Screens from '@screens'
+import { BrowserRouter } from 'react-router-dom'
 import { CssBaseline } from '@mui/material'
 import LocalizationProvider from '@mui/lab/LocalizationProvider'
 import AdapterDayjs from '@mui/lab/AdapterDayjs'
@@ -11,6 +12,7 @@ import store from '@lib/store'
 import { QueryClientProvider } from 'react-query'
 import queryClient from '@lib/queryClient'
 import { DiaProvider } from '@sanlog/dialog'
+import AuthGateway from '@lib/auth/AuthGateway'
 
 function App() {
   return (
@@ -20,11 +22,15 @@ function App() {
         <QueryClientProvider client={queryClient}>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <ThemeProvider theme={theme}>
-              <DiaProvider>
-                <SnackbarProvider>
-                  <Screens />
-                </SnackbarProvider>
-              </DiaProvider>
+              <BrowserRouter>
+                <AuthGateway>
+                  <DiaProvider>
+                    <SnackbarProvider>
+                      <Screens />
+                    </SnackbarProvider>
+                  </DiaProvider>
+                </AuthGateway>
+              </BrowserRouter>
             </ThemeProvider>
           </LocalizationProvider>
         </QueryClientProvider>

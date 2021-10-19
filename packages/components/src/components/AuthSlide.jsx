@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, forwardRef } from 'react'
 import { Stack, Typography, Box } from '@mui/material'
 import SwipeableViews from 'react-swipeable-views'
 import { autoPlay } from 'react-swipeable-views-utils'
@@ -38,7 +38,7 @@ const sx = {
 
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews)
 
-function AuthSlide() {
+const AuthSlide = forwardRef((props, ref) => {
   const [state, setState] = useState({ index: 0 })
 
   const handleChangeIndex = (index) => {
@@ -46,7 +46,7 @@ function AuthSlide() {
   }
 
   return (
-    <Stack sx={sx.wrapper}>
+    <Stack sx={sx.wrapper} ref={ref}>
       <AutoPlaySwipeableViews
         enableMouseEvents
         index={state.index}
@@ -91,6 +91,6 @@ function AuthSlide() {
       </Stack>
     </Stack>
   )
-}
+})
 
 export default AuthSlide
