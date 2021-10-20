@@ -45,6 +45,11 @@ Create Environtment File ```.env``` in ```apps/shipment-panel``` Directory
   REACT_APP_FORCE_MOCK="TRUE"
   REACT_APP_EXAMPLE_ACCESS_TOKEN=""
   REACT_APP_EXAMPLE_REFRESH_TOKEN=""
+
+  DEPLOY_USER=""
+  DEPLOY_KEY="" # path to ssh key
+  DEPLOY_PORT=""
+  DEPLOY_HOST=""
 ```
 
 ## Command
@@ -52,7 +57,14 @@ Create Environtment File ```.env``` in ```apps/shipment-panel``` Directory
 ```sh
   npm run dev # run dev mode
   npm run build # build
-  npm run serve # run production mode
+  npm run server:local # run production mode
+```
+
+## Deployment
+
+```sh
+  npm run deploy:setup # Once
+  npm run deploy
 ```
 
 ![Sanlog Shipment Panel](./logo.svg)

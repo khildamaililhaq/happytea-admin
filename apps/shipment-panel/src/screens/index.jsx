@@ -1,31 +1,35 @@
-import { Switch, Route, BrowserRouter, Redirect } from 'react-router-dom'
+import { Switch, Route, Redirect } from 'react-router-dom'
 import path from '@config/path'
-import Login from '@root/screens/Auth/Login'
-import ForgotPassword from '@screens/Auth/ForgotPassword'
+import Auth from '@screens/Auth'
 import NotFound from '@screens/NotFound'
-import loadable from '@loadable/component'
-
-const SecuredScreens = loadable(() => import('@screens/SecuredScreens'))
+// import loadable from '@loadable/component'
+import useAuth from '@lib/auth/useAuth'
+import SecuredScreens from '@screens/SecuredScreens'
+// const SecuredScreens = loadable(() => import('@screens/SecuredScreens'))
 
 function Screens() {
-  const is_logged_in = true
+  const { isLoggedIn } = useAuth()
   return (
-    <BrowserRouter>
-      <Switch>
-        <Route path={path.root} exact>
-          <Redirect to={path.login} />
-        </Route>
-        <Route component={Login} path={path.login} />
-        <Route component={ForgotPassword} path={path.forgotPassword} />
-        <Route path={path.securedRoot}>
-          {is_logged_in ? <SecuredScreens /> : <Redirect to={path.login} />}
-        </Route>
-        <Route component={NotFound} path={path.error404} />
-        <Route path="*">
-          <Redirect to={path.error404} />
-        </Route>
-      </Switch>
-    </BrowserRouter>
+    <Switch>
+      {/*  */}
+      <Route path={path.root} exact>
+        <Redirect to={path.login} />
+      </Route>
+      {/*  */}
+      <Route path={path.authRoot}>
+        {!isLoggedIn ? <Auth /> : <Redirect to={path.dashboard} />}
+      </Route>
+      {/*  */}
+      <Route path={path.securedRoot}>
+        {isLoggedIn ? <SecuredScreens /> : <Redirect to={path.login} />}
+      </Route>
+      {/*  */}
+      <Route component={NotFound} path={path.error404} />
+      {/*  */}
+      <Route path="*">
+        <Redirect to={path.error404} />
+      </Route>
+    </Switch>
   )
 }
 

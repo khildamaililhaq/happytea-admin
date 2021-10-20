@@ -1,10 +1,10 @@
-import { Fragment } from 'react'
-import { Stack, Paper, Grid, Box } from '@mui/material'
+import { Fragment, memo } from 'react'
+import { Stack, Paper, Grid, Box, Fade } from '@mui/material'
 import { Sanlog as SanlogIcon } from '@sanlog/icons'
 import { AuthSlide } from '@sanlog/components'
 import sx from './sx'
 
-export default function Layout(props) {
+function Layout(props) {
   const { children } = props
   return (
     <Fragment>
@@ -14,7 +14,9 @@ export default function Layout(props) {
             <SanlogIcon />
           </Stack>
           <Box sx={sx.slide_container}>
-            <AuthSlide />
+            <Fade in>
+              <AuthSlide />
+            </Fade>
           </Box>
         </Grid>
         <Grid item xs={12} sm={6} component={Paper} elevation={1} square sx={sx.right_container}>
@@ -24,3 +26,5 @@ export default function Layout(props) {
     </Fragment>
   )
 }
+
+export default memo(Layout)
