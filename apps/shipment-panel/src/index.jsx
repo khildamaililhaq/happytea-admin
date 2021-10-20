@@ -7,14 +7,14 @@ import App from '@root/App'
 import mock from '@root/mock'
 
 function Prepare() {
-  if (env.IS_DEV) {
-    mock(env)
+  if (env?.IS_DEV) {
+    if (!env?.DISABLE_API_MOCK) mock(env)
     disableEmotionWarnings(env)
   }
 
-  if (!env.IS_DEV) {
+  if (!env?.IS_DEV) {
     Sentry.init({
-      dsn: env.SENTRY_DSN,
+      dsn: env?.SENTRY_DSN ?? null,
       integrations: [new Integrations.BrowserTracing()],
       tracesSampleRate: 1.0,
       ignoreErrors: [],

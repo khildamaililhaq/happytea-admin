@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { StrictMode } from 'react'
 import { ThemeProvider } from '@sanlog/components'
 import theme from '@config/theme'
 import Screens from '@screens'
@@ -16,7 +16,7 @@ import AuthGateway from '@lib/auth/AuthGateway'
 
 function App() {
   return (
-    <Fragment>
+    <StrictMode>
       <CssBaseline />
       <ReduxProvider store={store}>
         <QueryClientProvider client={queryClient}>
@@ -35,7 +35,7 @@ function App() {
           </LocalizationProvider>
         </QueryClientProvider>
       </ReduxProvider>
-    </Fragment>
+    </StrictMode>
   )
 }
 

@@ -7,7 +7,6 @@ const { reducer, actions } = createSlice({
     hydrated: true,
     isLoggedIn: false,
     user: {},
-    isLoading: false,
   },
   reducers: {
     logInAction: (state, { payload }) => ({

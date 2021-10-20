@@ -1,5 +1,5 @@
-const secured_root = '/s/'
-const auth_root = '/auth/'
+const secured_root = '/s'
+const auth_root = '/auth'
 
 const path = {
   // root
@@ -7,38 +7,38 @@ const path = {
 
   // auth
   authRoot: auth_root,
-  login: `${auth_root}login`,
-  forgotPassword: `${auth_root}forgot-password`,
-  resetPassword: `${auth_root}reset-password`,
+  login: `${auth_root}/login`,
+  forgotPassword: `${auth_root}/forgot-password`,
+  resetPassword: `${auth_root}/reset-password`,
 
   // secured
   securedRoot: secured_root,
 
-  dashboard: `${secured_root}dashboard`,
-  monitoring: `${secured_root}monitoring`,
-  masterTruck: `${secured_root}master/truck`,
-  masterDriver: `${secured_root}master/driver`,
-  masterRouteTrip: `${secured_root}master/route-trip`,
-  masterCostRate: `${secured_root}master/cost-rate`,
-  masterGarage: `${secured_root}master/garage`,
-  masterCheckpoint: `${secured_root}master/checkpoint`,
-  masterAddress: `${secured_root}master/address`,
-  masterPayload: `${secured_root}master/payload`,
-  masterRoleAccess: `${secured_root}master/role-access`,
-  masterUserAccount: `${secured_root}master/user-account`,
-  order: `${secured_root}order`,
-  queue: `${secured_root}queue`,
-  monitoringOverview: `${secured_root}monitoring/overview`,
-  monitoringVehicleRoute: `${secured_root}monitoring/vehicle-route`,
-  monitoringTrip: `${secured_root}monitoring/trip`,
-  shipment: `${secured_root}shipment`,
-  reportShipping: `${secured_root}report/shipping`,
-  reportFieldOfficer: `${secured_root}report/field-officer`,
-  reportCoordinator: `${secured_root}report/coordinator`,
+  dashboard: `${secured_root}/dashboard`,
+  monitoring: `${secured_root}/monitoring`,
+  masterTruck: `${secured_root}/master/truck`,
+  masterDriver: `${secured_root}/master/driver`,
+  masterRouteTrip: `${secured_root}/master/route-trip`,
+  masterCostRate: `${secured_root}/master/cost-rate`,
+  masterGarage: `${secured_root}/master/garage`,
+  masterCheckpoint: `${secured_root}/master/checkpoint`,
+  masterAddress: `${secured_root}/master/address`,
+  masterPayload: `${secured_root}/master/payload`,
+  masterRoleAccess: `${secured_root}/master/role-access`,
+  masterUserAccount: `${secured_root}/master/user-account`,
+  order: `${secured_root}/order`,
+  queue: `${secured_root}/queue`,
+  monitoringOverview: `${secured_root}/monitoring/overview`,
+  monitoringVehicleRoute: `${secured_root}/monitoring/vehicle-route`,
+  monitoringTrip: `${secured_root}/monitoring/trip`,
+  shipment: `${secured_root}/shipment`,
+  reportShipping: `${secured_root}/report/shipping`,
+  reportFieldOfficer: `${secured_root}/report/field-officer`,
+  reportCoordinator: `${secured_root}/report/coordinator`,
 
   // Error
   error404: '/not-found',
-  secureError404: `${secured_root}not-found`,
+  secureError404: `${secured_root}/not-found`,
 }
 
 export default path

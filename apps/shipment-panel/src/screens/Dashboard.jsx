@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Box, Typography, Card, Stack } from '@mui/material'
 import NotificationButton from '@components/NotificationButton'
 import { SvgImage, MapViewer } from '@sanlog/components'
