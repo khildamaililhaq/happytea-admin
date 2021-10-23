@@ -1,5 +1,6 @@
 import { Fragment, memo, useState } from 'react'
-import { Typography, Box, TextField, Button, Alert, Fade, CircularProgress } from '@mui/material'
+import { Typography, Box, TextField, Zoom, Fade } from '@mui/material'
+import LoadingButton from '@mui/lab/LoadingButton'
 import { auth as api } from '@api'
 import { ButtonLink } from '@sanlog/components'
 import { ArrowBack as ArrowBackIcon, VpnKey as KeyIcon } from '@mui/icons-material'
@@ -17,18 +18,17 @@ import TogglePassword from './TogglePassword'
 
 const schema = yup
   .object({
-    password: yup.string().min(6, 'Minimal 6 Karakter').required('Wajib Di Isi'),
-    confirm_password: yup.string().min(6, 'Minimal 6 Karakter').required('Wajib Di Isi'),
+    password: yup.string().min(6, 'Password Minimal 6 Karakter').required('Wajib Di Isi'),
+    confirm_password: yup
+      .string()
+      .oneOf([yup.ref('password'), null], 'Konfirmasi Password Tidak Sama'),
   })
-  .required()
+  .required('Wajib Di Isi')
 
-function ResetPassword() {
+function useResetPassword() {
   const params = useParams()
-  const [type, setType] = useState('password')
-  const InputLabelProps = useInputLabelProps()
   const delay = useDelay()
-
-  const { error, mutate, reset, isError, isLoading, isSuccess } = useMutation(async (values) => {
+  return useMutation(async (values) => {
     try {
       await api.resetPassword(params?.key, values)
       await delay(600)
@@ -37,6 +37,13 @@ function ResetPassword() {
       throw e
     }
   })
+}
+
+function ResetPassword() {
+  const [type, setType] = useState('password')
+  const InputLabelProps = useInputLabelProps()
+
+  const { error, mutate, reset, isError, isIdle, isLoading, isSuccess } = useResetPassword()
 
   const methods = useForm({
     defaultValues: { password: '', confirm_password: '' },
@@ -45,119 +52,137 @@ function ResetPassword() {
 
   useResetError(error, reset)
 
+  const { errors } = methods.formState
+
+  const { ref: passwordFieldRef, ...passwordField } = methods.register('password')
+  const { ref: confirmPasswordFieldRef, ...confirmPasswordField } =
+    methods.register('confirm_password')
+
+  const passwordError = errors?.password?.message
+  const confirmPasswordError = errors?.confirm_password?.message
+
   return (
     <FormProvider {...methods}>
-      <Box sx={sx.form_container}>
-        <Typography component="h1" variant="h3" sx={sx.title}>
-          {isSuccess && 'Berhasil'}
-          {isLoading && 'Harap Tunggu'}
-          {!isSuccess && !isLoading && 'Reset Password'}
-        </Typography>
-        <Typography component="h2" variant="h6" sx={sx.sub_title}>
-          {isSuccess && 'Silahkan Login Dengan Password Baru'}
-          {isLoading && 'Memproses Password Baru'}
-          {!isSuccess && !isLoading && 'Masukan Password Baru'}
-        </Typography>
-        {isError && (
-          <Fade in={!!isError} {...(isError ? { timeout: 600 } : {})}>
-            <Alert severity="error" sx={{ width: '100%' }}>
-              {error?.response?.data?.message}
-            </Alert>
+      <Zoom in>
+        <Box sx={sx.form_container}>
+          <Typography component="h1" variant="h3" sx={sx.title}>
+            {isSuccess && 'Berhasil'}
+            {isLoading && 'Harap Tunggu'}
+            {isError && 'Terjadi Kesalahan'}
+            {isIdle && 'Reset Password'}
+          </Typography>
+          <Typography
+            component="h2"
+            variant="h6"
+            sx={{
+              ...sx.sub_title,
+              textAlign: 'center',
+              ...(isError || passwordError || confirmPasswordError
+                ? { color: (theme) => theme.palette.error.main }
+                : {}),
+            }}
+          >
+            {isSuccess && 'Silahkan Login Dengan Password Baru'}
+            {isLoading && 'Memproses Password Baru'}
+            {isError && (error?.response?.data?.message ?? 'Harap Di Ulangi')}
+            {isIdle && !passwordError && !confirmPasswordError && 'Masukan Password Baru'}
+            {passwordError || confirmPasswordError}
+          </Typography>
+          <Fade in={!!isSuccess} {...(isSuccess ? { timeout: 600 } : {})}>
+            <Box sx={isSuccess ? {} : { display: 'none' }}>
+              <ButtonLink
+                startIcon={<ArrowBackIcon />}
+                variant="contained"
+                to={path.login}
+                disableElevation
+              >
+                Kembali
+              </ButtonLink>
+            </Box>
           </Fade>
-        )}
-        <Fade in={!!isLoading} {...(isLoading ? { timeout: 600 } : {})}>
-          <CircularProgress sx={isLoading ? { mt: 3 } : { display: 'none', height: '0px' }} />
-        </Fade>
-        <Fade in={!!isSuccess} {...(isSuccess ? { timeout: 600 } : {})}>
-          <Box sx={isSuccess ? {} : { display: 'none' }}>
-            <ButtonLink
-              startIcon={<ArrowBackIcon />}
-              variant="contained"
-              to={path.login}
-              disableElevation
-            >
-              Kembali
-            </ButtonLink>
-          </Box>
-        </Fade>
-        <Fade in={!isSuccess && !isLoading} {...(!isSuccess && !isLoading ? { timeout: 600 } : {})}>
-          <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
-            <TextField
-              disabled
-              sx={{ mt: 3 }}
-              required
-              fullWidth
-              name="password"
-              label="Password"
-              type={type}
-              id="password"
-              autoComplete="off"
-              InputLabelProps={InputLabelProps}
-              InputProps={{
-                inputProps: {
-                  spellCheck: false,
-                },
-                sx: { mt: 1 },
-                notched: false,
-                startAdornment: (
-                  <Fragment>
-                    <KeyIcon color="primary" sx={sx.start_adornment} />
-                  </Fragment>
-                ),
-                endAdornment: (
-                  <TogglePassword
-                    type={type}
-                    onToggle={() => setType(type === 'password' ? 'type' : 'password')}
-                    sx={sx.end_adornment_button}
-                  />
-                ),
-              }}
-              {...methods.register('password')}
-            />
-            <TextField
-              sx={{ mt: 5 }}
-              required
-              fullWidth
-              name="confirm_password"
-              label="Konfirmasi Password"
-              type={type}
-              id="confirm_password"
-              autoComplete="off"
-              InputLabelProps={InputLabelProps}
-              InputProps={{
-                inputProps: {
-                  spellCheck: false,
-                },
-                sx: { mt: 1 },
-                notched: false,
-                startAdornment: (
-                  <Fragment>
-                    <KeyIcon color="primary" sx={sx.start_adornment} />
-                  </Fragment>
-                ),
-                endAdornment: (
-                  <TogglePassword
-                    type={type}
-                    onToggle={() => setType(type === 'password' ? 'type' : 'password')}
-                    sx={sx.end_adornment_button}
-                  />
-                ),
-              }}
-              {...methods.register('confirm_password')}
-            />
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              disableElevation
-              sx={sx.login_button}
-              size="large"
-            >
-              Simpan
-            </Button>
-          </Box>
-        </Fade>
-      </Box>
+          <Fade in={!isSuccess}>
+            <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
+              <TextField
+                disabled={isLoading}
+                sx={{ mt: 3 }}
+                required
+                fullWidth
+                label="Password"
+                type={type}
+                id="password"
+                autoComplete="off"
+                InputLabelProps={InputLabelProps}
+                InputProps={{
+                  inputProps: {
+                    spellCheck: false,
+                  },
+                  sx: { mt: 1 },
+                  notched: false,
+                  startAdornment: (
+                    <Fragment>
+                      <KeyIcon color={isLoading ? 'disabled' : 'primary'} sx={sx.start_adornment} />
+                    </Fragment>
+                  ),
+                  endAdornment: (
+                    <TogglePassword
+                      disabled={isLoading}
+                      type={type}
+                      onToggle={() => setType(type === 'password' ? 'type' : 'password')}
+                      sx={sx.end_adornment_button}
+                    />
+                  ),
+                }}
+                inputRef={passwordFieldRef}
+                {...passwordField}
+              />
+              <TextField
+                disabled={isLoading}
+                sx={{ mt: 5 }}
+                required
+                fullWidth
+                label="Konfirmasi Password"
+                type={type}
+                id="confirm_password"
+                autoComplete="off"
+                InputLabelProps={InputLabelProps}
+                InputProps={{
+                  inputProps: {
+                    spellCheck: false,
+                  },
+                  sx: { mt: 1 },
+                  notched: false,
+                  startAdornment: (
+                    <Fragment>
+                      <KeyIcon color={isLoading ? 'disabled' : 'primary'} sx={sx.start_adornment} />
+                    </Fragment>
+                  ),
+                  endAdornment: (
+                    <TogglePassword
+                      disabled={isLoading}
+                      type={type}
+                      onToggle={() => setType(type === 'password' ? 'type' : 'password')}
+                      sx={sx.end_adornment_button}
+                    />
+                  ),
+                }}
+                inputRef={confirmPasswordFieldRef}
+                {...confirmPasswordField}
+              />
+              <LoadingButton
+                loading={isLoading}
+                type="submit"
+                fullWidth
+                variant="contained"
+                disableElevation
+                sx={sx.login_button}
+                size="large"
+              >
+                Simpan
+              </LoadingButton>
+            </Box>
+          </Fade>
+        </Box>
+      </Zoom>
     </FormProvider>
   )
 }

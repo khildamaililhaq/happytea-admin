@@ -1,25 +1,137 @@
+/* eslint-disable consistent-return */
+/* eslint-disable no-unused-vars */
 import Axios from 'axios'
 import env from '@config/env'
+import store from '@lib/store'
+
+import toSearchParams from '@lib/toSearchParams'
+import * as cookies from '@lib/cookies'
+import { logInAction } from '@lib/auth/authSlice'
+import qs from 'qs'
 
 export { default as toFormData } from '@lib/toFormData'
 
+const client_id = env.CLIENT_ID
+const client_secret = env.CLIENT_SECRET
+
+function paramsSerializer(params) {
+  return qs.stringify(params, { arrayFormat: 'brackets' })
+}
+
+const identity = (value) => value
+
+const setBearerToken = (request) => {
+  const { getState } = store
+  const { auth } = getState()
+  const access_token = auth?.user?.access_token
+  // request.headers.common.Accept = 'application/json'
+  request.headers.common.Authorization = `Bearer ${access_token}`
+  return request
+}
+
 const api = Axios.create({
-  baseURL: `${env.IS_DEV ? env.MIRAGE_HOST : env.API_HOST}${env.API_NAMESPACE}`,
+  baseURL: `${env.IS_DEV && !env?.DISABLE_API_MOCK ? env.MIRAGE_HOST : env.API_HOST}${
+    env.API_NAMESPACE
+  }`,
+  paramsSerializer,
 })
 
+function logSuccess(value) {
+  console.log(['success', value]) // eslint-disable-line
+  return value
+}
+
+function logError(value) {
+  console.log(['error', value]) // eslint-disable-line
+  throw value
+}
+
+const refresh = (data, config = {}) =>
+  api.post(
+    'token',
+    toSearchParams({
+      ...data,
+      grant_type: 'refresh_token',
+      client_id,
+      client_secret,
+      scope: '',
+    }),
+    {
+      ...config,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+    }
+  )
+
+const handleError = async (error) => {
+  const config = error?.config
+  const refresh_token = cookies.getRefreshToken()
+  // logger.log([error?.response?.status, error?.config?.url, error])
+  if (error?.response?.status === 401) {
+    // store.dispatch(logOutAction())
+  }
+  if (error?.response?.status === 403 && !config?._retry && !!refresh_token) {
+    config._retry = true
+    try {
+      const { status, data } = await refresh({ refresh_token })
+      if (status === 200) {
+        //
+        store.dispatch(logInAction(data))
+      }
+    } catch (e) {
+      //
+    }
+  }
+  if (error?.response === undefined && error?.message) {
+    // eslint-disable-next-line no-console
+    console.log(error?.message) // ERROR NETWORK
+  }
+  throw error
+}
+
+api.interceptors.response.use(logSuccess, logError)
+
+const api_with_token = api
+
+api_with_token.interceptors.request.use(setBearerToken, identity)
+api_with_token.interceptors.response.use(identity, handleError)
+
 export const auth = {
+  //
   login: (data, config = {}) =>
     api.post(
       'auth/login',
       {
         ...data,
         grant_type: 'password',
-        client_id: env.CLIENT_ID,
-        client_secret: env.CLIENT_SECRET,
+        client_id,
+        client_secret,
         scope: '',
       },
       config
     ),
+
+  //
+  refresh: (data, config = {}) =>
+    api.post(
+      'token',
+      toSearchParams({
+        ...data,
+        grant_type: 'refresh_token',
+        client_id,
+        client_secret,
+        scope: '',
+      }),
+      {
+        ...config,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      }
+    ),
+
+  //
   forgotPassword: (data, config = {}) =>
     api.post(
       'auth/forgot',
@@ -28,6 +140,8 @@ export const auth = {
       },
       config
     ),
+
+  //
   resetPassword: (key, data, config = {}) =>
     api.post(
       `auth/reset-password/${key}`,
@@ -39,33 +153,33 @@ export const auth = {
 }
 
 export const driver = {
-  index: (config = {}) => api.get('/drivers', config),
-  show: (id, config = {}) => api.get(`/drivers/${id}`, config),
-  create: (data, config = {}) => api.post('/drivers', data, config),
-  update: (id, data, config = {}) => api.put(`/drivers/${id}`, data, config),
-  destroy: (id, config = {}) => api.delete(`/drivers/${id}`, config),
+  index: (config = {}) => api_with_token.get('/drivers', config),
+  show: (id, config = {}) => api_with_token.get(`/drivers/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/drivers', data, config),
+  update: (id, data, config = {}) => api_with_token.put(`/drivers/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/drivers/${id}`, config),
 }
 
 export const user = {
-  index: (config = {}) => api.get('/users', config),
-  show: (id, config = {}) => api.get(`/users/${id}`, config),
-  create: (data, config = {}) => api.post('/users', data, config),
-  update: (id, data, config = {}) => api.put(`/users/${id}`, data, config),
-  destroy: (id, config = {}) => api.delete(`/users/${id}`, config),
+  index: (config = {}) => api_with_token.get('/users', config),
+  show: (id, config = {}) => api_with_token.get(`/users/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/users', data, config),
+  update: (id, data, config = {}) => api_with_token.put(`/users/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/users/${id}`, config),
 }
 
 export const truck = {
-  index: (config = {}) => api.get('/trucks', config),
-  show: (id, config = {}) => api.get(`/trucks/${id}`, config),
-  create: (data, config = {}) => api.post('/trucks', data, config),
-  update: (id, data, config = {}) => api.put(`/trucks/${id}`, data, config),
-  destroy: (id, config = {}) => api.delete(`/trucks/${id}`, config),
+  index: (config = {}) => api_with_token.get('/trucks', config),
+  show: (id, config = {}) => api_with_token.get(`/trucks/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/trucks', data, config),
+  update: (id, data, config = {}) => api_with_token.put(`/trucks/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/trucks/${id}`, config),
 }
 
 export const route_trip = {
-  index: (config = {}) => api.get('/route_trips', config),
-  show: (id, config = {}) => api.get(`/route_trips/${id}`, config),
-  create: (data, config = {}) => api.post('/route_trips', data, config),
-  update: (id, data, config = {}) => api.put(`/route_trips/${id}`, data, config),
-  destroy: (id, config = {}) => api.delete(`/route_trips/${id}`, config),
+  index: (config = {}) => api_with_token.get('/route_trips', config),
+  show: (id, config = {}) => api_with_token.get(`/route_trips/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/route_trips', data, config),
+  update: (id, data, config = {}) => api_with_token.put(`/route_trips/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/route_trips/${id}`, config),
 }

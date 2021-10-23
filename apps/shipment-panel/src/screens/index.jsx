@@ -2,10 +2,14 @@ import { Switch, Route, Redirect } from 'react-router-dom'
 import path from '@config/path'
 import Auth from '@screens/Auth'
 import NotFound from '@screens/NotFound'
-// import loadable from '@loadable/component'
+import loadable from '@loadable/component'
 import useAuth from '@lib/auth/useAuth'
-import SecuredScreens from '@screens/SecuredScreens'
-// const SecuredScreens = loadable(() => import('@screens/SecuredScreens'))
+import pMinDelay from 'p-min-delay'
+import Spinner from '@components/Spinner'
+
+const SecuredScreens = loadable(() =>
+  pMinDelay(import(/* webpackPrefetch: true */ '@screens/SecuredScreens'), 600)
+)
 
 function Screens() {
   const { isLoggedIn } = useAuth()
@@ -17,11 +21,11 @@ function Screens() {
       </Route>
       {/*  */}
       <Route path={path.authRoot}>
-        {!isLoggedIn ? <Auth /> : <Redirect to={path.dashboard} />}
+        {!isLoggedIn ? <Auth /> : <Redirect to={path.securedRoot} />}
       </Route>
       {/*  */}
       <Route path={path.securedRoot}>
-        {isLoggedIn ? <SecuredScreens /> : <Redirect to={path.login} />}
+        {isLoggedIn ? <SecuredScreens fallback={<Spinner />} /> : <Redirect to={path.login} />}
       </Route>
       {/*  */}
       <Route component={NotFound} path={path.error404} />

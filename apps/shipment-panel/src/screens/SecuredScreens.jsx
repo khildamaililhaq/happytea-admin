@@ -1,11 +1,10 @@
 import { memo } from 'react'
-import { Switch, Route, Redirect } from 'react-router-dom'
-// import loadable from '@loadable/component'
+import { Switch, Route, Redirect, useRouteMatch } from 'react-router-dom'
+import loadable from '@loadable/component'
 import Layout from '@layouts/Main'
 import path from '@config/path'
 import feature from '@config/feature'
 import Order from '@screens/Order'
-
 import MasterDataAddress from '@screens/MasterData/Address'
 import MasterDataCheckpoint from '@screens/MasterData/Checkpoint'
 import MasterDataCostRate from '@screens/MasterData/CostRate'
@@ -19,13 +18,19 @@ import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
-import Dashboard from '@screens/Dashboard'
-// const Dashboard = loadable(() => import('@screens/Dashboard'))
+
+const Dashboard = loadable(() => import('@screens/Dashboard'))
 
 function SecuredScreens() {
+  const { path: routePath } = useRouteMatch()
+
   return (
     <Layout>
       <Switch>
+        <Route path={routePath} exact>
+          <Redirect to={path.dashboard} />
+        </Route>
+        {/*  */}
         <Route component={Dashboard} path={path.dashboard} />
         {/*  */}
         <Route

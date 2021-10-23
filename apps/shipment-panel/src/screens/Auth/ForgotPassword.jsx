@@ -1,16 +1,23 @@
-import { Fragment, memo, useMemo, useEffect } from 'react'
-import { Typography, Box, Button, Alert, Fade, CircularProgress } from '@mui/material'
+import { Fragment, memo } from 'react'
+import { Typography, Box, Zoom, TextField } from '@mui/material'
+import LoadingButton from '@mui/lab/LoadingButton'
+
 import { Link } from 'react-router-dom'
 import path from '@config/path'
 import { auth as api } from '@api'
 import { ButtonLink } from '@sanlog/components'
-import { ArrowBack as ArrowBackIcon } from '@mui/icons-material'
+import {
+  ArrowBack as ArrowBackIcon,
+  Email as EmailIcon,
+  Check as CheckIcon,
+} from '@mui/icons-material'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useDelay } from '@sanlog/dialog'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useMutation } from 'react-query'
-import EmailInput from './EmailInput'
+import useResetError from '@lib/useResetError'
+import useInputLabelProps from '@lib/useInputLabelProps'
 import sx from './sx'
 
 const schema = yup
@@ -19,10 +26,9 @@ const schema = yup
   })
   .required()
 
-function ForgotPassword() {
+const useForgotPassword = () => {
   const delay = useDelay()
-
-  const { error, isError, isLoading, isSuccess, mutate, reset } = useMutation(async (values) => {
+  const mutation = useMutation(async (values) => {
     try {
       await api.forgotPassword(values)
       await delay(600)
@@ -32,83 +38,108 @@ function ForgotPassword() {
     }
   })
 
-  useEffect(() => {
-    let active = true
-    if (error) {
-      setTimeout(() => {
-        if (active) {
-          reset()
-        }
-      }, 2400)
-    }
-    return () => {
-      active = false
-    }
-  }, [error, reset])
+  return mutation
+}
+
+function ForgotPassword() {
+  const InputLabelProps = useInputLabelProps()
+
+  const { error, isError, isLoading, isIdle, isSuccess, mutate, reset } = useForgotPassword()
+
+  useResetError(error, reset)
 
   const methods = useForm({
     defaultValues: { email: '' },
     resolver: yupResolver(schema),
   })
 
-  const { isDirty, isValid } = methods?.formState
-  const valid = useMemo(() => isDirty && isValid, [isDirty, isValid])
+  const { ref: passwordFieldRef, ...passwordField } = methods.register('email')
+
+  const { isValid } = methods?.formState
 
   return (
     <FormProvider {...methods}>
-      <Fade in>
+      <Zoom in>
         <Box sx={sx.form_container}>
           <Fragment>
             <Typography component="h1" variant="h3" sx={sx.title}>
               {isSuccess && 'Permintaan Diterima'}
               {isLoading && 'Harap Tunggu'}
-              {!isSuccess && !isLoading && 'Lupa Kata Sandi?'}
+              {isIdle && 'Lupa Kata Sandi?'}
+              {isError && 'Terjadi Kesalahan'}
             </Typography>
-            <Typography component="h1" variant="h6" sx={{ ...sx.sub_title, textAlign: 'center' }}>
-              {isSuccess &&
-                'Kami akan segera mengirimkan tautan pengaturan kata sandi ke email anda.'}
-              {isLoading && 'Permintaaan sedang di proses'}
-              {!isSuccess &&
-                !isLoading &&
-                'Silahkan masukkan alamat email untuk melakukan pengaturan ulang kata sandi.'}
-            </Typography>
-            <Fade in={!!isLoading} {...(isLoading ? { timeout: 600 } : {})}>
-              <CircularProgress sx={isLoading ? { mt: 2 } : { display: 'none', height: '0px' }} />
-            </Fade>
-            <Fade in={!!isSuccess} {...(isSuccess ? { timeout: 600 } : {})}>
-              <Box sx={isSuccess ? {} : { display: 'none' }}>
-                <ButtonLink
-                  startIcon={<ArrowBackIcon />}
-                  variant="contained"
-                  to={path.login}
-                  disableElevation
-                >
-                  Kembali
-                </ButtonLink>
-              </Box>
-            </Fade>
-            <Fade in={isError} {...(isError ? { timeout: 600 } : {})}>
-              <Alert
-                icon={false}
-                severity="error"
-                sx={isError ? { width: '100%', mt: 2 } : { display: 'none', padding: 0 }}
-              >
-                {error?.response?.data?.message}
-              </Alert>
-            </Fade>
-            <Fade
-              in={!isSuccess && !isLoading}
-              {...(!isSuccess && !isLoading ? { timeout: 600 } : {})}
+            <Typography
+              component="h1"
+              variant="h6"
+              sx={{
+                ...sx.sub_title,
+                textAlign: 'center',
+                ...(isError ? { color: (theme) => theme.palette.error.main } : {}),
+              }}
             >
+              {isSuccess && 'Email Beserta Petunjuk Reset Telah Di Kirim'}
+              {isLoading && 'Permintaaan sedang di proses'}
+              {isIdle && 'Kirim Petunjuk Reset Lewat Email'}
+              {isError && (error?.response?.data?.message ?? 'Harap Di Ulangi')}
+            </Typography>
+            <Box sx={isSuccess ? {} : { display: 'none' }}>
+              <ButtonLink
+                startIcon={<ArrowBackIcon />}
+                variant="contained"
+                to={path.login}
+                disableElevation
+              >
+                Kembali
+              </ButtonLink>
+            </Box>
+            <Zoom in={!isSuccess}>
               <Box
                 component="form"
                 noValidate
                 onSubmit={methods.handleSubmit(mutate)}
                 sx={{ ...sx.form, mt: 0 }}
               >
-                <EmailInput disabled={isError} />
-                <Button
-                  disabled={!valid || error}
+                <TextField
+                  disabled={isLoading}
+                  required
+                  fullWidth
+                  autoComplete="off"
+                  autoFocus
+                  InputLabelProps={InputLabelProps}
+                  InputProps={{
+                    inputProps: {
+                      spellCheck: false,
+                    },
+                    notched: false,
+                    startAdornment: (
+                      <Fragment>
+                        <EmailIcon
+                          color={isLoading ? 'disabled' : 'primary'}
+                          sx={sx.start_adornment}
+                        />
+                      </Fragment>
+                    ),
+                    endAdornment: (
+                      <Fragment>
+                        <CheckIcon
+                          color={isLoading ? 'disabled' : 'primary'}
+                          sx={{
+                            ...sx.end_adornment,
+                            ...(isValid ? {} : { visibility: 'hidden' }),
+                          }}
+                        />
+                      </Fragment>
+                    ),
+                  }}
+                  inputRef={passwordFieldRef}
+                  {...passwordField}
+                  onChange={(e) => {
+                    passwordField?.onChange?.(e)
+                    methods?.trigger?.(passwordField?.name)
+                  }}
+                />
+                <LoadingButton
+                  loading={isLoading}
                   type="submit"
                   fullWidth
                   variant="contained"
@@ -117,17 +148,24 @@ function ForgotPassword() {
                   size="large"
                 >
                   Kirim Email
-                </Button>
+                </LoadingButton>
                 <Box sx={{ ...sx.text_link_container, justifyContent: 'center' }}>
-                  <Typography component={Link} sx={sx.text_link} to={path.login}>
+                  <Typography
+                    component={isLoading ? 'span' : Link}
+                    sx={{
+                      ...sx.text_link,
+                      ...(isLoading ? { color: (theme) => theme.palette.grey[500] } : {}),
+                    }}
+                    to={path.login}
+                  >
                     Kembali
                   </Typography>
                 </Box>
               </Box>
-            </Fade>
+            </Zoom>
           </Fragment>
         </Box>
-      </Fade>
+      </Zoom>
     </FormProvider>
   )
 }

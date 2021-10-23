@@ -6,15 +6,24 @@ import {
 } from '@mui/icons-material'
 
 function TogglePassword(props) {
-  const { onToggle: handleToggle = () => null, type = 'password', sx = {} } = props
+  const {
+    onToggle: handleToggle = () => null,
+    type = 'password',
+    sx = {},
+    disabled = false,
+  } = props
 
   function handleClick() {
     handleToggle()
   }
 
   return (
-    <IconButton size="small" onClick={handleClick} sx={sx} color="primary">
-      {type === 'password' ? <VisibilityIcon /> : <VisibilityOffIcon />}
+    <IconButton size="small" onClick={handleClick} sx={sx} color="primary" disabled={disabled}>
+      {type === 'password' ? (
+        <VisibilityIcon color={disabled ? 'disabled' : 'primary'} />
+      ) : (
+        <VisibilityOffIcon color={disabled ? 'disabled' : 'primary'} />
+      )}
     </IconButton>
   )
 }

@@ -9,7 +9,7 @@ env.CLIENT_SECRET = process.env.REACT_APP_CLIENT_SECRET
 env.CLIENT_ID = process.env.REACT_APP_CLIENT_ID
 
 // dev
-env.FORCE_MOCK = `${process.env.REACT_APP_FORCE_MOCK}`.toLowerCase() === 'true'
+env.DISABLE_API_MOCK = `${process.env.REACT_APP_DISABLE_API_MOCK}`.toLowerCase() === 'true'
 env.EXAMPLE_ACCESS_TOKEN = process.env.REACT_APP_EXAMPLE_ACCESS_TOKEN
 env.EXAMPLE_REFRESH_TOKEN = process.env.REACT_APP_EXAMPLE_REFRESH_TOKEN
 

@@ -12,7 +12,7 @@ function paginator(items, request) {
   const per_page = parseInt(request?.queryParams?.per_page ?? 10, 10)
   const offset = (current_page - 1) * per_page
   const paginatedItems = items?.slice?.(offset)?.slice?.(0, per_page)
-  const total_page = Math.ceil(items.length / per_page)
+  const total_page = Math.ceil(items?.length / per_page)
 
   const paginatedMaps = (item) => ({
     ...item?.attrs,
@@ -160,10 +160,10 @@ export default (env) => {
       this.urlPrefix = env.MIRAGE_HOST
       this.namespace = env.API_NAMESPACE
 
-      // auth
       this.post(
-        '/auth/login',
-        async () => {
+        '/token',
+        async (...[, request]) => {
+          console.log(request)
           return new Response(
             200,
             {},
@@ -174,6 +174,24 @@ export default (env) => {
               refresh_token: env.EXAMPLE_REFRESH_TOKEN,
             }
           )
+        },
+        { timing }
+      )
+
+      // auth
+      this.post(
+        '/auth/login',
+        async (...[, request]) => {
+          const values = JSON.parse(request?.requestBody ?? {})
+          const success = values?.username?.endsWith('.com')
+          const successResponse = {
+            token_type: 'Bearer',
+            expires_in: 31536000,
+            access_token: env.EXAMPLE_ACCESS_TOKEN,
+            refresh_token: env.EXAMPLE_REFRESH_TOKEN,
+          }
+          const responseData = success ? successResponse : { message: 'Terjadi Kesalahan' }
+          return new Response(success ? 200 : 422, {}, responseData)
         },
         { timing }
       )

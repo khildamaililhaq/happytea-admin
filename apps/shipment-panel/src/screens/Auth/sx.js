@@ -39,6 +39,13 @@ const sx = {
     color: (theme) => theme.palette.primary.main,
     textDecoration: 'none',
     justifySelf: 'flex-end',
+    '&:focus': {
+      outline: 'none',
+      textDecoration: 'underline',
+    },
+    '&:hover': {
+      textDecoration: 'underline',
+    },
   },
   text_link_container: {
     mt: 3,
