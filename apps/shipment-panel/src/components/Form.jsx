@@ -7,9 +7,10 @@ import { Close as CloseIcon, Save as SaveIcon, Delete as DeleteIcon } from '@mui
 function Form(props) {
   const { children, title, onSubmit, onDelete, ...methods } = props
   const { goBack } = useHistory()
+  const { handleSubmit } = methods
   return (
     <FormProvider {...methods}>
-      <Box sx={{ p: 2 }} component="form" onSubmit={methods.handleSubmit(onSubmit)}>
+      <Box sx={{ p: 2 }} component="form" onSubmit={handleSubmit(onSubmit)}>
         <Paper variant="outlined" square>
           <Stack sx={{ p: 2 }} direction="row">
             <Typography variant="h6" sx={{ flex: 1 }}>

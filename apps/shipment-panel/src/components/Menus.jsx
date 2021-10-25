@@ -1,5 +1,3 @@
-/* eslint-disable react/no-array-index-key */
-
 import { useMemo, memo } from 'react'
 import {
   Box,
@@ -9,21 +7,41 @@ import {
   AccordionDetails,
   Typography,
   alpha,
+  Divider,
 } from '@mui/material'
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
+import { Sanlog as SanlogIcon } from '@sanlog/icons'
 
 const sx = {
   menu_container: {
-    borderRight: (theme) => `1px solid ${theme.palette.grey[200]}`,
+    position: 'absolute',
+    width: '100%',
+    display: 'flex',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
   menu_overflow: {
-    width: '235px',
+    width: '100%',
     overflowY: 'auto',
     position: 'relative',
     flex: 1,
+    '&::-webkit-scrollbar': {
+      width: 6,
+      height: 6,
+    },
+    '&::-webkit-scrollbar-track': {
+      backgroundColor: 'rgba(0,0,0,0.05)',
+      // boxShadow: '1px 0px 2px 1px rgb(0, 0, 0, 0.1) inset',
+    },
+    '&::-webkit-scrollbar-thumb': {
+      borderRadius: 0,
+      backgroundColor: '#CCCCCC',
+    },
   },
   menu: {
     position: 'absolute',
@@ -92,6 +110,7 @@ function useMenuMapper() {
                     ...sx.menu_button,
                   }}
                   className={clsx(nestedPath === pathname && 'active')}
+                  // eslint-disable-next-line react/no-array-index-key
                   key={nestedIndex}
                   to={nestedPath}
                 >
@@ -124,6 +143,12 @@ function Menus(props) {
   const mapper = useMenuMapper()
   return (
     <Stack sx={sx.menu_container}>
+      <Box sx={{ height: 58 }}>
+        <Box sx={{ color: 'primary.main', p: 1 }}>
+          <SanlogIcon />
+        </Box>
+      </Box>
+      <Divider />
       <Box sx={sx.menu_overflow}>
         <Stack sx={sx.menu}>{arrays.map(mapper)}</Stack>
       </Box>
@@ -131,4 +156,8 @@ function Menus(props) {
   )
 }
 
-export default memo(Menus)
+const MemoizedMenus = memo(Menus)
+
+MemoizedMenus.displayName = 'Menu'
+
+export default MemoizedMenus

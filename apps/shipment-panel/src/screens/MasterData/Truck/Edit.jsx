@@ -1,55 +1,57 @@
-import { Grid } from '@mui/material'
-import { memo, useMemo } from 'react'
-import useDeepCompareEffect from 'use-deep-compare-effect'
+//
+import { memo } from 'react'
 import { useParams } from 'react-router-dom'
 import { useQuery, useMutation } from 'react-query'
 import { useForm } from 'react-hook-form'
 import { truck as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
 import Form from '@components/Form'
 import useHandleDelete from '@lib/useHandleDelete'
+import useResetForm from '@lib/useResetForm'
+//
+import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
+import config from './config'
+
+import Fields from './Fields'
 
 function Edit() {
+  //
+  const form_title = `Ubah Data ${config.title}`
+
   const { id } = useParams()
-  const handleDelete = useHandleDelete(api, 'Anda Akan Menghapus Truk', 'Lanjutkan')
 
-  const result = useQuery(['truck_edit', { id }], async () => (await api?.show?.(id))?.data ?? null)
+  const handleDelete = useHandleDelete(api, `Anda Akan Menghapus ${config.title}`, 'Lanjutkan')
 
-  const mutation = useMutation(async (data) => api?.update?.(id, toFormData(data)))
+  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+
+  const result = useQuery([`show:${config.name}`, { id }], showFn(id))
+
+  const { data, isSuccess } = result
+
+  const updateFn = (_id) => async (values) => api?.update?.(_id, toFormData(values))
+
+  const mutation = useMutation(updateFn(id))
+
+  const { mutate } = mutation
 
   const defaultValues = useDefaultValues()
+  const resolver = useResolver()
 
-  const methods = useForm({ defaultValues })
+  const methods = useForm({ defaultValues, resolver })
 
-  useDeepCompareEffect(() => {
-    methods.reset({
-      id: result?.data?.id ?? '',
-      brand: result?.data?.brand ?? '',
-      plate_number: result?.data?.plate_number ?? '',
-      status: result?.data?.status ?? '',
-      year: result?.data?.year ?? '',
-    })
-  }, [result, methods])
+  const { reset } = methods
 
-  const onSubmit = useMemo(() => (data) => mutation.mutate(data), [mutation])
+  useResetForm(data, defaultValues, isSuccess, reset)
 
   return (
-    <Form title="Ubah Data Truk" onSubmit={onSubmit} onDelete={handleDelete(id)} {...methods}>
-      <input type="hidden" name="id" />
-      <Grid rowSpacing={4} columnSpacing={4} p={2} container>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="brand" label="Merek" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="plate_number" label="Nomor Polisi" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="year" label="Tahun" />
-        </Grid>
-      </Grid>
+    <Form title={form_title} onSubmit={mutate} onDelete={handleDelete(id)} {...methods}>
+      <Fields />
     </Form>
   )
 }
 
-export default memo(Edit)
+const MemoizedEdit = memo(Edit)
+
+MemoizedEdit.displayName = `${config.name}_EDIT`
+
+export default MemoizedEdit

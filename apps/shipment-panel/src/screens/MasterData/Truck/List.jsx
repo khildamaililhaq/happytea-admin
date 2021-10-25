@@ -1,23 +1,26 @@
-import { Paper, Stack, Button } from '@mui/material'
+//
+import { Paper, Stack } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
-import { BaseTable, SvgImage, ButtonLink } from '@sanlog/components'
-import { ReactComponent as AddIcon } from '@assets/add_icon.svg'
-import { ReactComponent as ExportIcon } from '@assets/export_icon.svg'
-import { useRouteMatch } from 'react-router-dom'
+import { BaseTable } from '@sanlog/components'
 import { truck as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
+import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
-
+//
+import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
 
 function List() {
-  const { path } = useRouteMatch()
-
+  //
   const result = useTableQuery('truck_index', api)
 
+  const { isLoading, isFetching } = result
+
   const data = useData(result?.data?.data)
+
+  const meta = result?.data?.meta
 
   const columns = useColumns()
 
@@ -42,35 +45,17 @@ function List() {
       >
         <Stack direction="row" spacing={2} pb={2}>
           <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
-            <ButtonLink
-              disableElevation
-              color="primary"
-              variant="contained"
-              startIcon={<SvgImage icon={AddIcon} sx={{ color: 'white', width: 24, height: 24 }} />}
-              to={`${path}/create`}
-            >
-              Tambah Truk
-            </ButtonLink>
-            <Button
-              disableElevation
-              color="primary"
-              variant="contained"
-              startIcon={
-                <SvgImage icon={ExportIcon} sx={{ color: 'white', width: 24, height: 24 }} />
-              }
-            >
-              Export Data
-            </Button>
+            <CreateButton label="Tambah Truk" />
           </Stack>
         </Stack>
         <Paper variant="outlined" square>
-          <BaseTable {...tableProps} loading={result?.isLoading || result?.isFetching} />
+          <BaseTable {...tableProps} loading={isLoading} />
           <TableFooter
-            totalPage={result?.data?.total_page}
-            currentPage={result?.data?.current_page}
-            totalData={result?.data?.total_data}
+            totalPage={1}
+            currentPage={meta?.current_page}
+            totalData={meta?.total}
             title="Truk"
-            loading={result?.isLoading || result?.isFetching}
+            loading={isLoading || isFetching}
           />
         </Paper>
       </Stack>
@@ -78,4 +63,8 @@ function List() {
   )
 }
 
-export default memo(List)
+const MemoizedList = memo(List)
+
+MemoizedList.displayName = `${config.name}_LIST`
+
+export default MemoizedList

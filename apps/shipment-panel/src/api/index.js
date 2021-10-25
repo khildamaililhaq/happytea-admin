@@ -6,7 +6,7 @@ import store from '@lib/store'
 
 import toSearchParams from '@lib/toSearchParams'
 import * as cookies from '@lib/cookies'
-import { logInAction } from '@lib/auth/authSlice'
+import { logInAction, logOutAction } from '@lib/auth/authSlice'
 import qs from 'qs'
 
 export { default as toFormData } from '@lib/toFormData'
@@ -64,12 +64,43 @@ const refresh = (data, config = {}) =>
     }
   )
 
+const handleAuthError = async (_error) => {
+  const config = _error?.config
+  const refresh_token = cookies.getRefreshToken()
+
+  if (_error?.response?.status === 401 && !config?._retry && !!refresh_token) {
+    config._retry = true
+    try {
+      const { status, data } = await refresh({ refresh_token })
+      if (status === 200) {
+        //
+        store.dispatch(logInAction(data))
+        return api(config)
+      }
+    } catch (e) {
+      //
+      store.dispatch(logOutAction())
+      cookies.removeRefreshToken()
+    }
+  }
+  throw _error
+}
+
 const handleError = async (error) => {
   const config = error?.config
   const refresh_token = cookies.getRefreshToken()
   // logger.log([error?.response?.status, error?.config?.url, error])
-  if (error?.response?.status === 401) {
-    // store.dispatch(logOutAction())
+  if (error?.response?.status === 401 && !config?._retry && !!refresh_token) {
+    config._retry = true
+    try {
+      const { status, data } = await refresh({ refresh_token })
+      if (status === 200) {
+        //
+        store.dispatch(logInAction(data))
+      }
+    } catch (e) {
+      //
+    }
   }
   if (error?.response?.status === 403 && !config?._retry && !!refresh_token) {
     config._retry = true
@@ -156,7 +187,8 @@ export const driver = {
   index: (config = {}) => api_with_token.get('/drivers', config),
   show: (id, config = {}) => api_with_token.get(`/drivers/${id}`, config),
   create: (data, config = {}) => api_with_token.post('/drivers', data, config),
-  update: (id, data, config = {}) => api_with_token.put(`/drivers/${id}`, data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/drivers/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/drivers/${id}`, config),
 }
 
@@ -164,22 +196,50 @@ export const user = {
   index: (config = {}) => api_with_token.get('/users', config),
   show: (id, config = {}) => api_with_token.get(`/users/${id}`, config),
   create: (data, config = {}) => api_with_token.post('/users', data, config),
-  update: (id, data, config = {}) => api_with_token.put(`/users/${id}`, data, config),
+  update: (id, data, config = {}) => api_with_token.post(`/users/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/users/${id}`, config),
 }
 
 export const truck = {
-  index: (config = {}) => api_with_token.get('/trucks', config),
-  show: (id, config = {}) => api_with_token.get(`/trucks/${id}`, config),
-  create: (data, config = {}) => api_with_token.post('/trucks', data, config),
-  update: (id, data, config = {}) => api_with_token.put(`/trucks/${id}`, data, config),
-  destroy: (id, config = {}) => api_with_token.delete(`/trucks/${id}`, config),
+  index: (config = {}) => api_with_token.get('/masters/trucks', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/trucks/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/trucks', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/trucks/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/trucks/${id}`, config),
 }
 
 export const route_trip = {
   index: (config = {}) => api_with_token.get('/route_trips', config),
   show: (id, config = {}) => api_with_token.get(`/route_trips/${id}`, config),
   create: (data, config = {}) => api_with_token.post('/route_trips', data, config),
-  update: (id, data, config = {}) => api_with_token.put(`/route_trips/${id}`, data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/route_trips/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/route_trips/${id}`, config),
+}
+
+export const role = {
+  index: (config = {}) => api_with_token.get('/masters/roles', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/roles/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/roles', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.put(`/masters/roles/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/roles/${id}`, config),
+}
+
+export const permission = {
+  index: (config = {}) => api_with_token.get('/masters/permissions', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/permissions/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/permissions', data, config),
+  update: (id, data, config = {}) => api_with_token.put(`/masters/permissions/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/permissions/${id}`, config),
+}
+
+export const customer = {
+  index: (config = {}) => api_with_token.get('/masters/customers', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/customers/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/customers', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/customers/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/customers/${id}`, config),
 }
