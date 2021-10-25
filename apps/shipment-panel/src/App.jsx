@@ -13,6 +13,7 @@ import { QueryClientProvider } from 'react-query'
 import queryClient from '@lib/queryClient'
 import { DiaProvider } from '@sanlog/dialog'
 import AuthGateway from '@lib/auth/AuthGateway'
+import HtmlHeader from '@components/HtmlHeader'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <ThemeProvider theme={theme}>
               <BrowserRouter>
+                <HtmlHeader />
                 <AuthGateway>
                   <DiaProvider>
                     <SnackbarProvider>

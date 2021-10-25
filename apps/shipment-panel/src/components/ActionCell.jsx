@@ -5,7 +5,8 @@ import { ReactComponent as EditIcon } from '@assets/edit_icon.svg'
 import { ReactComponent as TrashIcon } from '@assets/trash_icon.svg'
 import { useRouteMatch } from 'react-router-dom'
 
-const ActionCell = (...[cellProps]) => {
+const ActionCell = (...args) => {
+  const [cellProps] = args
   const rowValues = cellProps?.cell?.row?.original
   const { path } = useRouteMatch()
 
@@ -19,16 +20,18 @@ const ActionCell = (...[cellProps]) => {
 
   return (
     <Stack direction="row" spacing={0.5} justifyContent="flex-end">
-      <Tooltip title="Edit">
+      <Tooltip title="Ubah">
         <IconButtonLink size="small" to={`${path}/${rowValues.id}`}>
           <SvgImage icon={EditIcon} sx={sx.svg} />
         </IconButtonLink>
       </Tooltip>
-      <Tooltip title="Delete">
-        <IconButton size="small" onClick={rowValues?.handleDelete ?? (() => null)}>
-          <SvgImage icon={TrashIcon} sx={sx.svg} />
-        </IconButton>
-      </Tooltip>
+      {rowValues?.handleDelete && (
+        <Tooltip title="Hapus">
+          <IconButton size="small" onClick={rowValues?.handleDelete ?? (() => null)}>
+            <SvgImage icon={TrashIcon} sx={sx.svg} />
+          </IconButton>
+        </Tooltip>
+      )}
     </Stack>
   )
 }

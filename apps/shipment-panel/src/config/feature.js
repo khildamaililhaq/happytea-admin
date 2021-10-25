@@ -10,7 +10,7 @@ const hide_production = false
 const feature = {
   authLogin: ready,
   authForgotPassword: not_ready,
-  masterDataTruck: not_ready ? display_production : hide_production || env.IS_DEV,
+  masterDataTruck: ready,
   masterDataRouteTrip: not_ready ? display_production : hide_production || env.IS_DEV,
   masterDataDriver: not_ready ? display_production : hide_production || env.IS_DEV,
   order: not_ready ? display_production : hide_production || env.IS_DEV,

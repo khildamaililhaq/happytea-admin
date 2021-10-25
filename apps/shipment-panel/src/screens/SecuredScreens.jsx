@@ -15,6 +15,9 @@ import MasterDataRoleAccess from '@screens/MasterData/RoleAccess'
 import MasterDataRouteTrip from '@screens/MasterData/RouteTrip'
 import MasterDataTruck from '@screens/MasterData/Truck'
 import MasterDataUserAccount from '@screens/MasterData/UserAccount'
+import MasterDataRole from '@screens/MasterData/Role'
+import MasterDataPermission from '@screens/MasterData/Permission'
+import MasterDataCustomer from '@screens/MasterData/Customer'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -52,6 +55,9 @@ function SecuredScreens() {
         <Route component={MasterDataPayload} path={path.masterPayload} />
         <Route component={MasterDataRoleAccess} path={path.masterRoleAccess} />
         <Route component={MasterDataUserAccount} path={path.masterUserAccount} />
+        <Route component={MasterDataRole} path={path.masterRole} />
+        <Route component={MasterDataPermission} path={path.masterPermission} />
+        <Route component={MasterDataCustomer} path={path.masterCustomer} />
         {/*  */}
         <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />

@@ -1,13 +1,10 @@
-/* eslint-disable no-unused-vars */
-
 import { useMemo } from 'react'
-import { useMutation, useQueryClient } from 'react-query'
+import { useMutation } from 'react-query'
 import { useDiaApiConfirm } from '@sanlog/dialog'
 
 const useHandleDelete = (api, title, subTitle) => {
   const confirm = useDiaApiConfirm()
   const { mutateAsync } = useMutation(async (id) => api?.destroy?.(id))
-  const client = useQueryClient()
 
   const handleDelete = useMemo(
     () => (id) =>

@@ -1,10 +1,13 @@
+//
 import { Switch, Route, useRouteMatch } from 'react-router-dom'
 import { memo } from 'react'
+
+//
 import List from './List'
 import Edit from './Edit'
 import Create from './Create'
 
-function Truck() {
+function Index() {
   const { path } = useRouteMatch()
   return (
     <Switch>
@@ -15,4 +18,8 @@ function Truck() {
   )
 }
 
-export default memo(Truck)
+const MemoizedIndex = memo(Index)
+
+MemoizedIndex.displayName = 'TruckIndex'
+
+export default MemoizedIndex

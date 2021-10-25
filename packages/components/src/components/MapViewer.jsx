@@ -1,9 +1,8 @@
-/* eslint-disable no-unused-vars */
-import { useState, forwardRef, Component } from 'react'
+import { useState, forwardRef } from 'react'
 import { Box } from '@mui/material'
 import MapGL, { Marker, NavigationControl, FullscreenControl } from 'react-map-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
-import mapboxgl from 'mapbox-gl' // eslint-disable-line
+import mapboxgl from 'mapbox-gl'
 import { SvgImage } from '@sanlog/components'
 import { ReactComponent as PointerSVG } from './Pointer.svg'
 

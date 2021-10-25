@@ -1,36 +1,45 @@
-import { Grid } from '@mui/material'
-import { useMemo, memo } from 'react'
+//
+import { memo, Fragment } from 'react'
 import { useMutation } from 'react-query'
 import { useForm } from 'react-hook-form'
-import { route_trip as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
+import { truck as api, toFormData } from '@api'
 import Form from '@components/Form'
+import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
+//
+import config from './config'
+import Fields from './Fields'
+import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 
 function Create() {
-  const mutation = useMutation(async (data) => api?.create?.(toFormData(data)))
+  const form_title = `Tambah Data ${config.title}`
+  //
+  const createFn = async (values) => api?.create?.(toFormData(values))
+
+  const mutation = useMutation(createFn)
+
+  const { mutate, isSuccess, data } = mutation
+
+  const id = data?.data?.id
+
+  useAfterSuccesCreate(isSuccess, id)
 
   const defaultValues = useDefaultValues()
+  const resolver = useResolver()
 
-  const methods = useForm({ defaultValues })
-
-  const onSubmit = useMemo(() => (data) => mutation.mutate(data), [mutation])
+  const methods = useForm({ defaultValues, resolver })
 
   return (
-    <Form title="Tambah Data Truk" onSubmit={onSubmit} {...methods}>
-      <Grid rowSpacing={4} columnSpacing={4} p={2} container>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="brand" label="Merek" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="plate_number" label="Nomor Polisi" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="year" label="Tahun" />
-        </Grid>
-      </Grid>
-    </Form>
+    <Fragment>
+      <Form title={form_title} onSubmit={mutate} {...methods}>
+        <Fields />
+      </Form>
+    </Fragment>
   )
 }
 
-export default memo(Create)
+const MemoizedCreate = memo(Create)
+
+MemoizedCreate.displayName = `${config.name}_CREATE`
+
+export default memo(MemoizedCreate)
