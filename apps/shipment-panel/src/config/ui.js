@@ -1,4 +1,4 @@
 export default {
   //
-  sideNavWidth: 235,
+  sideNavWidth: 260,
 }
