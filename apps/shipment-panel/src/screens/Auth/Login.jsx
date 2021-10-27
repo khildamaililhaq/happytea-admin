@@ -43,7 +43,7 @@ const useLogin = () => {
     },
     {
       onError: (error) => {
-        console.log(error)
+        console.log(error?.response)
       },
     }
   )
@@ -100,7 +100,8 @@ function Login() {
           >
             {isSuccess && 'Mengarahkan Anda Ke Dashboard'}
             {isLoading && 'Melakuan Pengecekan'}
-            {isError && 'Kesalahan Di Email Atau Password'}
+            {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
+            {isError && error?.response && 'Kesalahan Di Email Atau Password'}
             {isIdle && 'Silahkan Masuk Ke Panel Admin Sanlog'}
           </Typography>
           <Zoom in={!isSuccess}>

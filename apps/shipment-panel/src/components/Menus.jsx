@@ -14,6 +14,7 @@ import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { Sanlog as SanlogIcon } from '@sanlog/icons'
+import path from '@config/path'
 
 const sx = {
   menu_container: {
@@ -109,7 +110,9 @@ function useMenuMapper() {
                   sx={{
                     ...sx.menu_button,
                   }}
-                  className={clsx(nestedPath === pathname && 'active')}
+                  className={clsx(
+                    nestedPath === pathname && pathname !== path.secureError404 && 'active'
+                  )}
                   // eslint-disable-next-line react/no-array-index-key
                   key={nestedIndex}
                   to={nestedPath}

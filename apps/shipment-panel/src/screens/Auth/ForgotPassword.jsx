@@ -80,7 +80,10 @@ function ForgotPassword() {
               {isSuccess && 'Email Beserta Petunjuk Reset Telah Di Kirim'}
               {isLoading && 'Permintaaan sedang di proses'}
               {isIdle && 'Kirim Petunjuk Reset Lewat Email'}
-              {isError && (error?.response?.data?.message ?? 'Harap Di Ulangi')}
+              {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
+              {isError &&
+                error?.response &&
+                (error?.response?.data?.message ?? 'Salah Memasukan Data')}
             </Typography>
             <Box sx={isSuccess ? {} : { display: 'none' }}>
               <ButtonLink

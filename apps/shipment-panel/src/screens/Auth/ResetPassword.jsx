@@ -84,7 +84,10 @@ function ResetPassword() {
           >
             {isSuccess && 'Silahkan Login Dengan Password Baru'}
             {isLoading && 'Memproses Password Baru'}
-            {isError && (error?.response?.data?.message ?? 'Harap Di Ulangi')}
+            {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
+            {isError &&
+              error?.response &&
+              (error?.response?.data?.message ?? 'Salah Memasukan Data')}
             {isIdle && !passwordError && !confirmPasswordError && 'Masukan Password Baru'}
             {passwordError || confirmPasswordError}
           </Typography>
