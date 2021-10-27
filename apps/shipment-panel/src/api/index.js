@@ -231,3 +231,39 @@ export const customer = {
     api_with_token.post(`/masters/customers/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/customers/${id}`, config),
 }
+
+export const province = {
+  index: (config = {}) => api_with_token.get('/masters/provinces', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/provinces/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/provinces', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/provinces/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/provinces/${id}`, config),
+}
+
+export const city = {
+  index: (config = {}) => api_with_token.get('/masters/cities', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/cities/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/cities', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/cities/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/cities/${id}`, config),
+}
+
+export const district = {
+  index: (config = {}) => api_with_token.get('/masters/districts', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/districts/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/districts', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/districts/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/districts/${id}`, config),
+}
+
+export const subdistrict = {
+  index: (config = {}) => api_with_token.get('/masters/subdistricts', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/subdistricts/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/subdistricts', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/subdistricts/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/subdistricts/${id}`, config),
+}

@@ -16,7 +16,7 @@ export default [
     MasterIcon,
     [
       ['Karyawan', path.secureError404],
-      ['Customer', path.masterCustomer],
+      ['Customer', path.secureError404],
       ['Tujuan', path.secureError404],
       ['Plant', path.secureError404],
       ['Garasi / Pool', path.secureError404],
@@ -24,6 +24,10 @@ export default [
       ['Pengguna', path.secureError404],
       ['Role', path.masterRole],
       ['Permission', path.masterPermission],
+      ['Provinsi', path.masterProvince],
+      ['Kota', path.masterCity],
+      ['Kecamatan', path.masterDistrict],
+      ['Kelurahan', path.masterSubdistrict],
     ],
   ],
   [

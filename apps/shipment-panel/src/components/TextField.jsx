@@ -36,4 +36,8 @@ function TextField(props) {
   )
 }
 
-export default memo(TextField)
+const MemoizedTextField = memo(TextField)
+
+MemoizedTextField.displayName = 'TextField'
+
+export default MemoizedTextField

@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom'
 import { useQuery, useMutation } from 'react-query'
 import { useForm } from 'react-hook-form'
 import { route_trip as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
+import TextField from '@components/TextField'
 import Form from '@components/Form'
 import useHandleDelete from '@lib/useHandleDelete'
 import useDefaultValues from './useDefaultValues'
@@ -45,22 +45,22 @@ function Edit() {
       <input type="hidden" name="id" />
       <Grid rowSpacing={4} columnSpacing={4} p={2} container>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="code" label="Kode" />
+          <TextField name="code" label="Kode" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="destination" label="Tujuan" />
+          <TextField name="destination" label="Tujuan" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="lead_time" label="Lead Time" />
+          <TextField name="lead_time" label="Lead Time" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="round_trip" label="Round Trip" />
+          <TextField name="round_trip" label="Round Trip" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="truck_type" label="Tipe Truk" />
+          <TextField name="truck_type" label="Tipe Truk" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="capacity" label="Kapasitas" />
+          <TextField name="capacity" label="Kapasitas" />
         </Grid>
       </Grid>
     </Form>

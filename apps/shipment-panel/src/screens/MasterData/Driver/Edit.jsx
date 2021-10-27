@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom'
 import { useQuery, useMutation } from 'react-query'
 import { useForm } from 'react-hook-form'
 import { driver as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
+import TextField from '@components/TextField'
 import FileInput from '@components/FileInput'
 import Form from '@components/Form'
 import useHandleDelete from '@lib/useHandleDelete'
@@ -46,22 +46,22 @@ function Edit() {
       <input type="hidden" name="id" />
       <Grid rowSpacing={4} columnSpacing={4} p={2} container>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="name" label="Nama" />
+          <TextField name="name" label="Nama" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="nik" label="NIK" />
+          <TextField name="nik" label="NIK" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="phone" label="HP" />
+          <TextField name="phone" label="HP" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="address" label="Alamat" />
+          <TextField name="address" label="Alamat" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="bank" label="Bank" />
+          <TextField name="bank" label="Bank" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="bank_account" label="Rekening" />
+          <TextField name="bank_account" label="Rekening" />
         </Grid>
         <Grid xs={12} component={Stack} direction="row" justifyContent="flex-start" item>
           <FileInput name="avatar" label="Avatar" />
