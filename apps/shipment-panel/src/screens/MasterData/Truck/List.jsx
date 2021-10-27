@@ -13,8 +13,7 @@ import useColumns from './useColumns'
 import useData from './useData'
 
 function List() {
-  //
-  const result = useTableQuery('truck_index', api)
+  const result = useTableQuery([config.name, 'list'], api)
 
   const { isLoading, isFetching } = result
 
@@ -45,16 +44,16 @@ function List() {
       >
         <Stack direction="row" spacing={2} pb={2}>
           <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
-            <CreateButton label="Tambah Truk" />
+            <CreateButton label={`Tambah ${config.title}`} />
           </Stack>
         </Stack>
-        <Paper variant="outlined" square>
-          <BaseTable {...tableProps} loading={isLoading} />
+        <Paper variant="outlined" sx={{ borderRadius: 3, p: 0.5 }}>
+          <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
           <TableFooter
-            totalPage={1}
+            totalPage={meta?.total_page}
             currentPage={meta?.current_page}
-            totalData={meta?.total}
-            title="Truk"
+            totalData={meta?.total_data}
+            title={config.title}
             loading={isLoading || isFetching}
           />
         </Paper>

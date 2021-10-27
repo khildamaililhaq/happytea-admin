@@ -1,51 +1,59 @@
-//
 import { memo } from 'react'
 import { useParams } from 'react-router-dom'
-import { useQuery, useMutation } from 'react-query'
+import { useQuery } from 'react-query'
 import { useForm } from 'react-hook-form'
-import { truck as api, toFormData } from '@api'
+import { truck as api } from '@api'
 import Form from '@components/Form'
-import useHandleDelete from '@lib/useHandleDelete'
-import useResetForm from '@lib/useResetForm'
-//
+import useMapToDefault from '@lib/useMapToDefault'
+import useUpdateHandler from '@lib/useUpdateHandler'
+import useDestroyHandler from '@lib/useDestroyHandler'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 import config from './config'
-
 import Fields from './Fields'
 
 function Edit() {
   //
   const form_title = `Ubah Data ${config.title}`
 
-  const { id } = useParams()
-
-  const handleDelete = useHandleDelete(api, `Anda Akan Menghapus ${config.title}`, 'Lanjutkan')
-
-  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
-
-  const result = useQuery([`show:${config.name}`, { id }], showFn(id))
-
-  const { data, isSuccess } = result
-
-  const updateFn = (_id) => async (values) => api?.update?.(_id, toFormData(values))
-
-  const mutation = useMutation(updateFn(id))
-
-  const { mutate } = mutation
-
   const defaultValues = useDefaultValues()
+
+  const mapToDefault = useMapToDefault(defaultValues)
+
   const resolver = useResolver()
+
+  const { handler: handleUpdate, isLoading: isLoadingUpdate } = useUpdateHandler(
+    api?.update,
+    `Anda Akan Mengubah ${config.title}`,
+    defaultValues
+  )
+
+  const { handler: handleDestroy, isLoading: isLoadingDestroy } = useDestroyHandler(
+    api?.destroy,
+    `Anda Akan Menghapus ${config.title}`
+  )
 
   const methods = useForm({ defaultValues, resolver })
 
   const { reset } = methods
 
-  useResetForm(data, defaultValues, isSuccess, reset)
+  const { id } = useParams()
+
+  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+
+  useQuery([config.name, 'show', { id }], showFn(id), {
+    onSuccess: (values) => reset(mapToDefault(values)),
+  })
 
   return (
-    <Form title={form_title} onSubmit={mutate} onDelete={handleDelete(id)} {...methods}>
-      <Fields />
+    <Form
+      title={form_title}
+      loading={isLoadingUpdate || isLoadingDestroy}
+      onSubmit={handleUpdate(id)}
+      onDelete={handleDestroy(id)}
+      {...methods}
+    >
+      <Fields disabled={isLoadingUpdate || isLoadingDestroy} />
     </Form>
   )
 }

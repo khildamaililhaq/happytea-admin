@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { ReactComponent as DashboardIcon } from '@assets/dashboard_icon.svg'
 import { ReactComponent as OrderIcon } from '@assets/order_icon.svg'
 import { ReactComponent as QueueIcon } from '@assets/queue_icon.svg'
@@ -15,39 +16,39 @@ export default [
     MasterIcon,
     [
       ['Truk', path.masterTruck],
-      ['Pengemudi', path.masterDriver],
-      ['Rute / Perjalanan', path.masterRouteTrip],
-      ['Tarif Biaya', path.masterCostRate],
-      ['Garasi / Pool', path.masterGarage],
-      ['Pos Pemeriksaan', path.masterCheckpoint],
-      ['Alamat', path.masterAddress],
-      ['Muatan', path.masterPayload],
-      ['Akses Pengguna', path.masterRoleAccess],
-      ['Akun Pengguna', path.masterUserAccount],
+      // ['Pengemudi', path.masterDriver],
+      // ['Rute / Perjalanan', path.masterRouteTrip],
+      // ['Tarif Biaya', path.masterCostRate],
+      // ['Garasi / Pool', path.masterGarage],
+      // ['Pos Pemeriksaan', path.masterCheckpoint],
+      // ['Alamat', path.masterAddress],
+      // ['Muatan', path.masterPayload],
+      // ['Akses Pengguna', path.masterRoleAccess],
+      // ['Akun Pengguna', path.masterUserAccount],
       ['Role', path.masterRole],
       ['Permission', path.masterPermission],
       ['Customer', path.masterCustomer],
     ],
   ],
-  ['Order', OrderIcon, path.order],
-  ['Antrian', QueueIcon, path.queue],
-  [
-    'Monitoring',
-    MonitoringIcon,
-    [
-      ['Overview', path.monitoringOverview],
-      ['Rute Kendaraan', path.monitoringVehicleRoute],
-      ['Perjalanan', path.monitoringTrip],
-    ],
-  ],
-  ['Shipment', ShipmentIcon, path.shipment],
-  [
-    'Laporan',
-    ReportIcon,
-    [
-      ['Shipping', path.reportShipping],
-      ['Petugas Lapangan', path.reportFieldOfficer],
-      ['Petugas Koordinator', path.reportCoordinator],
-    ],
-  ],
+  // ['Order', OrderIcon, path.order],
+  // ['Antrian', QueueIcon, path.queue],
+  // [
+  //   'Monitoring',
+  //   MonitoringIcon,
+  //   [
+  //     ['Overview', path.monitoringOverview],
+  //     ['Rute Kendaraan', path.monitoringVehicleRoute],
+  //     ['Perjalanan', path.monitoringTrip],
+  //   ],
+  // ],
+  // ['Shipment', ShipmentIcon, path.shipment],
+  // [
+  //   'Laporan',
+  //   ReportIcon,
+  //   [
+  //     ['Shipping', path.reportShipping],
+  //     ['Petugas Lapangan', path.reportFieldOfficer],
+  //     ['Petugas Koordinator', path.reportCoordinator],
+  //   ],
+  // ],
 ]

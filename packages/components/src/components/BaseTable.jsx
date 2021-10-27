@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 import {
   Table,
   TableBody,
@@ -41,7 +42,46 @@ const TableSortLabelIcon = forwardRef((props, ref) => {
   )
 })
 
-const sortable = true
+const sx = {
+  tableContainer: { flex: 1, overflow: 'initial', borderRadius: (theme) => theme.spacing(1) },
+  table: { borderRadius: (theme) => theme.spacing(1) },
+  tableHead: {
+    '&': {
+      backgroundColor: 'rgba(0,0,0,.0875)',
+      borderTopLeftRadius: (theme) => theme.spacing(1),
+      borderTopRightRadius: (theme) => theme.spacing(1),
+      borderBottomRightRadius: (theme) => theme.spacing(1),
+      borderBottomLeftRadius: (theme) => theme.spacing(1),
+    },
+    '& .MuiTableCell-root': {
+      backgroundColor: 'transparent',
+    },
+    '& > tr': {
+      borderTopRightRadius: (theme) => theme.spacing(1),
+      borderTopLeftRadius: (theme) => theme.spacing(1),
+      borderBottomRightRadius: (theme) => theme.spacing(1),
+      borderBottomLeftRadius: (theme) => theme.spacing(1),
+      '& > th:first-of-type': {
+        borderTopLeftRadius: (theme) => theme.spacing(1),
+        borderBottomLeftRadius: (theme) => theme.spacing(1),
+      },
+      '& > th:last-of-type': {
+        borderTopRightRadius: (theme) => theme.spacing(1),
+        borderBottomRightRadius: (theme) => theme.spacing(1),
+      },
+      '& > th': {
+        borderBottom: '0 none',
+      },
+    },
+  },
+  cell: {
+    px: 1.5,
+    py: 1.5,
+    minHeight: 57,
+    height: 57,
+    borderBottom: '1px solid rgba(0,0,0,0.0375)',
+  },
+}
 
 function BaseTable(props) {
   const {
@@ -53,23 +93,26 @@ function BaseTable(props) {
     loading = true,
     getTableBodyProps = () => null,
     selectable = true,
+    sortable = true,
   } = props
 
-  const cellSX = { px: 1, py: 1 }
-
   return (
-    <TableContainer sx={{ flex: 1, overflow: 'initial' }}>
-      <Table {...getTableProps()} stickyHeader>
-        <TableHead>
+    <TableContainer sx={sx.tableContainer}>
+      <Table {...getTableProps()} sx={sx.table} stickyHeader>
+        <TableHead sx={sx.tableHead}>
           {headerGroups.map((headerGroup) => (
-            <TableRow {...headerGroup.getHeaderGroupProps()}>
+            <TableRow {...headerGroup.getHeaderGroupProps()} sx={{}}>
               {selectable && (
-                <TableCell padding="checkbox" sx={cellSX}>
+                <TableCell padding="checkbox" sx={sx.cell}>
                   <Checkbox color="primary" size="small" />
                 </TableCell>
               )}
               {headerGroup.headers.map((column) => (
-                <TableCell {...column.getHeaderProps()} variant="head" sx={cellSX}>
+                <TableCell
+                  {...column.getHeaderProps()}
+                  variant="head"
+                  sx={{ ...sx.cell, fontWeight: 'bold' }}
+                >
                   {column.render('Header')}
                   {sortable && (
                     <TableSortLabel direction="desc" active IconComponent={TableSortLabelIcon} />
@@ -84,7 +127,7 @@ function BaseTable(props) {
             <TableRow>
               <TableCell
                 colSpan={(selectable ? visibleColumns?.length + 1 : visibleColumns?.length) || 1}
-                sx={cellSX}
+                sx={sx.cell}
               >
                 <Typography sx={{ '&': { textAlign: 'center' } }}>Tidak Ada Data</Typography>
               </TableCell>
@@ -94,7 +137,7 @@ function BaseTable(props) {
             <TableRow>
               <TableCell
                 colSpan={(selectable ? visibleColumns?.length + 1 : visibleColumns?.length) || 1}
-                sx={cellSX}
+                sx={sx.cell}
               >
                 <Typography sx={{ '&': { textAlign: 'center' } }}>Loading</Typography>
               </TableCell>
@@ -105,13 +148,13 @@ function BaseTable(props) {
             return (
               <TableRow {...row.getRowProps()}>
                 {selectable && (
-                  <TableCell padding="checkbox" sx={cellSX}>
+                  <TableCell padding="checkbox" sx={sx.cell}>
                     <Checkbox color="primary" size="small" />
                   </TableCell>
                 )}
                 {row.cells.map((cell) => {
                   return (
-                    <TableCell {...cell.getCellProps()} sx={cellSX}>
+                    <TableCell {...cell.getCellProps()} sx={sx.cell}>
                       {cell.render('Cell')}
                     </TableCell>
                   )

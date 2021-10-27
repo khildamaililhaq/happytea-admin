@@ -36,16 +36,6 @@ const api = Axios.create({
   paramsSerializer,
 })
 
-function logSuccess(value) {
-  console.log(['success', value]) // eslint-disable-line
-  return value
-}
-
-function logError(value) {
-  console.log(['error', value]) // eslint-disable-line
-  throw value
-}
-
 const refresh = (data, config = {}) =>
   api.post(
     'token',
@@ -120,8 +110,6 @@ const handleError = async (error) => {
   }
   throw error
 }
-
-api.interceptors.response.use(logSuccess, logError)
 
 const api_with_token = api
 

@@ -42,12 +42,13 @@ Create Environtment File ```.env``` in ```apps/shipment-panel``` Directory
   REACT_APP_API_NAMESPACE="/api"
   REACT_APP_CLIENT_SECRET=""
   REACT_APP_CLIENT_ID=""
-  REACT_APP_FORCE_MOCK="TRUE"
+
+  REACT_APP_DISABLE_API_MOCK="TRUE"
   REACT_APP_EXAMPLE_ACCESS_TOKEN=""
   REACT_APP_EXAMPLE_REFRESH_TOKEN=""
 
   DEPLOY_USER=""
-  DEPLOY_KEY="" # path to ssh key
+  DEPLOY_KEY=""
   DEPLOY_PORT=""
   DEPLOY_HOST=""
 ```

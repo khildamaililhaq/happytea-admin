@@ -1,54 +1,64 @@
-import { Grid } from '@mui/material'
-import { memo, useMemo } from 'react'
-import useDeepCompareEffect from 'use-deep-compare-effect'
+import { memo } from 'react'
 import { useParams } from 'react-router-dom'
-import { useQuery, useMutation } from 'react-query'
+import { useQuery } from 'react-query'
 import { useForm } from 'react-hook-form'
-import { role as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
+import { role as api } from '@api'
 import Form from '@components/Form'
-import useHandleDelete from '@lib/useHandleDelete'
+import useMapToDefault from '@lib/useMapToDefault'
+import useUpdateHandler from '@lib/useUpdateHandler'
+import useDestroyHandler from '@lib/useDestroyHandler'
+import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
+import config from './config'
+import Fields from './Fields'
 
 function Edit() {
-  const { id } = useParams()
-  const handleDelete = useHandleDelete(api, 'Anda Akan Menghapus Role', 'Lanjutkan')
-
-  const result = useQuery(['role_edit', id], async () => (await api?.show?.(id))?.data ?? null)
-
-  const mutation = useMutation(async (data) => api?.update?.(id, toFormData(data)))
+  const form_title = `Ubah Data ${config.title}`
 
   const defaultValues = useDefaultValues()
 
-  const methods = useForm({ defaultValues })
+  const mapToDefault = useMapToDefault(defaultValues)
 
-  useDeepCompareEffect(() => {
-    methods.reset({
-      id: result?.data?.id ?? '',
-      name: result?.data?.name ?? '',
-      guard_name: result?.data?.guard_name ?? '',
-      group: result?.data?.group ?? '',
-    })
-  }, [result, methods])
+  const resolver = useResolver()
 
-  const onSubmit = useMemo(() => (data) => mutation.mutate(data), [mutation])
+  const { handler: handleUpdate, isLoading: isLoadingUpdate } = useUpdateHandler(
+    api?.update,
+    `Anda Akan Mengubah ${config.title}`,
+    defaultValues
+  )
+
+  const { handler: handleDestroy, isLoading: isLoadingDestroy } = useDestroyHandler(
+    api?.destroy,
+    `Anda Akan Menghapus ${config.title}`
+  )
+
+  const methods = useForm({ defaultValues, resolver })
+
+  const { reset } = methods
+
+  const { id } = useParams()
+
+  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+
+  useQuery([config.name, 'show', { id }], showFn(id), {
+    onSuccess: (values) => reset(mapToDefault(values)),
+  })
 
   return (
-    <Form title="Ubah Data Role" onSubmit={onSubmit} onDelete={handleDelete(id)} {...methods}>
-      <input type="hidden" name="id" />
-      <Grid rowSpacing={4} columnSpacing={4} p={2} container>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="name" label="Nama" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="guard_name" label="Guard" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="group" label="Kelompok" />
-        </Grid>
-      </Grid>
+    <Form
+      title={form_title}
+      loading={isLoadingUpdate || isLoadingDestroy}
+      onSubmit={handleUpdate(id)}
+      onDelete={handleDestroy(id)}
+      {...methods}
+    >
+      <Fields disabled={isLoadingUpdate || isLoadingDestroy} />
     </Form>
   )
 }
 
-export default memo(Edit)
+const MemoizedEdit = memo(Edit)
+
+MemoizedEdit.displayName = `${config.name}_EDIT`
+
+export default MemoizedEdit

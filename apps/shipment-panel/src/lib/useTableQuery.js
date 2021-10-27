@@ -5,7 +5,7 @@ const useTableQuery = (key, api) => {
   const { params } = useQueryString()
 
   const result = useQuery(
-    [key, params],
+    [...key, params],
     async () =>
       (
         await api?.index?.({
