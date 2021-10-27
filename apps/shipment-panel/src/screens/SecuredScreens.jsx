@@ -18,6 +18,10 @@ import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 import MasterDataRole from '@screens/MasterData/Role'
 import MasterDataPermission from '@screens/MasterData/Permission'
 import MasterDataCustomer from '@screens/MasterData/Customer'
+import MasterDataProvince from '@screens/MasterData/Province'
+import MasterDataCity from '@screens/MasterData/City'
+import MasterDataDistrict from '@screens/MasterData/District'
+import MasterDataSubdistrict from '@screens/MasterData/Subdistrict'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -58,6 +62,10 @@ function SecuredScreens() {
         <Route component={MasterDataRole} path={path.masterRole} />
         <Route component={MasterDataPermission} path={path.masterPermission} />
         <Route component={MasterDataCustomer} path={path.masterCustomer} />
+        <Route component={MasterDataProvince} path={path.masterProvince} />
+        <Route component={MasterDataCity} path={path.masterCity} />
+        <Route component={MasterDataDistrict} path={path.masterDistrict} />
+        <Route component={MasterDataSubdistrict} path={path.masterSubdistrict} />
         {/*  */}
         <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />

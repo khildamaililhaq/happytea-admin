@@ -8,6 +8,7 @@ import {
   Typography,
   alpha,
   Divider,
+  Paper,
 } from '@mui/material'
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { SvgImage, ButtonLink } from '@sanlog/components'
@@ -15,6 +16,7 @@ import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { Sanlog as SanlogIcon } from '@sanlog/icons'
 import path from '@config/path'
+import example_people from '@assets/example_people.png'
 
 const sx = {
   menu_container: {
@@ -146,11 +148,42 @@ function Menus(props) {
   const mapper = useMenuMapper()
   return (
     <Stack sx={sx.menu_container}>
-      <Box sx={{ height: 58 }}>
-        <Box sx={{ color: 'primary.main', p: 1 }}>
-          <SanlogIcon />
-        </Box>
-      </Box>
+      <Stack sx={{ height: 58 }}>
+        <Stack
+          sx={{
+            color: 'primary.main',
+            justifyContent: 'center',
+            alignItems: 'center',
+            height: 10,
+            flex: 1,
+          }}
+        >
+          <Box component={SanlogIcon} sx={{ width: '100%', maxWidth: 200 }} />
+        </Stack>
+      </Stack>
+      <Stack sx={{ pb: 1, pt: 0, justifyContent: 'center', alignItems: 'center' }}>
+        <Paper
+          component={Stack}
+          sx={{
+            width: 0.85,
+            height: 90,
+            borderRadius: 2,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: 'grey.100',
+            borderColor: 'grey.200',
+            my: 2,
+          }}
+          direction="row"
+          variant="outlined"
+        >
+          <Box sx={{ width: 50, height: 50 }} component="img" src={example_people} />
+          <Stack direction="column" sx={{ ml: 2 }}>
+            <Typography sx={{ fontSize: 14, fontWeight: 'bold' }}>Name</Typography>
+            <Typography sx={{ fontSize: 14 }}>Super Admin</Typography>
+          </Stack>
+        </Paper>
+      </Stack>
       <Divider />
       <Box sx={sx.menu_overflow}>
         <Stack sx={sx.menu}>{arrays.map(mapper)}</Stack>
