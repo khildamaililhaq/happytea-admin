@@ -14,12 +14,7 @@ const IsActiveCell = (...args) => {
   const [cellProps] = args
   const original = cellProps?.cell?.row?.original
 
-  return (
-    <Chip
-      sx={{ ...sx, backgroundColor: original?.is_active_color }}
-      label={original?.is_active_display}
-    />
-  )
+  return <Chip sx={{ ...sx, ...original?.is_active_sx }} label={original?.is_active_label} />
 }
 
 export default IsActiveCell

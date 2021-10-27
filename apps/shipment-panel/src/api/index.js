@@ -267,3 +267,12 @@ export const subdistrict = {
     api_with_token.post(`/masters/subdistricts/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/subdistricts/${id}`, config),
 }
+
+export const lading = {
+  index: (config = {}) => api_with_token.get('/masters/ladings', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/ladings/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/ladings', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/ladings/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/ladings/${id}`, config),
+}

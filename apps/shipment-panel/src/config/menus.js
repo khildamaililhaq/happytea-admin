@@ -20,7 +20,7 @@ export default [
       ['Tujuan', path.secureError404],
       ['Plant', path.secureError404],
       ['Garasi / Pool', path.secureError404],
-      ['Muatan', path.secureError404],
+      ['Muatan', path.masterLading],
       ['Pengguna', path.secureError404],
       ['Role', path.masterRole],
       ['Permission', path.masterPermission],
