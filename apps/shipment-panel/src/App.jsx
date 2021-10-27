@@ -14,6 +14,7 @@ import queryClient from '@lib/queryClient'
 import { DiaProvider } from '@sanlog/dialog'
 import AuthGateway from '@lib/auth/AuthGateway'
 import HtmlHeader from '@components/HtmlHeader'
+import { ReactQueryDevtools } from 'react-query/devtools'
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
               </BrowserRouter>
             </ThemeProvider>
           </LocalizationProvider>
+          <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
       </ReduxProvider>
     </StrictMode>

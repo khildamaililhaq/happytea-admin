@@ -5,7 +5,7 @@ const useColumns = () => {
   const columns = useMemo(
     () => [
       { Header: 'Nama', accessor: 'name' },
-      { Header: 'Guard', accessor: 'guard_name_display' },
+      { Header: 'Guard', accessor: 'guard_name' },
       { Header: 'Kelompok', accessor: 'group' },
       { id: '_', Header: '', Cell: ActionCell },
     ],

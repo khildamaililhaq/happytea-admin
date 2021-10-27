@@ -180,6 +180,7 @@ const Dia = forwardRef((props, ref) => {
           justifyContent="center"
           mt={2}
           mb={2}
+          sx={{ height: 44 }}
         >
           <ButtonTransition in={options?.showConfirm}>
             <Stack

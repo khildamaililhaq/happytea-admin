@@ -1,10 +1,9 @@
-//
-import { memo, Fragment } from 'react'
-import { useMutation } from 'react-query'
+import { memo } from 'react'
 import { useForm } from 'react-hook-form'
-import { truck as api, toFormData } from '@api'
 import Form from '@components/Form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
+import { truck as api } from '@api'
+import useCreateHandler from '@lib/useCreateHandler'
 //
 import config from './config'
 import Fields from './Fields'
@@ -13,28 +12,29 @@ import useDefaultValues from './useDefaultValues'
 
 function Create() {
   const form_title = `Tambah Data ${config.title}`
+
+  const defaultValues = useDefaultValues()
+
+  const resolver = useResolver()
+
+  const methods = useForm({ defaultValues, resolver })
   //
-  const createFn = async (values) => api?.create?.(toFormData(values))
+  const { handler: handleUpdate, ...mutation } = useCreateHandler(
+    api?.create,
+    `Anda Akan Menyimpan ${config.title}`,
+    defaultValues
+  )
 
-  const mutation = useMutation(createFn)
-
-  const { mutate, isSuccess, data } = mutation
+  const { isSuccess, isLoading, data } = mutation
 
   const id = data?.data?.id
 
   useAfterSuccesCreate(isSuccess, id)
 
-  const defaultValues = useDefaultValues()
-  const resolver = useResolver()
-
-  const methods = useForm({ defaultValues, resolver })
-
   return (
-    <Fragment>
-      <Form title={form_title} onSubmit={mutate} {...methods}>
-        <Fields />
-      </Form>
-    </Fragment>
+    <Form title={form_title} onSubmit={handleUpdate()} {...methods}>
+      <Fields disabled={isLoading} />
+    </Form>
   )
 }
 

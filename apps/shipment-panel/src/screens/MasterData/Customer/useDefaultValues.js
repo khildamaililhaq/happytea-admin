@@ -3,19 +3,19 @@ import { useParams } from 'react-router-dom'
 
 function useDefaultValues() {
   const params = useParams()
+  const id = params?.id ?? false
 
   return useMemo(() => {
     const values = {
       name: '',
-      code: '',
-      status: '',
-      is_active: '',
+      guard_name: '',
+      group: '',
     }
     return {
       ...values,
-      ...(params?.id ? { id: '' } : {}),
+      ...(id ? { id } : {}),
     }
-  }, [params])
+  }, [id])
 }
 
 export default useDefaultValues

@@ -25,9 +25,9 @@ const ActionCell = (...args) => {
           <SvgImage icon={EditIcon} sx={sx.svg} />
         </IconButtonLink>
       </Tooltip>
-      {rowValues?.handleDelete && (
+      {rowValues?.handleDestroy && (
         <Tooltip title="Hapus">
-          <IconButton size="small" onClick={rowValues?.handleDelete ?? (() => null)}>
+          <IconButton size="small" onClick={rowValues?.handleDestroy ?? (() => null)}>
             <SvgImage icon={TrashIcon} sx={sx.svg} />
           </IconButton>
         </Tooltip>

@@ -1,10 +1,14 @@
+//
 import { Switch, Route, useRouteMatch } from 'react-router-dom'
 import { memo } from 'react'
+
+//
+import config from './config'
 import List from './List'
 import Edit from './Edit'
 import Create from './Create'
 
-function Permission() {
+function Index() {
   const { path } = useRouteMatch()
   return (
     <Switch>
@@ -15,4 +19,8 @@ function Permission() {
   )
 }
 
-export default memo(Permission)
+const MemoizedIndex = memo(Index)
+
+MemoizedIndex.displayName = `${config.name}_INDEX`
+
+export default MemoizedIndex

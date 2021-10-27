@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { Fragment, memo, useState } from 'react'
 import { Typography, Box, TextField, Zoom } from '@mui/material'
 import LoadingButton from '@mui/lab/LoadingButton'
@@ -28,17 +29,24 @@ const useLogin = () => {
   const auth = useAuth()
   const delay = useDelay()
 
-  const mutation = useMutation(async (values) => {
-    let result
-    try {
-      result = await api.login(values)
-      await delay(600)
-    } catch (e) {
-      await delay(600)
-      throw e
+  const mutation = useMutation(
+    async (values) => {
+      let result
+      try {
+        result = await api.login(values)
+        await delay(600)
+      } catch (e) {
+        await delay(600)
+        throw e
+      }
+      return result
+    },
+    {
+      onError: (error) => {
+        console.log(error)
+      },
     }
-    return result
-  })
+  )
 
   const { isSuccess, data } = mutation
 

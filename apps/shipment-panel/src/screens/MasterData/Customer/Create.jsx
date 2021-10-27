@@ -1,39 +1,45 @@
-import { Grid } from '@mui/material'
-import { useMemo, memo } from 'react'
-import { useMutation } from 'react-query'
+import { memo } from 'react'
 import { useForm } from 'react-hook-form'
-import { customer as api, toFormData } from '@api'
-import TextInput from '@components/TextInput'
 import Form from '@components/Form'
+import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
+import { customer as api } from '@api'
+import useCreateHandler from '@lib/useCreateHandler'
+//
+import config from './config'
+import Fields from './Fields'
+import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 
 function Create() {
-  const mutation = useMutation(async (data) => api?.create?.(toFormData({ ...data, category: 1 })))
+  const form_title = `Tambah Data ${config.title}`
 
   const defaultValues = useDefaultValues()
 
-  const methods = useForm({ defaultValues })
+  const resolver = useResolver()
 
-  const onSubmit = useMemo(() => (data) => mutation.mutate(data), [mutation])
+  const methods = useForm({ defaultValues, resolver })
+  //
+  const { handler: handleUpdate, ...mutation } = useCreateHandler(
+    api?.create,
+    `Anda Akan Menyimpan ${config.title}`,
+    defaultValues
+  )
+
+  const { isSuccess, isLoading, data } = mutation
+
+  const id = data?.data?.id
+
+  useAfterSuccesCreate(isSuccess, id)
 
   return (
-    <Form title="Tambah Data Customer" onSubmit={onSubmit} {...methods}>
-      <Grid rowSpacing={4} columnSpacing={4} p={2} container>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="name" label="Nama" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="code" label="Kode" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="status" label="Status" />
-        </Grid>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextInput name="is_active" label="Aktif" />
-        </Grid>
-      </Grid>
+    <Form title={form_title} onSubmit={handleUpdate()} {...methods}>
+      <Fields disabled={isLoading} />
     </Form>
   )
 }
 
-export default memo(Create)
+const MemoizedCreate = memo(Create)
+
+MemoizedCreate.displayName = `${config.name}_CREATE`
+
+export default memo(MemoizedCreate)
