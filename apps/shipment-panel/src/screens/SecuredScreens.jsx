@@ -22,6 +22,7 @@ import MasterDataProvince from '@screens/MasterData/Province'
 import MasterDataCity from '@screens/MasterData/City'
 import MasterDataDistrict from '@screens/MasterData/District'
 import MasterDataSubdistrict from '@screens/MasterData/Subdistrict'
+import MasterDataLading from '@screens/MasterData/Lading'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -66,6 +67,7 @@ function SecuredScreens() {
         <Route component={MasterDataCity} path={path.masterCity} />
         <Route component={MasterDataDistrict} path={path.masterDistrict} />
         <Route component={MasterDataSubdistrict} path={path.masterSubdistrict} />
+        <Route component={MasterDataLading} path={path.masterLading} />
         {/*  */}
         <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />

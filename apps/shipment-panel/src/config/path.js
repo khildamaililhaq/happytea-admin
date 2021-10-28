@@ -33,6 +33,7 @@ const path = {
   masterCity: `${secured_root}/master/city`,
   masterDistrict: `${secured_root}/master/district`,
   masterSubdistrict: `${secured_root}/master/subdistrict`,
+  masterLading: `${secured_root}/master/lading`,
   order: `${secured_root}/order`,
   queue: `${secured_root}/queue`,
   monitoringOverview: `${secured_root}/monitoring/overview`,
