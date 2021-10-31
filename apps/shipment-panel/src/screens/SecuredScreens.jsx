@@ -9,7 +9,7 @@ import MasterDataAddress from '@screens/MasterData/Address'
 import MasterDataCheckpoint from '@screens/MasterData/Checkpoint'
 import MasterDataCostRate from '@screens/MasterData/CostRate'
 import MasterDataDriver from '@screens/MasterData/Driver'
-import MasterDataGarage from '@screens/MasterData/Garage/Garage'
+import MasterDataGarage from '@screens/MasterData/Garage'
 import MasterDataPayload from '@screens/MasterData/Payload/Payload'
 import MasterDataRoleAccess from '@screens/MasterData/RoleAccess'
 import MasterDataRouteTrip from '@screens/MasterData/RouteTrip'
@@ -31,7 +31,6 @@ const Dashboard = loadable(() => import('@screens/Dashboard'))
 
 function SecuredScreens() {
   const { path: routePath } = useRouteMatch()
-
   return (
     <Layout>
       <Switch>
