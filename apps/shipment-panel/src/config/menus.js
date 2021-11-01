@@ -15,13 +15,13 @@ export default [
     'Master Data',
     MasterIcon,
     [
-      ['Karyawan', path.secureError404],
-      ['Customer', path.secureError404],
-      ['Tujuan', path.secureError404],
-      ['Plant', path.secureError404],
-      ['Garasi / Pool', path.secureError404],
+      // ['Karyawan', path.secureError404],
+      // ['Customer', path.secureError404],
+      // ['Tujuan', path.secureError404],
+      // ['Plant', path.secureError404],
+      // ['Garasi / Pool', path.secureError404],
       ['Muatan', path.masterLading],
-      ['Pengguna', path.secureError404],
+      // ['Pengguna', path.secureError404],
       ['Role', path.masterRole],
       ['Permission', path.masterPermission],
       ['Provinsi', path.masterProvince],
@@ -30,50 +30,50 @@ export default [
       ['Kelurahan', path.masterSubdistrict],
     ],
   ],
-  [
-    'Order & Assignment',
-    OrderIcon,
-    [
-      ['Order', path.secureError404],
-      ['Assignment', path.secureError404],
-      ['Unfill Order', path.secureError404],
-    ],
-  ],
-  [
-    'Shipment',
-    MonitoringIcon,
-    [
-      ['Overview', path.secureError404],
-      ['Monitoring Shipment', path.secureError404],
-      ['Spesial Case Shipment', path.secureError404],
-    ],
-  ],
+  // [
+  //   'Order & Assignment',
+  //   OrderIcon,
+  //   [
+  //     ['Order', path.secureError404],
+  //     ['Assignment', path.secureError404],
+  //     ['Unfill Order', path.secureError404],
+  //   ],
+  // ],
+  // [
+  //   'Shipment',
+  //   MonitoringIcon,
+  //   [
+  //     ['Overview', path.secureError404],
+  //     ['Monitoring Shipment', path.secureError404],
+  //     ['Spesial Case Shipment', path.secureError404],
+  //   ],
+  // ],
   [
     'Truk',
     ShipmentIcon,
     [
       ['Manajemen Truk', path.masterTruck],
-      ['Monitoring Truk', path.secureError404],
-      ['Maintenance', path.secureError404],
-      ['Laporan Truk', path.secureError404],
+      // ['Monitoring Truk', path.secureError404],
+      // ['Maintenance', path.secureError404],
+      // ['Laporan Truk', path.secureError404],
     ],
   ],
-  [
-    'Driver',
-    QueueIcon,
-    [
-      ['Manajemen Driver', path.secureError404],
-      ['Monitoring Driver', path.secureError404],
-      ['Laporan Driver', path.secureError404],
-    ],
-  ],
-  [
-    'Finance',
-    ReportIcon,
-    [
-      ['Overview', path.secureError404],
-      ['Pengeluaran Kas', path.secureError404],
-      ['Laporan Cashflow', path.secureError404],
-    ],
-  ],
+  // [
+  //   'Driver',
+  //   QueueIcon,
+  //   [
+  //     ['Manajemen Driver', path.secureError404],
+  //     ['Monitoring Driver', path.secureError404],
+  //     ['Laporan Driver', path.secureError404],
+  //   ],
+  // ],
+  // [
+  //   'Finance',
+  //   ReportIcon,
+  //   [
+  //     ['Overview', path.secureError404],
+  //     ['Pengeluaran Kas', path.secureError404],
+  //     ['Laporan Cashflow', path.secureError404],
+  //   ],
+  // ],
 ]
