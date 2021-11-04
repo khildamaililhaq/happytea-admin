@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { customer as api } from '@api'
-import { useTheme } from '@mui/material'
 import useDestroyHandler from '@lib/useDestroyHandler'
 import useResetQuery from '@lib/useResetQuery'
 import config from './config'
@@ -13,19 +12,13 @@ function useData(data) {
 
   useResetQuery(isSuccess, [config.name, 'list'])
 
-  const theme = useTheme()
-
   return useMemo(
     () =>
       (data ?? [])?.map?.((datum) => ({
         ...datum,
-        status_display: datum?.status ? 'Aktif' : 'Tidak Aktif',
-        status_color: datum?.status ? '#50B313' : theme.palette.primary.main,
-        is_active_display: datum?.status ? 'Aktif' : 'Tidak Aktif',
-        is_active_color: datum?.status ? '#50B313' : theme.palette.primary.main,
         handleDestroy: handleDestroy(datum?.id),
       })),
-    [data, handleDestroy, theme.palette.primary.main]
+    [data, handleDestroy]
   )
 }
 
