@@ -31,6 +31,10 @@ function Form(props) {
   const { handleSubmit } = methods
   const match = useLgDown()
 
+  const handleSavePic = (d) => {
+    console.log(d) // eslint-disable-line
+  }
+
   return (
     <FormProvider {...methods}>
       <Box sx={{ py: 2, px: 2 }}>
@@ -106,7 +110,7 @@ function Form(props) {
                   </Button>
                 )}
               </Stack>
-              <TableCustomerPic />
+              <TableCustomerPic onSave={handleSavePic} />
             </Paper>
           </Grid>
         </Grid>

@@ -133,7 +133,7 @@ function BaseTable(props) {
               </TableCell>
             </TableRow>
           )}
-          {loading && (
+          {/* {loading && (
             <TableRow>
               <TableCell
                 colSpan={(selectable ? visibleColumns?.length + 1 : visibleColumns?.length) || 1}
@@ -142,7 +142,7 @@ function BaseTable(props) {
                 <Typography sx={{ '&': { textAlign: 'center' } }}>Loading</Typography>
               </TableCell>
             </TableRow>
-          )}
+          )} */}
           {page.map((row) => {
             prepareRow(row)
             return (

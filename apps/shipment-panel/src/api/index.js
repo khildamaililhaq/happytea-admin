@@ -15,7 +15,7 @@ const client_id = env.CLIENT_ID
 const client_secret = env.CLIENT_SECRET
 
 function paramsSerializer(params) {
-  return qs.stringify(params, { arrayFormat: 'brackets' })
+  return qs.stringify(params, { arrayFormat: 'indices ' })
 }
 
 const identity = (value) => value

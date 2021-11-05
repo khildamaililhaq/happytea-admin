@@ -16,7 +16,7 @@ export default [
     MasterIcon,
     [
       // ['Karyawan', path.secureError404],
-      // ['Customer', path.secureError404],
+      ['Customer', path.masterCustomer],
       // ['Tujuan', path.secureError404],
       // ['Plant', path.secureError404],
       // ['Garasi / Pool', path.secureError404],

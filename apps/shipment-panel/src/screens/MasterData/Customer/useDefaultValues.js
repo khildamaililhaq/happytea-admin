@@ -8,12 +8,14 @@ function useDefaultValues() {
   return useMemo(() => {
     const values = {
       name: '',
-      guard_name: '',
-      group: '',
+      code: '',
+      subdistrict_id: '',
+      address: '',
     }
     return {
       ...values,
       ...(id ? { id } : {}),
+      ...(id ? { users: [] } : {}),
     }
   }, [id])
 }

@@ -1,27 +1,52 @@
+/* eslint-disable no-unused-vars */
 //
 import { Paper, Stack } from '@mui/material'
-import { Fragment, memo } from 'react'
+import { Fragment, memo, useMemo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
-import { customer as api } from '@api'
-import useTableQuery from '@lib/useTableQuery'
-import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
+import { useWatch, useFormContext } from 'react-hook-form'
+import { useParams } from 'react-router-dom'
 //
-import config from './config'
-import useColumns from './useColumns'
-import useData from './useData'
+import ActionCell from './ActionCell'
+import ModalPic from './ModalPic'
 
-function List() {
-  const result = useTableQuery([config.name, 'list'], api)
+const config = {
+  name: 'PIC',
+}
 
-  const { isLoading, isFetching } = result
+function List(props) {
+  const { onSave: saveToParent } = props
+  const params = useParams()
+  const { control, setValue, handleSubmit, getValues } = useFormContext()
+  const usersData = useWatch({ name: 'users', control, defaultValue: [] })
 
-  const data = useData(result?.data?.data)
+  const data = useMemo(() => {
+    return (usersData ?? [])?.map?.((datum) => ({
+      ...datum,
+      //
+      // handleDestroy: handleDestroy(datum?.id),
+    }))
+  }, [usersData])
 
-  const meta = result?.data?.meta
+  const columns = useMemo(() => {
+    return [
+      { Header: 'Nama', accessor: 'name' },
+      { Header: 'Email', accessor: 'email' },
+      { Header: 'HP', accessor: 'phone_number' },
+      // { id: '_', Header: '', Cell: ActionCell },
+    ]
+  }, [])
 
-  const columns = useColumns()
+  const handleSavePic = useMemo(
+    () => (e) => {
+      //
+      // saveToParent(e)
+      // setValue('users', [...getValues('users'), e])
+      setValue('users', [...getValues()?.users, e])
+    },
+    [getValues, setValue]
+  )
 
   const tableProps = useTable(
     {
@@ -34,7 +59,7 @@ function List() {
     usePagination
   )
 
-  return (
+  return params?.id ? (
     <Fragment>
       <Stack
         sx={{
@@ -44,22 +69,16 @@ function List() {
       >
         <Stack direction="row" spacing={2} pb={2}>
           <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
-            <CreateButton label="Tambah PIC" />
+            <ModalPic onSave={handleSavePic} />
           </Stack>
         </Stack>
         <Paper variant="outlined" sx={{ borderRadius: 3, p: 0.5 }}>
-          <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
-          <TableFooter
-            totalPage={meta?.total_page}
-            currentPage={meta?.current_page}
-            totalData={meta?.total_data}
-            title={config.title}
-            loading={isLoading || isFetching}
-          />
+          <BaseTable {...tableProps} selectable={false} sortable={false} />
+          <TableFooter totalPage={1} currentPage={1} totalData={data?.length} title="PIC" />
         </Paper>
       </Stack>
     </Fragment>
-  )
+  ) : null
 }
 
 const MemoizedList = memo(List)
