@@ -1,59 +1,25 @@
-/* eslint-disable no-unused-vars */
-//
-import { Paper, Stack } from '@mui/material'
-import { Fragment, memo, useMemo } from 'react'
+import { Paper, Stack, Divider } from '@mui/material'
+import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
-import TableFooter from '@components/TableFooter'
-import { useWatch, useFormContext } from 'react-hook-form'
 import { useParams } from 'react-router-dom'
-//
-import ActionCell from './ActionCell'
-import ModalPic from './ModalPic'
+import AddButton from './AddButton'
+import useEditableTable from './useEditableTable'
 
 const config = {
   name: 'PIC',
 }
 
-function List(props) {
-  const { onSave: saveToParent } = props
+function List() {
   const params = useParams()
-  const { control, setValue, handleSubmit, getValues } = useFormContext()
-  const usersData = useWatch({ name: 'users', control, defaultValue: [] })
-
-  const data = useMemo(() => {
-    return (usersData ?? [])?.map?.((datum) => ({
-      ...datum,
-      //
-      // handleDestroy: handleDestroy(datum?.id),
-    }))
-  }, [usersData])
-
-  const columns = useMemo(() => {
-    return [
-      { Header: 'Nama', accessor: 'name' },
-      { Header: 'Email', accessor: 'email' },
-      { Header: 'HP', accessor: 'phone_number' },
-      // { id: '_', Header: '', Cell: ActionCell },
-    ]
-  }, [])
-
-  const handleSavePic = useMemo(
-    () => (e) => {
-      //
-      // saveToParent(e)
-      // setValue('users', [...getValues('users'), e])
-      setValue('users', [...getValues()?.users, e])
-    },
-    [getValues, setValue]
-  )
+  const { data, columns, addNewRow } = useEditableTable()
 
   const tableProps = useTable(
     {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: 100,
       },
     },
     usePagination
@@ -69,14 +35,14 @@ function List(props) {
       >
         <Stack direction="row" spacing={2} pb={2}>
           <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
-            <ModalPic onSave={handleSavePic} />
+            <AddButton label="Tambah PIC" onClick={addNewRow} />
           </Stack>
         </Stack>
         <Paper variant="outlined" sx={{ borderRadius: 3, p: 0.5 }}>
           <BaseTable {...tableProps} selectable={false} sortable={false} />
-          <TableFooter totalPage={1} currentPage={1} totalData={data?.length} title="PIC" />
         </Paper>
       </Stack>
+      <Divider />
     </Fragment>
   ) : null
 }
