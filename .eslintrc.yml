@@ -81,6 +81,13 @@ rules:
   react/jsx-one-expression-per-line: 0
   react/state-in-constructor: 0
   import/no-unresolved: 0
+  no-param-reassign:
+    - error
+    - props: true
+      ignorePropertyModificationsFor:
+        - state
+        - draft
+        - request
   react/jsx-fragments:
     - 1
     - element

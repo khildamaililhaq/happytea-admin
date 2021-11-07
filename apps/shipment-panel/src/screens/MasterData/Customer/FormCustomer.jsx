@@ -31,10 +31,6 @@ function Form(props) {
   const { handleSubmit } = methods
   const match = useLgDown()
 
-  const handleSavePic = (d) => {
-    console.log(d) // eslint-disable-line
-  }
-
   return (
     <FormProvider {...methods}>
       <Box sx={{ py: 2, px: 2 }}>
@@ -88,9 +84,11 @@ function Form(props) {
               <Divider />
               {children}
               <Divider />
+              <TableCustomerPic />
               <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
                 <Button
-                  color="primary"
+                  sx={{ borderRadius: (theme) => theme.spacing(1) }}
+                  color="success"
                   variant="contained"
                   disableElevation
                   type="submit"
@@ -100,7 +98,8 @@ function Form(props) {
                 </Button>
                 {onDelete && typeof onDelete === 'function' && (
                   <Button
-                    color="primary"
+                    sx={{ borderRadius: (theme) => theme.spacing(1) }}
+                    color="warning"
                     variant="outlined"
                     disableElevation
                     onClick={onDelete}
@@ -110,7 +109,6 @@ function Form(props) {
                   </Button>
                 )}
               </Stack>
-              <TableCustomerPic onSave={handleSavePic} />
             </Paper>
           </Grid>
         </Grid>
