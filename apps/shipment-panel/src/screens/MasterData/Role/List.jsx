@@ -13,7 +13,7 @@ import useColumns from './useColumns'
 import useData from './useData'
 
 function List() {
-  const result = useTableQuery([config.name, 'list'], api)
+  const result = useTableQuery([config.name, 'list'], api, { includes: ['permissions'] })
 
   const { isLoading, isFetching } = result
 
