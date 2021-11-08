@@ -10,6 +10,7 @@ function useDefaultValues() {
       name: '',
       guard_name: '',
       group: '',
+      permissions: [],
     }
     return {
       ...values,

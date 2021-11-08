@@ -38,10 +38,13 @@ function Edit() {
 
   const { id } = useParams()
 
-  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+  const showFn = (_id) => async () =>
+    (await api?.show?.(_id, { params: { includes: ['permissions'] } }))?.data ?? null
 
   useQuery([config.name, 'show', { id }], showFn(id), {
-    onSuccess: (values) => reset(mapToDefault(values)),
+    onSuccess: (values) => {
+      reset(mapToDefault({ ...values }))
+    },
   })
 
   return (

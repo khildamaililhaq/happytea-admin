@@ -10,7 +10,7 @@
     "@hookform/resolvers": "^2.8.3",
     "@loadable/component": "^5.15.0",
     "@mui/icons-material": "^5.0.5",
-    "@mui/lab": "^5.0.0-alpha.48",
+    "@mui/lab": "^5.0.0-alpha.53",
     "@mui/material": "^5.0.6",
     "@mui/styles": "^5.0.2",
     "@react-google-maps/api": "^2.5.0",
@@ -107,6 +107,7 @@
     "lint-staged": "^11.2.6",
     "miragejs": "^0.1.42",
     "node-scp": "^0.0.15",
+    "npm-check-updates": "^12.0.0",
     "prettier": "^2.4.1",
     "rimraf": "^3.0.2",
     "semantic-release": "^18.0.0",
@@ -128,7 +129,8 @@
     "server:delete": "npx pm2 delete ecosystem.config.js",
     "server:save": "npx pm2 save",
     "deploy:setup": "npx pm2 deploy staging setup",
-    "deploy": "npx pm2 deploy staging"
+    "deploy": "npx pm2 deploy staging",
+    "ncu": "npm-check-updates"
   },
   "eslintConfig": {
     "extends": [
