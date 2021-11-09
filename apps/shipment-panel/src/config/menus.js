@@ -15,7 +15,7 @@ export default [
     'Master Data',
     MasterIcon,
     [
-      // ['Karyawan', path.secureError404],
+      ['Karyawan', path.masterEmployee],
       ['Customer', path.masterCustomer],
       ['Tujuan', path.masterDestination],
       // ['Plant', path.secureError404],

@@ -24,6 +24,7 @@ import MasterDataDistrict from '@screens/MasterData/District'
 import MasterDataSubdistrict from '@screens/MasterData/Subdistrict'
 import MasterDataLading from '@screens/MasterData/Lading'
 import MasterDestination from '@screens/MasterData/Destination'
+import MasterDataEmployee from '@screens/MasterData/Employee'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -69,6 +70,7 @@ function SecuredScreens() {
         <Route component={MasterDataDistrict} path={path.masterDistrict} />
         <Route component={MasterDataSubdistrict} path={path.masterSubdistrict} />
         <Route component={MasterDataLading} path={path.masterLading} />
+        <Route component={MasterDataEmployee} path={path.masterEmployee} />
         {/*  */}
         <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />
