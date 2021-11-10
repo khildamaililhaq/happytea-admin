@@ -2,7 +2,7 @@ import { Box, Button, Divider, Paper, Stack, Typography, IconButton, Tooltip } f
 import { memo } from 'react'
 import { useHistory } from 'react-router-dom'
 import { FormProvider } from 'react-hook-form'
-import { Close as CloseIcon, Save as SaveIcon, Delete as DeleteIcon } from '@mui/icons-material'
+import { Close as CloseIcon, Save as SaveIcon } from '@mui/icons-material'
 
 function Form(props) {
   const { children, title, onSubmit, onDelete, ...methods } = props
@@ -35,17 +35,6 @@ function Form(props) {
             >
               Simpan
             </Button>
-            {onDelete && typeof onDelete === 'function' && (
-              <Button
-                color="primary"
-                variant="outlined"
-                disableElevation
-                onClick={onDelete}
-                startIcon={<DeleteIcon />}
-              >
-                Hapus
-              </Button>
-            )}
           </Stack>
         </Paper>
       </Box>

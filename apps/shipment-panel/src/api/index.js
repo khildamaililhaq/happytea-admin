@@ -276,3 +276,12 @@ export const lading = {
     api_with_token.post(`/masters/ladings/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/ladings/${id}`, config),
 }
+
+export const garage = {
+  index: (config = {}) => api_with_token.get('/masters/garages', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/garages/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/garages', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/garages/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/garages/${id}`, config),
+}

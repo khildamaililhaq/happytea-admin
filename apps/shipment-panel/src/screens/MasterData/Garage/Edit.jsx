@@ -1,0 +1,88 @@
+import { memo } from 'react'
+import { useParams } from 'react-router-dom'
+import { useQuery } from 'react-query'
+import { FormProvider, useForm } from 'react-hook-form'
+import { garage as api } from '@api'
+import useMapToDefault from '@lib/useMapToDefault'
+import useUpdateHandler from '@lib/useUpdateHandler'
+import LonLatPicker from '@components/LonLatPicker'
+import { Paper, Stack } from '@mui/material'
+import { Button } from '@sanlog/components'
+import { useHistory } from 'react-router'
+import Fields from './Fields'
+import config from './config'
+import useDefaultValues from './useDefaultValues'
+import useResolver from './useResolver'
+
+const paperStyles = {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  borderRadius: 4,
+  margin: (theme) => theme.spacing(1),
+}
+
+const mapStyles = {
+  width: '35%',
+  borderRadius: 4,
+  padding: (theme) => theme.spacing(2),
+}
+
+function Edit() {
+  //
+
+  const history = useHistory()
+
+  const defaultValues = useDefaultValues()
+
+  const mapToDefault = useMapToDefault(defaultValues)
+
+  const resolver = useResolver()
+
+  const { handler: handleUpdate, isLoading: isLoadingUpdate } = useUpdateHandler(
+    api?.update,
+    `Anda Akan Mengubah ${config.title}`,
+    defaultValues
+  )
+
+  const methods = useForm({ defaultValues, resolver })
+
+  const { reset } = methods
+
+  const { id } = useParams()
+
+  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+
+  useQuery([config.name, 'show', { id }], showFn(id), {
+    onSuccess: (values) => reset(mapToDefault(values)),
+  })
+
+  return (
+    <FormProvider {...methods}>
+      <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
+        <Stack direction="row" p={2}>
+          <Paper sx={mapStyles}>
+            <LonLatPicker longName="long" latName="lat" height={340} />
+          </Paper>
+          <Paper sx={paperStyles}>
+            <Fields disabled={isLoadingUpdate} />
+            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
+              <Button disableElevation onClick={() => history.push('/s/master/garage')}>
+                Batal
+              </Button>
+              <Button color="primary" variant="contained" disableElevation type="submit">
+                Simpan
+              </Button>
+            </Stack>
+          </Paper>
+        </Stack>
+      </form>
+    </FormProvider>
+  )
+}
+
+const MemoizedEdit = memo(Edit)
+
+MemoizedEdit.displayName = `${config.name}_EDIT`
+
+export default MemoizedEdit

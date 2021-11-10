@@ -19,7 +19,7 @@ export default [
       ['Customer', path.masterCustomer],
       // ['Tujuan', path.secureError404],
       // ['Plant', path.secureError404],
-      // ['Garasi / Pool', path.secureError404],
+      ['Garasi / Pool', path.masterGarage],
       ['Muatan', path.masterLading],
       // ['Pengguna', path.secureError404],
       ['Role', path.masterRole],

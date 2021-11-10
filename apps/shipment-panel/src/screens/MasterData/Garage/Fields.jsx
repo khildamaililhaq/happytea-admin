@@ -1,0 +1,48 @@
+import { Grid, Stack } from '@mui/material'
+import { memo, Fragment } from 'react'
+import TextField from '@components/TextField'
+import AutocompleteField from '@components/AutocompleteField'
+import { customer as customerApi } from '@api/'
+import FieldSubDistrict from '@components/FieldSubDistrict'
+import config from './config'
+
+function Fields(props) {
+  const { disabled = false } = props
+  return (
+    <Fragment>
+      <Stack direction="row">
+        <Stack flex={1}>
+          <Grid rowSpacing={4} columnSpacing={4} p={4} container>
+            <Grid xs={12} md={6} lg={6} item>
+              <TextField name="name" label="Nama Garasi" disabled={disabled} />
+            </Grid>
+            <Grid xs={12} md={6} lg={6} item>
+              <TextField name="code" label="Kode" disabled={disabled} />
+            </Grid>
+            <Grid xs={12} md={6} lg={6} item>
+              <TextField name="address" label="Alamat" disabled={disabled} />
+            </Grid>
+            <Grid xs={12} md={6} lg={6} item>
+              <FieldSubDistrict name="subdistrict_id" label="Kecamatan" disabled={disabled} />
+            </Grid>
+            <Grid xs={12} md={6} lg={6} item>
+              <AutocompleteField
+                name="user_id"
+                label="Nama Penangung Jawab"
+                disabled={disabled}
+                api={customerApi.index}
+                searchKey="name"
+              />
+            </Grid>
+          </Grid>
+        </Stack>
+      </Stack>
+    </Fragment>
+  )
+}
+
+const MemoizedFields = memo(Fields)
+
+MemoizedFields.displayName = `${config.name}_FIELDS`
+
+export default MemoizedFields
