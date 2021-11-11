@@ -7,16 +7,16 @@ import {
   AccordionDetails,
   Typography,
   alpha,
-  Divider,
   Paper,
+  Avatar,
 } from '@mui/material'
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
-import { Sanlog as SanlogIcon } from '@sanlog/icons'
+import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
+import { ReactComponent as DotIcon } from '@assets/dot.svg'
 import path from '@config/path'
-import example_people from '@assets/example_people.png'
 
 const sx = {
   menu_container: {
@@ -63,11 +63,9 @@ const sx = {
       my: 1,
     },
     minHeight: '42px',
-    borderBottom: (theme) => `1px solid ${theme.palette.grey[100]}`,
   },
   menu_button: {
     borderRadius: 0,
-    borderBottom: (theme) => `1px solid ${theme.palette.grey[100]}`,
     justifyContent: 'flex-start',
     px: 2,
     py: 1,
@@ -84,12 +82,15 @@ const sx = {
       color: (theme) => theme.palette.primary.main,
     },
   },
-  accordion_title: {},
+  accordion_title: {
+    color: '#777777',
+  },
   menu_icon: {
     mr: 1,
     width: 20,
     height: 20,
     mt: 0.2,
+    color: 'gray',
   },
 }
 
@@ -119,7 +120,9 @@ function useMenuMapper() {
                   key={nestedIndex}
                   to={nestedPath}
                 >
-                  <Typography component="span">{nestedTitle}</Typography>
+                  <Typography component="span" sx={sx.accordion_title}>
+                    {nestedTitle}
+                  </Typography>
                 </ButtonLink>
               ))}
             </Stack>
@@ -134,7 +137,9 @@ function useMenuMapper() {
           className={clsx(paths === pathname && 'active')}
         >
           <SvgImage sx={sx.menu_icon} icon={icon} />
-          <Typography component="span">{title}</Typography>
+          <Typography component="span" sx={sx.accordion_title}>
+            {title}
+          </Typography>
         </ButtonLink>
       )
     },
@@ -148,43 +153,38 @@ function Menus(props) {
   const mapper = useMenuMapper()
   return (
     <Stack sx={sx.menu_container}>
-      <Stack sx={{ height: 58 }}>
-        <Stack
-          sx={{
-            color: 'primary.main',
-            justifyContent: 'center',
-            alignItems: 'center',
-            height: 10,
-            flex: 1,
-          }}
-        >
-          <Box component={SanlogIcon} sx={{ width: '100%', maxWidth: 200 }} />
-        </Stack>
+      <Stack
+        sx={{ height: 58, paddingTop: '24px', paddingLeft: '20px', marginBottom: '28px' }}
+        flexDirection="row"
+        alignItems="center"
+        justifyContent="space-between"
+      >
+        <SanlogIcon width="40px" height="40px" />
+        <DotIcon />
       </Stack>
-      <Stack sx={{ pb: 1, pt: 0, justifyContent: 'center', alignItems: 'center' }}>
+      <Stack
+        sx={{ pb: 1, pt: 0, justifyContent: 'center', alignItems: 'center', marginBottom: '24px' }}
+      >
         <Paper
           component={Stack}
           sx={{
-            width: 0.85,
-            height: 90,
-            borderRadius: 2,
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: 'grey.100',
-            borderColor: 'grey.200',
-            my: 2,
+            backgroundColor: '#EEEEEE',
+            flex: 1,
+            padding: '18px 20px 18px 20px',
+            border: 'none',
+            width: '240px',
+            borderRadius: '12px',
           }}
           direction="row"
           variant="outlined"
         >
-          <Box sx={{ width: 50, height: 50 }} component="img" src={example_people} />
+          <Avatar sx={{ width: 40, height: 40 }} src="https://i.pravatar.cc/300" />
           <Stack direction="column" sx={{ ml: 2 }}>
             <Typography sx={{ fontSize: 14, fontWeight: 'bold' }}>Name</Typography>
             <Typography sx={{ fontSize: 14 }}>Super Admin</Typography>
           </Stack>
         </Paper>
       </Stack>
-      <Divider />
       <Box sx={sx.menu_overflow}>
         <Stack sx={sx.menu}>{arrays.map(mapper)}</Stack>
       </Box>

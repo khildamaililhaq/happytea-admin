@@ -1,4 +1,4 @@
-import { Paper, Stack, Button } from '@mui/material'
+import { Stack, Button } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable, SvgImage, ButtonLink } from '@sanlog/components'
@@ -9,6 +9,7 @@ import { driver } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import TableFooter from '@components/TableFooter'
 
+import StyledPaper from '@components/StyledPaper'
 import useColumns from './useColumns'
 import useData from './useData'
 
@@ -63,7 +64,7 @@ function List() {
             </Button>
           </Stack>
         </Stack>
-        <Paper variant="outlined" square>
+        <StyledPaper>
           <BaseTable {...tableProps} loading={result?.isLoading || result?.isFetching} />
           <TableFooter
             totalPage={result?.data?.total_page}
@@ -72,7 +73,7 @@ function List() {
             title="Pengemudi"
             loading={result?.isLoading || result?.isFetching}
           />
-        </Paper>
+        </StyledPaper>
       </Stack>
     </Fragment>
   )

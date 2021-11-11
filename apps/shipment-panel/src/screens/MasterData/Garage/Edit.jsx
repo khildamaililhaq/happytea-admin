@@ -6,9 +6,11 @@ import { garage as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
 import LonLatPicker from '@components/LonLatPicker'
-import { Paper, Stack } from '@mui/material'
+import { Stack } from '@mui/material'
 import { Button } from '@sanlog/components'
 import { useHistory } from 'react-router'
+import { Box } from '@mui/system'
+import path from '@config/path'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
@@ -18,14 +20,16 @@ const paperStyles = {
   display: 'flex',
   flexDirection: 'column',
   flex: 1,
-  borderRadius: 4,
-  margin: (theme) => theme.spacing(1),
+  borderRadius: '16px',
+  backgroundColor: 'white',
+  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
 }
 
 const mapStyles = {
-  width: '35%',
-  borderRadius: 4,
-  padding: (theme) => theme.spacing(2),
+  width: '374px',
+  backgroundColor: 'white',
+  marginRight: 1,
+  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
 }
 
 function Edit() {
@@ -61,20 +65,20 @@ function Edit() {
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
         <Stack direction="row" p={2}>
-          <Paper sx={mapStyles}>
-            <LonLatPicker longName="long" latName="lat" height={340} />
-          </Paper>
-          <Paper sx={paperStyles}>
+          <Box sx={mapStyles}>
+            <LonLatPicker longName="long" latName="lat" height="100%" />
+          </Box>
+          <Box sx={paperStyles}>
             <Fields disabled={isLoadingUpdate} />
             <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push('/s/master/garage')}>
+              <Button disableElevation onClick={() => history.push(path.masterGarage)}>
                 Batal
               </Button>
               <Button color="primary" variant="contained" disableElevation type="submit">
                 Simpan
               </Button>
             </Stack>
-          </Paper>
+          </Box>
         </Stack>
       </form>
     </FormProvider>

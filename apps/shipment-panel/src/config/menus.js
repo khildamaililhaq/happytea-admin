@@ -17,7 +17,7 @@ export default [
     [
       // ['Karyawan', path.secureError404],
       ['Customer', path.masterCustomer],
-      // ['Tujuan', path.secureError404],
+      ['Tujuan', path.masterDestination],
       // ['Plant', path.secureError404],
       ['Garasi / Pool', path.masterGarage],
       ['Muatan', path.masterLading],

@@ -1,8 +1,9 @@
-import { Paper, Stack, Divider } from '@mui/material'
+import { Stack, Divider } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
 import { useParams } from 'react-router-dom'
+import StyledPaper from '@components/StyledPaper'
 import AddButton from './AddButton'
 import useEditableTable from './useEditableTable'
 
@@ -38,9 +39,9 @@ function List() {
             <AddButton label="Tambah PIC" onClick={addNewRow} />
           </Stack>
         </Stack>
-        <Paper variant="outlined" sx={{ borderRadius: 3, p: 0.5 }}>
+        <StyledPaper>
           <BaseTable {...tableProps} selectable={false} sortable={false} />
-        </Paper>
+        </StyledPaper>
       </Stack>
       <Divider />
     </Fragment>

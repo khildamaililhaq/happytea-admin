@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-shadow */
-import React, { useState, Fragment, useEffect } from 'react'
+import React, { useState, Fragment, useEffect, useCallback } from 'react'
 import TextField from '@mui/material/TextField'
 import Autocomplete from '@mui/material/Autocomplete'
 import CircularProgress from '@mui/material/CircularProgress'
@@ -8,19 +8,30 @@ import { useQuery } from 'react-query'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Typography } from '@mui/material'
 
-const AsyncField = ({ name, api, searchKey, label, disabled, ...props }) => {
+const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...props }) => {
   const {
     setValue,
     getValues,
     formState: { errors },
   } = useFormContext()
-  const [fieldValue, setFieldValue] = useState(getValues(name) || null)
+  const [fieldValue, setFieldValue] = useState(null)
   const [options, setOptions] = useState([])
   const [params, setParams] = useState(null)
+
+  const defaultValue = getValues(name)
+
+  const selectedOption = useCallback((id) => options.find((item) => item.id === id), [options])
+
   const query = useQuery([`${name}-autocomplete`, params], () => api(params), {
     enabled: true,
     keepPreviousData: true,
+    onSuccess: () => {
+      if (defaultValue) {
+        setFieldValue(selectedOption(defaultValue))
+      }
+    },
   })
+
   const onChangeTextField = (e) =>
     setParams({
       params: {
@@ -40,14 +51,21 @@ const AsyncField = ({ name, api, searchKey, label, disabled, ...props }) => {
   }
 
   useEffect(() => {
-    if (query.data && getValues(name)) {
-      const value = getValues(name)
-      setOptions([...query.data?.data?.data, getValues(name)])
-      setFieldValue(value)
-    } else {
+    if (query.data) {
       setOptions(query.data?.data?.data)
     }
-  }, [query.data, getValues(name)])
+  }, [query.data])
+
+  useEffect(() => {
+    if (defaultValue && defaultValue !== '') {
+      setParams({
+        params: {
+          'searches[0][key]': 'id',
+          'searches[0][value]': defaultValue,
+        },
+      })
+    }
+  }, [defaultValue])
 
   return (
     <Autocomplete
@@ -58,7 +76,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, ...props }) => {
       value={fieldValue}
       filterOptions={(x) => x}
       isOptionEqualToValue={(option, value) => option.id === value.id}
-      getOptionLabel={(option) => option.name}
+      getOptionLabel={getOptionLabel}
       options={options}
       loading={query.isLoading}
       renderInput={(params) => (
@@ -71,6 +89,9 @@ const AsyncField = ({ name, api, searchKey, label, disabled, ...props }) => {
           helperText={errors[name] && <Typography color="error">{errors[name].message}</Typography>}
           placeholder="Ketik sesuatu..."
           InputProps={{
+            sx: {
+              border: errors[name] && 'solid red 1px',
+            },
             ...params.InputProps,
             endAdornment: (
               <Fragment>
@@ -85,7 +106,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, ...props }) => {
   )
 }
 
-const AutocompleteField = ({ name, api, searchKey, label, disabled }) => {
+const AutocompleteField = ({ name, api, searchKey, label, disabled, getOptionLabel }) => {
   const { control } = useFormContext()
 
   return (
@@ -99,6 +120,7 @@ const AutocompleteField = ({ name, api, searchKey, label, disabled }) => {
             searchKey={searchKey}
             label={label}
             disabled={disabled}
+            getOptionLabel={getOptionLabel}
             {...field}
             {...fieldState}
           />
