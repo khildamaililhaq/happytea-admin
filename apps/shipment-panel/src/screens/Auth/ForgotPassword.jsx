@@ -1,23 +1,21 @@
-import { Fragment, memo } from 'react'
-import { Typography, Box, Zoom, TextField } from '@mui/material'
+/* eslint-disable no-unused-expressions */
+import { Fragment, memo, useEffect, useState } from 'react'
+import { Typography, Box, Zoom, TextField, IconButton } from '@mui/material'
 import LoadingButton from '@mui/lab/LoadingButton'
 
 import { Link } from 'react-router-dom'
 import path from '@config/path'
 import { auth as api } from '@api'
 import { ButtonLink } from '@sanlog/components'
-import {
-  ArrowBack as ArrowBackIcon,
-  Email as EmailIcon,
-  Check as CheckIcon,
-} from '@mui/icons-material'
+import { ArrowBack as ArrowBackIcon } from '@mui/icons-material'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useDelay } from '@sanlog/dialog'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useMutation } from 'react-query'
 import useResetError from '@lib/useResetError'
-import useInputLabelProps from '@lib/useInputLabelProps'
+import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
+import { useSnackbar } from '@sanlog/notistack'
 import sx from './sx'
 
 const schema = yup
@@ -42,9 +40,9 @@ const useForgotPassword = () => {
 }
 
 function ForgotPassword() {
-  const InputLabelProps = useInputLabelProps()
-
-  const { error, isError, isLoading, isIdle, isSuccess, mutate, reset } = useForgotPassword()
+  const { error, isLoading, isSuccess, mutate, reset, isError } = useForgotPassword()
+  const { enqueueSnackbar } = useSnackbar()
+  const [isFilled, setFilled] = useState(false)
 
   useResetError(error, reset)
 
@@ -55,36 +53,34 @@ function ForgotPassword() {
 
   const { ref: passwordFieldRef, ...passwordField } = methods.register('email')
 
-  const { isValid } = methods?.formState
+  const isEmailFilled = methods.watch('email') !== ''
+
+  useEffect(() => {
+    if (isEmailFilled) {
+      setFilled(true)
+    }
+  }, [isEmailFilled])
+
+  // prettier-ignore
+  useEffect(() => {
+    const option = {
+      variant: isSuccess ? 'success' : 'error',
+    }
+
+    isSuccess && enqueueSnackbar('Berhasil login', option)
+    isError && enqueueSnackbar(error?.response && 'Email Atau Password tidak ditemukan', option)
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isError, isSuccess])
 
   return (
     <FormProvider {...methods}>
       <Zoom in>
-        <Box sx={sx.form_container}>
+        <Box sx={sx.formContainerForgotPassword}>
+          <IconButton sx={sx.logo}>
+            <SanlogIcon />
+          </IconButton>
           <Fragment>
-            <Typography component="h1" variant="h3" sx={sx.title}>
-              {isSuccess && 'Permintaan Diterima'}
-              {isLoading && 'Harap Tunggu'}
-              {isIdle && 'Lupa Kata Sandi?'}
-              {isError && 'Terjadi Kesalahan'}
-            </Typography>
-            <Typography
-              component="h1"
-              variant="h6"
-              sx={{
-                ...sx.sub_title,
-                textAlign: 'center',
-                ...(isError ? { color: (theme) => theme.palette.error.main } : {}),
-              }}
-            >
-              {isSuccess && 'Email Beserta Petunjuk Reset Telah Di Kirim'}
-              {isLoading && 'Permintaaan sedang di proses'}
-              {isIdle && 'Kirim Petunjuk Reset Lewat Email'}
-              {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
-              {isError &&
-                error?.response &&
-                (error?.response?.data?.message ?? 'Salah Memasukan Data')}
-            </Typography>
             <Box sx={isSuccess ? {} : { display: 'none' }}>
               <ButtonLink
                 startIcon={<ArrowBackIcon />}
@@ -108,31 +104,13 @@ function ForgotPassword() {
                   fullWidth
                   autoComplete="off"
                   autoFocus
-                  InputLabelProps={InputLabelProps}
+                  label="Email"
+                  variant="standard"
+                  sx={{ marginBottom: 2 }}
                   InputProps={{
                     inputProps: {
                       spellCheck: false,
                     },
-                    notched: false,
-                    startAdornment: (
-                      <Fragment>
-                        <EmailIcon
-                          color={isLoading ? 'disabled' : 'primary'}
-                          sx={sx.start_adornment}
-                        />
-                      </Fragment>
-                    ),
-                    endAdornment: (
-                      <Fragment>
-                        <CheckIcon
-                          color={isLoading ? 'disabled' : 'primary'}
-                          sx={{
-                            ...sx.end_adornment,
-                            ...(isValid ? {} : { visibility: 'hidden' }),
-                          }}
-                        />
-                      </Fragment>
-                    ),
                   }}
                   inputRef={passwordFieldRef}
                   {...passwordField}
@@ -143,22 +121,20 @@ function ForgotPassword() {
                 />
                 <LoadingButton
                   loading={isLoading}
+                  disabled={isLoading || !isFilled}
                   type="submit"
                   fullWidth
                   variant="contained"
                   disableElevation
-                  sx={sx.login_button}
+                  sx={sx.loadingButton}
                   size="large"
                 >
                   Kirim Email
                 </LoadingButton>
-                <Box sx={{ ...sx.text_link_container, justifyContent: 'center' }}>
+                <Box sx={{ ...sx.text_link_container, justifyContent: 'center', marginTop: 2 }}>
                   <Typography
                     component={isLoading ? 'span' : Link}
-                    sx={{
-                      ...sx.text_link,
-                      ...(isLoading ? { color: (theme) => theme.palette.grey[500] } : {}),
-                    }}
+                    sx={sx.txForgotPassword}
                     to={path.login}
                   >
                     Kembali

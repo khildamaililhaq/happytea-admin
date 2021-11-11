@@ -1,12 +1,20 @@
+/* eslint-disable max-len */
+/* eslint-disable no-unused-expressions */
 /* eslint-disable no-console */
-import { Fragment, memo, useState } from 'react'
-import { Typography, Box, TextField, Zoom } from '@mui/material'
+import { memo, useEffect, useState } from 'react'
+import {
+  Typography,
+  Box,
+  TextField,
+  Zoom,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+} from '@mui/material'
 import LoadingButton from '@mui/lab/LoadingButton'
 import { Link } from 'react-router-dom'
-import { Email as EmailIcon, VpnKey as KeyIcon } from '@mui/icons-material'
 import path from '@config/path'
 import useAuth from '@lib/auth/useAuth'
-import useInputLabelProps from '@lib/useInputLabelProps'
 import { useForm, FormProvider } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
@@ -15,8 +23,9 @@ import { auth as api } from '@api'
 import { useDelay } from '@sanlog/dialog'
 import useResetError from '@lib/useResetError'
 import useDeepCompareEffect from 'use-deep-compare-effect'
+import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
+import { useSnackbar } from '@sanlog/notistack'
 import sx from './sx'
-import TogglePassword from './TogglePassword'
 
 const schema = yup
   .object({
@@ -68,9 +77,9 @@ const useLogin = () => {
 
 function Login() {
   const [type, setType] = useState('password')
-  const InputLabelProps = useInputLabelProps()
-
-  const { error, isError, isLoading, isSuccess, isIdle, mutate, reset } = useLogin()
+  const [isFilled, setFilled] = useState(false)
+  const { error, isError, isLoading, isSuccess, mutate, reset } = useLogin()
+  const { enqueueSnackbar } = useSnackbar()
 
   useResetError(error, reset)
 
@@ -79,31 +88,34 @@ function Login() {
     resolver: yupResolver(schema),
   })
 
+  const isEmailFilled = methods.watch('username') !== ''
+  const isPasswordFilled = methods.watch('password') !== ''
+
+  useEffect(() => {
+    if (isEmailFilled && isPasswordFilled) {
+      setFilled(true)
+    }
+  }, [isEmailFilled, isPasswordFilled])
+
+  // prettier-ignore
+  useEffect(() => {
+    const option = {
+      variant: isSuccess ? 'success' : 'error',
+    }
+
+    isSuccess && enqueueSnackbar('Berhasil login', option)
+    isError && enqueueSnackbar(error?.response && 'Email Atau Password tidak ditemukan', option)
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isError, isSuccess])
+
   return (
     <FormProvider {...methods}>
       <Zoom in appear={false}>
-        <Box sx={sx.form_container}>
-          <Typography component="h1" variant="h3" sx={sx.title}>
-            {isSuccess && 'Berhasil Masuk'}
-            {isLoading && 'Harap Tunggu'}
-            {isError && 'Perhatian'}
-            {isIdle && 'Selamat Datang'}
-          </Typography>
-          <Typography
-            component="h2"
-            variant="h6"
-            sx={{
-              ...sx.sub_title,
-              textAlign: 'center',
-              ...(isError ? { color: (theme) => theme.palette.error.main } : {}),
-            }}
-          >
-            {isSuccess && 'Mengarahkan Anda Ke Dashboard'}
-            {isLoading && 'Melakuan Pengecekan'}
-            {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
-            {isError && error?.response && 'Kesalahan Di Email Atau Password'}
-            {isIdle && 'Silahkan Masuk Ke Panel Admin Sanlog'}
-          </Typography>
+        <Box sx={sx.formContainer}>
+          <IconButton sx={sx.logo}>
+            <SanlogIcon />
+          </IconButton>
           <Zoom in={!isSuccess}>
             <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
               <TextField
@@ -111,25 +123,9 @@ function Login() {
                 sx={{ mt: 3 }}
                 required
                 fullWidth
+                variant="standard"
                 label="Email"
-                autoComplete="email"
                 autoFocus
-                InputLabelProps={InputLabelProps}
-                InputProps={{
-                  inputProps: {
-                    spellCheck: false,
-                  },
-                  sx: { mt: 1 },
-                  notched: false,
-                  startAdornment: (
-                    <Fragment>
-                      <EmailIcon
-                        color={isLoading || isSuccess ? 'disabled' : 'primary'}
-                        sx={sx.start_adornment}
-                      />
-                    </Fragment>
-                  ),
-                }}
                 {...methods.register('username')}
               />
               <TextField
@@ -139,56 +135,35 @@ function Login() {
                 fullWidth
                 label="Password"
                 type={type}
-                autoComplete="current-password"
-                InputLabelProps={InputLabelProps}
-                InputProps={{
-                  inputProps: {
-                    spellCheck: false,
-                  },
-                  sx: { mt: 1 },
-                  notched: false,
-                  startAdornment: (
-                    <Fragment>
-                      <KeyIcon
-                        color={isLoading || isSuccess ? 'disabled' : 'primary'}
-                        sx={sx.start_adornment}
-                      />
-                    </Fragment>
-                  ),
-                  endAdornment: (
-                    <TogglePassword
-                      disabled={isLoading}
-                      type={type}
-                      onToggle={() => setType(type === 'password' ? 'type' : 'password')}
-                      sx={sx.end_adornment_button}
-                    />
-                  ),
-                }}
+                variant="standard"
                 {...methods.register('password')}
               />
-              <Box sx={sx.text_link_container}>
+              <Box sx={sx.forgotPasswordContainer}>
+                <FormControlLabel
+                  label="Tampil Kata Sandi"
+                  sx={sx.txShowPassword}
+                  control={
+                    <Checkbox onChange={() => setType(type === 'password' ? 'text' : 'password')} />
+                  }
+                />
                 <Typography
                   component={isLoading || isSuccess ? 'span' : Link}
-                  sx={{
-                    ...sx.text_link,
-                    ...(isLoading || isSuccess
-                      ? { color: (theme) => theme.palette.grey[500] }
-                      : {}),
-                  }}
+                  sx={sx.txForgotPassword}
                   to={path.forgotPassword}
                 >
-                  Lupa Password
+                  Lupa Kata Sandi?
                 </Typography>
               </Box>
               <LoadingButton
-                disabled={isSuccess}
+                disabled={isSuccess || !isFilled}
                 loading={isLoading}
                 type="submit"
                 fullWidth
+                color="primary"
                 variant="contained"
                 disableElevation
-                sx={sx.login_button}
                 size="large"
+                sx={sx.loadingButton}
               >
                 Masuk
               </LoadingButton>
