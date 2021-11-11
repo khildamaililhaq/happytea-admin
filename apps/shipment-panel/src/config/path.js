@@ -21,6 +21,7 @@ const path = {
   masterRouteTrip: `${secured_root}/master/route-trip`,
   masterCostRate: `${secured_root}/master/cost-rate`,
   masterGarage: `${secured_root}/master/garage`,
+  masterDestination: `${secured_root}/master/destination`,
   masterCheckpoint: `${secured_root}/master/checkpoint`,
   masterAddress: `${secured_root}/master/address`,
   masterPayload: `${secured_root}/master/payload`,

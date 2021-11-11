@@ -285,3 +285,21 @@ export const garage = {
     api_with_token.post(`/masters/garages/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/garages/${id}`, config),
 }
+
+export const destination = {
+  index: (config = {}) => api_with_token.get('/masters/destinations', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/destinations/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/destinations', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/destinations/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/destinations/${id}`, config),
+}
+
+export const fieldOfficer = {
+  index: (config = {}) => api_with_token.get('/masters/field-officers', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/field-officers/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/field-officers', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/field-officers/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/field-officers/${id}`, config),
+}

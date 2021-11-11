@@ -74,7 +74,7 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
       <Box
         height="100%"
         width="100%"
-        border={errors[latName || 'lat'] && 1}
+        border={errors[latName || 'lat'] && 2}
         borderColor={errors[latName || 'lat'] && 'red'}
       >
         <MapGL
@@ -85,9 +85,9 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
           {...viewport}
           {...props}
           width="100%"
-          height={height || 400}
-          borderR
+          height={height || '374px'}
           onClick={onMapClick}
+          custom
         >
           <FullscreenControl style={fullscreenControlStyle} />
           <NavigationControl style={navControlStyle} />

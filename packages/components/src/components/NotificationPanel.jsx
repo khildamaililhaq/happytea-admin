@@ -65,17 +65,7 @@ function NotificationPanel(props) {
         }}
         disableReactTree
       >
-        <IconButton
-          disabled={!hydrated}
-          onClick={open}
-          size="small"
-          sx={{
-            '&': {
-              boxShadow: (theme) => `0 0 0 2px ${theme.palette.grey[400]}`,
-              p: 0,
-            },
-          }}
-        >
+        <IconButton disabled={!hydrated} onClick={open} size="small">
           <Badge badgeContent={unreadCount} color="primary">
             {IconComponent}
           </Badge>

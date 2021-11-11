@@ -1,7 +1,8 @@
-import { CircularProgress, Switch } from '@mui/material'
+import { CircularProgress } from '@mui/material'
 import { useQuery } from 'react-query'
 import { garage as api } from '@api/'
 import { useEffect, useState } from 'react'
+import StyledSwitch from '@components/StyledSwitch'
 
 const StatusCell = (...args) => {
   const [cellProps] = args
@@ -34,7 +35,7 @@ const StatusCell = (...args) => {
   return query.isLoading ? (
     <CircularProgress size={24} />
   ) : (
-    <Switch checked={active} onChange={onChange} disabled={query.isLoading} />
+    <StyledSwitch checked={active} onChange={onChange} disabled={query.isLoading} />
   )
 }
 

@@ -23,6 +23,7 @@ import MasterDataCity from '@screens/MasterData/City'
 import MasterDataDistrict from '@screens/MasterData/District'
 import MasterDataSubdistrict from '@screens/MasterData/Subdistrict'
 import MasterDataLading from '@screens/MasterData/Lading'
+import MasterDestination from '@screens/MasterData/Destination'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -54,6 +55,7 @@ function SecuredScreens() {
         />
         <Route component={MasterDataCostRate} path={path.masterCostRate} />
         <Route component={MasterDataGarage} path={path.masterGarage} />
+        <Route component={MasterDestination} path={path.masterDestination} />
         <Route component={MasterDataCheckpoint} path={path.masterCheckpoint} />
         <Route component={MasterDataAddress} path={path.masterAddress} />
         <Route component={MasterDataPayload} path={path.masterPayload} />

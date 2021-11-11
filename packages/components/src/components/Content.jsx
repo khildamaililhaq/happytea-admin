@@ -11,7 +11,7 @@ const sx = {
     overflowY: 'auto',
     position: 'relative',
     flex: 1,
-    backgroundColor: (theme) => theme.palette.grey[100],
+    backgroundColor: '#FFFFFF',
     '&::-webkit-scrollbar': {
       width: 6,
       height: 6,
@@ -33,9 +33,9 @@ const sx = {
   content_footer: {
     py: 1,
     px: 2,
-    backgroundColor: (theme) => theme.palette.grey[300],
+    backgroundColor: '#FFFFFF',
   },
-  content_footer_text: { color: 'rgba(255,255,255,1)', textShadow: '1px 1px 1px rgb(0,0,0,0.5)' },
+  content_footer_text: { color: 'gray' },
 }
 
 function Content(props) {
@@ -54,7 +54,7 @@ function Content(props) {
         <Stack sx={sx.content}>{children}</Stack>
       </Box>
       <Box sx={sx.content_footer}>
-        <Typography sx={sx.content_footer_text}>PT. Anugrah Catur Putra Santoso</Typography>
+        <Typography sx={sx.content_footer_text}>PT Anugrah Catur Putra Santoso</Typography>
       </Box>
     </Stack>
   )

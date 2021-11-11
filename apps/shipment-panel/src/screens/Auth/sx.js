@@ -1,4 +1,4 @@
-import bgTruck from '@assets/bg-truck.png'
+import bgTruck from '@assets/bg-truck.webp'
 
 const sx = {
   container: {
@@ -14,7 +14,6 @@ const sx = {
     display: 'flex',
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
     height: '100%',
     padding: (theme) => theme.spacing(4),
   },
@@ -29,11 +28,11 @@ const sx = {
     padding: (theme) => theme.spacing(3),
     borderRadius: (theme) => theme.spacing(2),
     position: 'relative',
-    maxWidth: 400,
-    opacity: 0.9,
-    height: 396,
+    maxWidth: '385px',
+    opacity: 0.8,
+    height: '396px',
     display: 'flex',
-    alignItems: 'flex-end',
+    alignItems: 'center',
   },
   formContainerForgotPassword: {
     backgroundColor: '#EBEBEB',

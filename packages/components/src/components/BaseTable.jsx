@@ -47,7 +47,7 @@ const sx = {
   table: { borderRadius: (theme) => theme.spacing(1) },
   tableHead: {
     '&': {
-      backgroundColor: 'rgba(0,0,0,.0875)',
+      backgroundColor: '#F0F1F9',
       borderTopLeftRadius: (theme) => theme.spacing(1),
       borderTopRightRadius: (theme) => theme.spacing(1),
       borderBottomRightRadius: (theme) => theme.spacing(1),

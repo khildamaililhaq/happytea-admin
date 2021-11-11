@@ -1,5 +1,5 @@
 //
-import { Paper, Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
@@ -7,7 +7,7 @@ import { province as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
-//
+import StyledPaper from '@components/StyledPaper'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
@@ -43,11 +43,14 @@ function List() {
         }}
       >
         <Stack direction="row" spacing={2} pb={2}>
-          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'space-between' }}>
+            <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>
+              Daftar {config.title}
+            </Typography>
             <CreateButton label={`Tambah ${config.title}`} />
           </Stack>
         </Stack>
-        <Paper variant="outlined" sx={{ borderRadius: 3, p: 0.5 }}>
+        <StyledPaper>
           <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
           <TableFooter
             totalPage={meta?.total_page}
@@ -56,7 +59,7 @@ function List() {
             title={config.title}
             loading={isLoading || isFetching}
           />
-        </Paper>
+        </StyledPaper>
       </Stack>
     </Fragment>
   )
