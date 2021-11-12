@@ -1,10 +1,60 @@
-import { memo } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { TextField as MuiTextField, MenuItem } from '@mui/material'
+import { memo, Fragment, useMemo } from 'react'
+import { useFormContext, useWatch } from 'react-hook-form'
+import { useQuery } from 'react-query'
+import { role as api } from '@api'
 
-function Role() {
-  const { register } = useFormContext()
-
-  return <input type="hidden" name="user[role_id]" value="4" {...register('user[role_id]')} />
+function useRenderOptions() {
+  return useMemo(() => {
+    return (option) => {
+      const [value, label] = option
+      return (
+        <MenuItem key={value} value={value}>
+          {label}
+        </MenuItem>
+      )
+    }
+  }, [])
 }
 
-export default memo(Role)
+function usePositionEnums() {
+  const { data, isSuccess } = useQuery('role_options', () =>
+    api.index({ params: { filters: [{ key: 'group', value: 'web' }] } })
+  )
+  const enums = useMemo(() => {
+    return isSuccess ? data?.data?.data?.map?.(({ id, name }) => [id, name]) : []
+  }, [data, isSuccess])
+
+  const toLabel = useMemo(
+    () => (key) => enums.find(([keyString]) => keyString === key)?.[1],
+    [enums]
+  )
+
+  return {
+    enums,
+    toLabel,
+  }
+}
+
+function RoleField() {
+  const name = 'user.role_id'
+  const { register, control } = useFormContext()
+  const renderOptions = useRenderOptions()
+
+  const { enums: options } = usePositionEnums()
+  const fields = register(name)
+  const value = useWatch({ control, name })
+
+  return (
+    <Fragment>
+      <MuiTextField size="small" fullWidth select {...fields} value={value ?? ''}>
+        <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
+          Role
+        </MenuItem>
+        {options.map(renderOptions)}
+      </MuiTextField>
+    </Fragment>
+  )
+}
+
+export default memo(RoleField)

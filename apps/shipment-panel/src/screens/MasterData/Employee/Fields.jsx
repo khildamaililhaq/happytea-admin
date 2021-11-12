@@ -11,7 +11,6 @@ function Fields(props) {
   const { disabled = false } = props
   return (
     <Fragment>
-      <RoleField />
       <Grid rowSpacing={4} columnSpacing={4} p={4} container>
         <Grid xs={12} md={6} lg={3} item>
           <TextField name="user.name" label="Nama" disabled={disabled} />
@@ -24,6 +23,9 @@ function Fields(props) {
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <TextField name="user.password" label="Password" disabled={disabled} />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <RoleField disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <TextField name="nip" label="NIP" disabled={disabled} />
