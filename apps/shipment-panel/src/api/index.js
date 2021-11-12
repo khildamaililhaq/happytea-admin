@@ -303,3 +303,12 @@ export const fieldOfficer = {
     api_with_token.post(`/masters/field-officers/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/field-officers/${id}`, config),
 }
+
+export const employee = {
+  index: (config = {}) => api_with_token.get('/masters/employees', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/employees/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/employees', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/employees/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/employees/${id}`, config),
+}
