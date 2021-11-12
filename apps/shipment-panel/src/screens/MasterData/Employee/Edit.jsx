@@ -7,6 +7,7 @@ import Form from '@components/Form'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
 import useDestroyHandler from '@lib/useDestroyHandler'
+import flat from 'flat'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 import config from './config'
@@ -42,7 +43,10 @@ function Edit() {
   const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
 
   useQuery([config.name, 'show', { id }], showFn(id), {
-    onSuccess: (values) => reset(mapToDefault(values)),
+    onSuccess: (values) => {
+      const mapped = mapToDefault(flat(values))
+      reset(flat.unflatten(mapped))
+    },
   })
 
   return (

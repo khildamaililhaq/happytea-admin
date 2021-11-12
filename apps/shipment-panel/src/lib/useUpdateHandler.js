@@ -2,16 +2,14 @@
 import { useMutation } from 'react-query'
 import useMapToDefault from '@lib/useMapToDefault'
 import useConfirm from '@lib/useConfirm'
+import flat from 'flat'
 import serialize from './serialize'
 
 function useUpdateHandler(api, title, defaultValues) {
   const mapToDefault = useMapToDefault(defaultValues)
 
   const transform = (values) => {
-    const mapped = mapToDefault(values)
-    // console.log(mapped)
-    // const transformed = serialize(mapped)
-    return mapped
+    return serialize(values)
   }
 
   const fn = async ({ id, values }) => api?.(id, transform(values))
