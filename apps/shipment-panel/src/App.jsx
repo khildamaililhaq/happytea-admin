@@ -15,15 +15,30 @@ import { DiaProvider } from '@sanlog/dialog'
 import AuthGateway from '@lib/auth/AuthGateway'
 import HtmlHeader from '@components/HtmlHeader'
 import { ReactQueryDevtools } from 'react-query/devtools'
+import 'dayjs/locale/id'
+import dayjs from 'dayjs'
+import relativeTime from 'dayjs/plugin/relativeTime'
+// import pluralGetSet from 'dayjs/plugin/pluralGetSet'
+// import toObject from 'dayjs/plugin/toObject'
+// import objectSupport from 'dayjs/plugin/objectSupport'
+import duration from 'dayjs/plugin/duration'
+
+dayjs.extend(relativeTime)
+// dayjs.extend(pluralGetSet)
+// dayjs.extend(toObject)
+// dayjs.extend(objectSupport)
+dayjs.extend(duration)
 
 function App() {
+  //
+
   return (
     <StrictMode>
       <CssBaseline />
       <ReduxProvider store={store}>
         <QueryClientProvider client={queryClient}>
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <ThemeProvider theme={theme}>
+          <ThemeProvider theme={theme}>
+            <LocalizationProvider dateAdapter={AdapterDayjs} dateLibInstance={dayjs} locale="id">
               <BrowserRouter>
                 <HtmlHeader />
                 <AuthGateway>
@@ -34,8 +49,8 @@ function App() {
                   </DiaProvider>
                 </AuthGateway>
               </BrowserRouter>
-            </ThemeProvider>
-          </LocalizationProvider>
+            </LocalizationProvider>
+          </ThemeProvider>
           <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
       </ReduxProvider>

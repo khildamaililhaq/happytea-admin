@@ -46,13 +46,13 @@ function DateField(props) {
   const renderInput = useRenderInput()
   const [inputRef] = useInputRef({ ref })
   const handleChange = useHandleChange({ name })
-
+  // eslint-disable-next-line prefer-destructuring
   return (
     <ClassNames>
       {({ css }) => (
         <MuiDatePicker
           label={label}
-          value={value}
+          value={value === '' ? null : value}
           inputFormat="DD-MM-YYYY"
           mask="__-__-____"
           renderInput={renderInput}
