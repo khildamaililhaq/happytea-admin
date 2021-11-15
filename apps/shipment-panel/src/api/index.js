@@ -284,6 +284,8 @@ export const garage = {
   update: (id, data, config = {}) =>
     api_with_token.post(`/masters/garages/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/garages/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/garages/${id}?_method=patch`, data, config),
 }
 
 export const destination = {
@@ -293,6 +295,8 @@ export const destination = {
   update: (id, data, config = {}) =>
     api_with_token.post(`/masters/destinations/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/destinations/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/destinations/${id}?_method=patch`, data, config),
 }
 
 export const fieldOfficer = {
