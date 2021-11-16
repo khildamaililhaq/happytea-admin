@@ -1,9 +1,7 @@
-/* eslint-disable no-unused-vars */
 import { memo, useMemo, Fragment, useState } from 'react'
 import { useFormContext, useController } from 'react-hook-form'
 import { Box, Stack, Typography } from '@mui/material'
 import useDeepCompareEffect from 'use-deep-compare-effect'
-import image from '@assets/example_people.png'
 import { PhotoCamera as PhotoCameraIcon } from '@mui/icons-material'
 
 function FileInput(props) {
@@ -48,10 +46,11 @@ function FileInput(props) {
       height: '200px',
       borderWidth: '1px',
       borderColor: (theme) => theme.palette.grey[400],
-      borderStyle: 'solid',
+      borderStyle: 'dashed',
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
+      p: 1,
       // p: (theme) => theme.spacing(1),
       '& [type="file"]': {
         position: 'absolute',
@@ -80,7 +79,7 @@ function FileInput(props) {
       border: 'none',
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: 'rgba(255,255,255,1)',
+      backgroundColor: 'rgba(0,0,0,0.1)',
     },
   }
 
