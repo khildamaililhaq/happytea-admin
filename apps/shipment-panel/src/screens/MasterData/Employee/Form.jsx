@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import {
   Box,
   Button,
@@ -16,7 +15,7 @@ import { memo } from 'react'
 import { useHistory } from 'react-router-dom'
 import { FormProvider } from 'react-hook-form'
 import { Close as CloseIcon, Save as SaveIcon } from '@mui/icons-material'
-import FileInput from '@components/FileInput2'
+import FileInput from '@components/FileInputRounded'
 
 function useLgDown() {
   const theme = useTheme()
