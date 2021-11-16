@@ -11,6 +11,7 @@ function useDefaultValues() {
       code: '',
       subdistrict_id: '',
       address: '',
+      pic: '',
     }
     return {
       ...values,

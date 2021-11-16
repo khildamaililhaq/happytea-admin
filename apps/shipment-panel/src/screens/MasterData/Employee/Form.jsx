@@ -1,4 +1,6 @@
+/* eslint-disable no-unused-vars */
 import {
+  Box,
   Button,
   Divider,
   Paper,
@@ -7,18 +9,14 @@ import {
   IconButton,
   Tooltip,
   Grid,
-  Box,
   useMediaQuery,
   useTheme,
 } from '@mui/material'
 import { memo } from 'react'
 import { useHistory } from 'react-router-dom'
 import { FormProvider } from 'react-hook-form'
-import { Close as CloseIcon, Save as SaveIcon, Delete as DeleteIcon } from '@mui/icons-material'
-
-import image from '@assets/example_people.png'
-
-import TableCustomerPic from './TableCustomerPic'
+import { Close as CloseIcon, Save as SaveIcon } from '@mui/icons-material'
+import FileInput from '@components/FileInput2'
 
 function useLgDown() {
   const theme = useTheme()
@@ -30,7 +28,6 @@ function Form(props) {
   const { goBack } = useHistory()
   const { handleSubmit } = methods
   const match = useLgDown()
-
   return (
     <FormProvider {...methods}>
       <Box sx={{ py: 2, px: 2 }}>
@@ -45,6 +42,7 @@ function Form(props) {
             lg={3}
             component={Stack}
             sx={{ justifyContent: 'center', alignItems: 'flex-start' }}
+            item
           >
             <Paper
               sx={{
@@ -57,7 +55,7 @@ function Form(props) {
               component={Stack}
               variant="outlined"
             >
-              <Box component="img" src={image} />
+              <FileInput name="pic" />
               <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
                 Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
               </Typography>
@@ -70,7 +68,16 @@ function Form(props) {
             sx={{ justifyContent: 'center', alignItems: 'flex-start' }}
             item
           >
-            <Paper variant="outlined" square sx={{ borderRadius: 3, flex: 1 }}>
+            <Paper
+              sx={{
+                flex: 1,
+                borderRadius: 3,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+              variant="outlined"
+              square
+            >
               <Stack sx={{ p: 2 }} direction="row">
                 <Typography variant="h6" sx={{ flex: 1 }}>
                   {title}
@@ -84,10 +91,8 @@ function Form(props) {
               <Divider />
               {children}
               <Divider />
-              <TableCustomerPic />
               <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
                 <Button
-                  sx={{ borderRadius: (theme) => theme.spacing(1) }}
                   color="success"
                   variant="contained"
                   disableElevation
@@ -96,18 +101,6 @@ function Form(props) {
                 >
                   Simpan
                 </Button>
-                {onDelete && typeof onDelete === 'function' && (
-                  <Button
-                    sx={{ borderRadius: (theme) => theme.spacing(1) }}
-                    color="warning"
-                    variant="outlined"
-                    disableElevation
-                    onClick={onDelete}
-                    startIcon={<DeleteIcon />}
-                  >
-                    Hapus
-                  </Button>
-                )}
               </Stack>
             </Paper>
           </Grid>

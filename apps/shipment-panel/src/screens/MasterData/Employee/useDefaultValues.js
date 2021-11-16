@@ -23,6 +23,7 @@ function useDefaultValues() {
       birth_date: '',
       bank_account_name: '',
       bank_account_number: '',
+      pic: '',
     }
     return {
       ...values,

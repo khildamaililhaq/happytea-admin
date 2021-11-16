@@ -1,5 +1,5 @@
 import React from 'react'
-import SwitchUnstyled, { switchUnstyledClasses } from '@mui/core/SwitchUnstyled'
+import SwitchUnstyled, { switchUnstyledClasses } from '@mui/base/SwitchUnstyled'
 import { styled } from '@mui/system'
 
 const Root = styled('span')`

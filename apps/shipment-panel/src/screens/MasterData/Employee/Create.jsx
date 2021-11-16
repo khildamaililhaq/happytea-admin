@@ -1,10 +1,10 @@
 import { memo } from 'react'
 import { useForm } from 'react-hook-form'
-import Form from '@components/Form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { employee as api } from '@api'
 import useCreateHandler from '@lib/useCreateHandler'
 //
+import Form from './Form'
 import config from './config'
 import Fields from './Fields'
 import useResolver from './useResolver'
