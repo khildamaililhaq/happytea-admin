@@ -21,7 +21,6 @@ export default [
       // ['Plant', path.secureError404],
       ['Garasi / Pool', path.masterGarage],
       ['Muatan', path.masterLading],
-      // ['Pengguna', path.secureError404],
       ['Role', path.masterRole],
       ['Permission', path.masterPermission],
       ['Provinsi', path.masterProvince],
@@ -53,6 +52,16 @@ export default [
     ShipmentIcon,
     [
       ['Manajemen Truk', path.masterTruck],
+      // ['Monitoring Truk', path.secureError404],
+      // ['Maintenance', path.secureError404],
+      // ['Laporan Truk', path.secureError404],
+    ],
+  ],
+  [
+    'Petugas Lapangan',
+    ShipmentIcon,
+    [
+      ['Manajemen Petugas Lapangan', path.masterFieldOfficer],
       // ['Monitoring Truk', path.secureError404],
       // ['Maintenance', path.secureError404],
       // ['Laporan Truk', path.secureError404],
