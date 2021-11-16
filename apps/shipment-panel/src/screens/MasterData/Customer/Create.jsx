@@ -4,7 +4,7 @@ import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { customer as api } from '@api'
 import useCreateHandler from '@lib/useCreateHandler'
 //
-import Form from './FormCustomer'
+import Form from './Form'
 import config from './config'
 import Fields from './Fields'
 import useResolver from './useResolver'
