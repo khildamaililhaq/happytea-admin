@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useMemo } from 'react'
 import ActionCell from '@components/ActionCell'
 import IsActiveCell from '@components/IsActiveCell'
@@ -12,7 +13,7 @@ const useColumns = () => {
       // { Header: 'Kategori', accessor: 'category' },
       {
         Header: 'Kategori',
-        accessor: 'categori',
+        accessor: 'category',
         Cell: ({ value }) => useTruckCategoriesEnums().toLabel(value),
       },
       // { Header: 'Long', accessor: 'long' },
