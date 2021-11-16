@@ -50,7 +50,7 @@ function Position() {
 
   return (
     <Fragment>
-      <MuiTextField size="small" fullWidth select {...fields} value={value ?? ''}>
+      <MuiTextField label="Jabatan" size="small" fullWidth select {...fields} value={value ?? ''}>
         <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
           Jabatan
         </MenuItem>

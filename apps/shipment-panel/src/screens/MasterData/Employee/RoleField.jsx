@@ -1,5 +1,5 @@
 import { TextField as MuiTextField, MenuItem } from '@mui/material'
-import { memo, Fragment, useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useQuery } from 'react-query'
 import { role as api } from '@api'
@@ -46,14 +46,19 @@ function RoleField() {
   const value = useWatch({ control, name })
 
   return (
-    <Fragment>
-      <MuiTextField size="small" fullWidth select {...fields} value={value ?? ''}>
-        <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
-          Role
-        </MenuItem>
-        {options.map(renderOptions)}
-      </MuiTextField>
-    </Fragment>
+    <MuiTextField
+      label="Role"
+      size="small"
+      fullWidth
+      select
+      {...fields}
+      value={options?.length ? value ?? '' : ''}
+    >
+      <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
+        Role
+      </MenuItem>
+      {options.map(renderOptions)}
+    </MuiTextField>
   )
 }
 
