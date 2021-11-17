@@ -6,7 +6,7 @@ const useColumns = () => {
     () => [
       { Header: 'Nama', accessor: 'name' },
       { Header: 'Kode', accessor: 'code' },
-      { Header: 'Alamat', accessor: 'subdistricts.name' },
+      { Header: 'Alamat', accessor: 'subdistrict.name' },
       { Header: 'Alamat Lengkap', accessor: 'address' },
       { id: '_', Header: '', Cell: ActionCell },
     ],

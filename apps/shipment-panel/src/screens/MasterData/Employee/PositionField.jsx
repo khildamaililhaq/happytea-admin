@@ -1,6 +1,8 @@
 import { TextField as MuiTextField, MenuItem } from '@mui/material'
 import { memo, Fragment, useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
+import { useQuery } from 'react-query'
+import { enums as api } from '@api'
 
 function useRenderOptions() {
   return useMemo(() => {
@@ -16,20 +18,11 @@ function useRenderOptions() {
 }
 
 function usePositionEnums() {
-  const enums = useMemo(
-    () => [
-      ['driver', 'Driver'],
-      ['field_officer', 'Koordinator Lapangan'],
-      ['accountant', 'Akuntan'],
-      ['admin', 'Admin'],
-      ['pool_officer', 'Penanggung Jawab Garasi'],
-      ['mechanic', 'Mekanik'],
-    ],
-    []
-  )
+  const { data } = useQuery(['option-employee-positions'], () => api.employee_positions())
+  const enums = useMemo(() => (data?.data ? Object.entries(data?.data ?? {}) : []), [data])
 
   const toLabel = useMemo(
-    () => (key) => enums.find(([keyString]) => keyString === key)?.[1],
+    () => (key) => enums.find(([keyString]) => keyString === key)?.[1] ?? '',
     [enums]
   )
 
