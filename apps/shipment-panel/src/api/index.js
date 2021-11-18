@@ -316,3 +316,11 @@ export const employee = {
     api_with_token.post(`/masters/employees/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/employees/${id}`, config),
 }
+
+export const enums = {
+  employee_positions: (config = {}) =>
+    api_with_token.get('/masters/enum/employee_positions', config),
+  truck_categories: (config = {}) => api_with_token.get('/masters/enum/truck-categories', config),
+  lading_categories: (config = {}) => api_with_token.get('/masters/enum/lading-categories', config),
+  type_points: (config = {}) => api_with_token.get('/masters/enum/type-points', config),
+}

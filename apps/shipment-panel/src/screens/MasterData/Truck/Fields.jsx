@@ -2,6 +2,7 @@ import { Grid, Divider, Typography } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
 import SwitchField from '@components/SwitchField'
+import TruckCategoriesField from './TruckCategoriesField'
 import config from './config'
 
 function Fields(props) {
@@ -19,7 +20,7 @@ function Fields(props) {
           <TextField name="frame_number" label="Nomor Rangka" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="category" label="Kategori" disabled={disabled} />
+          <TruckCategoriesField />
         </Grid>
         <Grid
           component={Divider}

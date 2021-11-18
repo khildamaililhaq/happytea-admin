@@ -14,7 +14,7 @@ import useColumns from './useColumns'
 import useData from './useData'
 
 function List() {
-  const result = useTableQuery([config.name, 'list'], api, { includes: ['subdistricts'] })
+  const result = useTableQuery([config.name, 'list'], api, { includes: ['subdistrict'] })
 
   const { isLoading, isFetching } = result
 

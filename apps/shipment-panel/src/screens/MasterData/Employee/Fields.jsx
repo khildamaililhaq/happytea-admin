@@ -5,7 +5,7 @@ import FieldSubDistrict from '@components/FieldSubDistrict'
 import DateField from '@components/DateField'
 import config from './config'
 import RoleField from './RoleField'
-import PositionField from './PositionField'
+// import PositionField from './PositionField'
 
 function Fields(props) {
   const { disabled = false } = props
@@ -34,7 +34,7 @@ function Fields(props) {
           <DateField name="join_date" label="Tanggal Gabung" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <PositionField />
+          <TextField name="profile" label="Nama" disabled={disabled} />
         </Grid>
         <Grid
           component={Divider}
