@@ -1,3 +1,4 @@
+/* eslint-disable eqeqeq */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-shadow */
 import React, { useState, Fragment, useEffect, useCallback } from 'react'
@@ -75,7 +76,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
       onChange={onChangeAutocomplete}
       value={fieldValue}
       filterOptions={(x) => x}
-      isOptionEqualToValue={(option, value) => option.id === value.id}
+      isOptionEqualToValue={(option, value) => option?.id === value?.id}
       getOptionLabel={getOptionLabel}
       options={options}
       loading={query.isLoading}
