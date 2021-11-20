@@ -32,8 +32,8 @@ function useTruckCategoriesEnums() {
   }
 }
 
-function TruckCategories() {
-  const name = 'category'
+function TruckCategories(props) {
+  const { name = 'category', label = 'Jenis' } = props
   const { register, control } = useFormContext()
   const renderOptions = useRenderOptions()
 
@@ -43,9 +43,9 @@ function TruckCategories() {
 
   return (
     <Fragment>
-      <MuiTextField label="Kategori" size="small" fullWidth select {...fields} value={value ?? ''}>
+      <MuiTextField label={label} size="small" fullWidth select {...fields} value={value ?? ''}>
         <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
-          Kategori
+          {label}
         </MenuItem>
         {options.map(renderOptions)}
       </MuiTextField>

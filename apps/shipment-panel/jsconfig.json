@@ -3,7 +3,7 @@
     "baseUrl": ".",
     "jsx": "react",
     "paths": {
-      "@api/*": ["./src/api", "./src/api/*"],
+      "@api": ["./src/api"],
       "@assets/*": ["./src/assets/*"],
       "@components/*": ["./src/components/*"],
       "@config/*": ["./src/config/*"],

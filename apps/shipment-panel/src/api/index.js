@@ -172,12 +172,12 @@ export const auth = {
 }
 
 export const driver = {
-  index: (config = {}) => api_with_token.get('/drivers', config),
-  show: (id, config = {}) => api_with_token.get(`/drivers/${id}`, config),
-  create: (data, config = {}) => api_with_token.post('/drivers', data, config),
+  index: (config = {}) => api_with_token.get('/masters/drivers', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/drivers/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/drivers', data, config),
   update: (id, data, config = {}) =>
-    api_with_token.post(`/drivers/${id}?_method=put`, data, config),
-  destroy: (id, config = {}) => api_with_token.delete(`/drivers/${id}`, config),
+    api_with_token.post(`/masters/drivers/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/drivers/${id}`, config),
 }
 
 export const user = {
