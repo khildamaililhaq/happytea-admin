@@ -65,7 +65,7 @@
     "react-swipeable-views": "^0.14.0",
     "react-swipeable-views-utils": "^0.14.0",
     "react-table": "^7.7.0",
-    "react-to-print": "^2.14.0",
+    "react-to-print": "^2.14.1",
     "react-transition-group": "^4.4.2",
     "react-virtual": "^2.8.2",
     "react-webcam": "^6.0.0",

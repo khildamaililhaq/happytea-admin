@@ -18,7 +18,7 @@ export default [
       ['Karyawan', path.masterEmployee],
       ['Customer', path.masterCustomer],
       ['Tujuan', path.masterDestination],
-      // ['Plant', path.secureError404],
+      ['Plant', path.masterPlant],
       ['Garasi / Pool', path.masterGarage],
       ['Muatan', path.masterLading],
       ['Role', path.masterRole],
