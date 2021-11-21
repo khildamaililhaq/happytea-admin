@@ -4,6 +4,7 @@ import TextField from '@components/TextField'
 import DateField from '@components/DateField'
 import DestinationField from '@components/DestinationField'
 import DriverField from '@components/DriverField'
+import YearField from '@components/YearField'
 import TruckCategoriesField from './TruckCategoriesField'
 import CapacityField from './CapacityField'
 import config from './config'
@@ -26,7 +27,7 @@ function Fields(props) {
           <TextField name="vin" label="Nomor Polisi" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="years" label="Tahun" disabled={disabled} />
+          <YearField name="years" label="Tahun" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <DateField name="vin_exp_date" label="Kadaluarsa STNK" disabled={disabled} />
@@ -86,12 +87,12 @@ function Fields(props) {
         <Grid xs={12} md={6} lg={4} item>
           <DateField name="gps_sub_end" label="GPS END" disabled={disabled} />
         </Grid>
-        <Grid xs={12} md={6} lg={4} item>
+        {/* <Grid xs={12} md={6} lg={4} item>
           <TextField name="long" label="Long" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <TextField name="lat" label="Lat" disabled={disabled} />
-        </Grid>
+        </Grid> */}
       </Grid>
     </Fragment>
   )
