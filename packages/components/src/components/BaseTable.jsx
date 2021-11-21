@@ -94,10 +94,22 @@ function BaseTable(props) {
     getTableBodyProps = () => null,
     selectable = true,
     sortable = true,
+    PerPageComponent = null,
+    SearchComponent = null,
+    FilterComponent = null,
   } = props
 
   return (
     <TableContainer sx={sx.tableContainer}>
+      {(!!FilterComponent || !!PerPageComponent || !!SearchComponent) && (
+        <Stack flexDirection="row" sx={{ px: 2, py: 1 }}>
+          <Box sx={{ flex: 1 }}>
+            {!!SearchComponent && <SearchComponent />}
+            {!!PerPageComponent && <PerPageComponent />}
+          </Box>
+          <Box>{!!FilterComponent && <FilterComponent />}</Box>
+        </Stack>
+      )}
       <Table {...getTableProps()} sx={sx.table} stickyHeader>
         <TableHead sx={sx.tableHead}>
           {headerGroups.map((headerGroup) => (

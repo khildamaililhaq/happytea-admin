@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 //
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
@@ -9,12 +10,15 @@ import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 //
 import StyledPaper from '@components/StyledPaper'
+import { useFilterExtraParams } from '@components/FilterButton'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
+import Filter from './Filter'
 
 function List() {
-  const result = useTableQuery([config.name, 'list'], api)
+  const filterExtraParams = useFilterExtraParams()
+  const result = useTableQuery([config.name, 'list'], api, { ...filterExtraParams() })
 
   const { isLoading, isFetching } = result
 
@@ -52,7 +56,13 @@ function List() {
           </Stack>
         </Stack>
         <StyledPaper>
-          <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
+          <BaseTable
+            {...tableProps}
+            loading={isLoading}
+            selectable={false}
+            sortable={false}
+            FilterComponent={Filter}
+          />
           <TableFooter
             totalPage={meta?.total_page}
             currentPage={meta?.current_page}
