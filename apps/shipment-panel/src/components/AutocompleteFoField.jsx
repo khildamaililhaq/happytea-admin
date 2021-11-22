@@ -21,7 +21,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
 
   const defaultValue = getValues(name)
 
-  const selectedOption = useCallback((id) => options.find((item) => item.id === id), [options])
+  const selectedOption = useCallback((id) => options.find((item) => item.user_id === id), [options])
 
   const query = useQuery([`${name}-autocomplete`, params], () => api(params), {
     enabled: true,
@@ -61,7 +61,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
     if (defaultValue && defaultValue !== '') {
       setParams({
         params: {
-          'searches[0][key]': 'id',
+          'searches[0][key]': 'user_id',
           'searches[0][value]': defaultValue,
         },
       })
