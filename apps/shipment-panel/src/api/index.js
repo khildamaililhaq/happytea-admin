@@ -180,6 +180,14 @@ export const driver = {
   destroy: (id, config = {}) => api_with_token.delete(`/masters/drivers/${id}`, config),
 }
 
+export const driverRequestAccount = {
+  index: (config = {}) => api_with_token.get('/masters/driver-requests', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/driver-requests/${id}`, config),
+  update: (id, data, config = {}) =>
+    api_with_token.put(`/masters/driver-requests/${id}`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/driver-requests/${id}`, config),
+}
+
 export const user = {
   index: (config = {}) => api_with_token.get('/users', config),
   show: (id, config = {}) => api_with_token.get(`/users/${id}`, config),

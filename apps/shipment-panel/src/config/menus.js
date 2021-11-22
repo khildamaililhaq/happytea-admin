@@ -16,6 +16,7 @@ export default [
     MasterIcon,
     [
       ['Karyawan', path.masterEmployee],
+      ['Petugas Lapangan', path.masterFieldOfficer],
       ['Customer', path.masterCustomer],
       ['Tujuan', path.masterDestination],
       ['Plant', path.masterPlant],
@@ -57,16 +58,6 @@ export default [
       // ['Laporan Truk', path.secureError404],
     ],
   ],
-  [
-    'Petugas Lapangan',
-    ShipmentIcon,
-    [
-      ['Manajemen Petugas Lapangan', path.masterFieldOfficer],
-      // ['Monitoring Truk', path.secureError404],
-      // ['Maintenance', path.secureError404],
-      // ['Laporan Truk', path.secureError404],
-    ],
-  ],
   // [
   //   'Driver',
   //   QueueIcon,
@@ -76,6 +67,16 @@ export default [
   //     ['Laporan Driver', path.secureError404],
   //   ],
   // ],
+  [
+    'Driver',
+    QueueIcon,
+    [
+      ['Manajemen Driver', path.masterDriver],
+      ['Permintaan Akun Baru', path.driverRequestAccount],
+      // ['Monitoring Driver', path.secureError404],
+      // ['Laporan Driver', path.secureError404],
+    ],
+  ],
   // [
   //   'Finance',
   //   ReportIcon,

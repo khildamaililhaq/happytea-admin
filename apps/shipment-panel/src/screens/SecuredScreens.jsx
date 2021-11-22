@@ -8,7 +8,7 @@ import Order from '@screens/Order'
 import MasterDataAddress from '@screens/MasterData/Address'
 import MasterDataCheckpoint from '@screens/MasterData/Checkpoint'
 import MasterDataCostRate from '@screens/MasterData/CostRate'
-import MasterDataDriver from '@screens/MasterData/Driver'
+import MasterDataDriver from '@root/screens/ManagementDriver/Driver'
 import MasterDataGarage from '@screens/MasterData/Garage'
 import MasterDataPayload from '@screens/MasterData/Payload/Payload'
 import MasterDataRoleAccess from '@screens/MasterData/RoleAccess'
@@ -27,6 +27,7 @@ import MasterDestination from '@screens/MasterData/Destination'
 import MasterDataEmployee from '@screens/MasterData/Employee'
 import MasterFieldOfficer from '@screens/MasterData/FieldOfficer'
 import MasterPlant from '@screens/MasterData/Plant'
+import DriverRequestAccount from '@screens/ManagementDriver/RequestAccount'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -49,13 +50,12 @@ function SecuredScreens() {
           path={path.masterTruck}
         />
         <Route
-          component={feature.masterDataDriver ? MasterDataDriver : NoContent}
-          path={path.masterDriver}
-        />
-        <Route
           component={feature.masterDataRouteTrip ? MasterDataRouteTrip : NoContent}
           path={path.masterRouteTrip}
         />
+
+        <Route component={MasterDataDriver} path={path.masterDriver} />
+        <Route component={DriverRequestAccount} path={path.driverRequestAccount} />
         <Route component={MasterDataCostRate} path={path.masterCostRate} />
         <Route component={MasterDataGarage} path={path.masterGarage} />
         <Route component={MasterDestination} path={path.masterDestination} />
