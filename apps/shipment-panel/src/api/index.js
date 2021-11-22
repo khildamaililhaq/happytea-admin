@@ -324,3 +324,14 @@ export const enums = {
   lading_categories: (config = {}) => api_with_token.get('/masters/enum/lading-categories', config),
   type_points: (config = {}) => api_with_token.get('/masters/enum/type-points', config),
 }
+
+export const plant = {
+  index: (config = {}) => api_with_token.get('/masters/plants', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/plants/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/plants', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/plants/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/plants/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/plants/${id}?_method=patch`, data, config),
+}

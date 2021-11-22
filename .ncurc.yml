@@ -3,3 +3,4 @@ reject:
   - eslint
   - eslint-config-airbnb
   - react-router-dom
+  - lint-staged
