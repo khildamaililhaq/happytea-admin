@@ -6,15 +6,14 @@ import DateField from '@components/DateField'
 import config from './config'
 import RoleField from './RoleField'
 import PositionField from './PositionField'
+import MirrorField from './MirrorField'
 
 function Fields(props) {
   const { disabled = false } = props
   return (
     <Fragment>
+      <MirrorField name="user.name" mirror="name" />
       <Grid rowSpacing={4} columnSpacing={4} p={4} container>
-        <Grid xs={12} md={6} lg={3} item>
-          <TextField name="user.name" label="Nama" disabled={disabled} />
-        </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <TextField name="user.email" label="Email" disabled={disabled} />
         </Grid>

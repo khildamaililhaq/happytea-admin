@@ -2,6 +2,7 @@ import { Grid } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
 import SwitchField from '@components/SwitchField'
+import WithUnitField from '@components/WithUnitField'
 import LadingCategoriesField from './LadingCategoriesField'
 import config from './config'
 
@@ -20,13 +21,13 @@ function Fields(props) {
           <LadingCategoriesField name="category" label="Kategori" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="length" label="Panjang" disabled={disabled} />
+          <WithUnitField name="length" label="Panjang" disabled={disabled} unit="cm" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="width" label="Lebar" disabled={disabled} />
+          <WithUnitField name="width" label="Lebar" disabled={disabled} unit="cm" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="height" label="Tinggi" disabled={disabled} />
+          <WithUnitField name="height" label="Tinggi" disabled={disabled} unit="cm" />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <SwitchField name="is_active" label="Aktif" disabled={disabled} />
