@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { memo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
@@ -39,7 +40,10 @@ function Create() {
   const methods = useForm({ defaultValues, resolver })
   //
   const { handler: handleUpdate, ...mutation } = useCreateHandler(
-    api?.create,
+    async (...[_data, _config]) => {
+      const result = await api?.create(_data, _config)
+      return result
+    },
     `Anda Akan Menyimpan ${config.title}`,
     defaultValues
   )

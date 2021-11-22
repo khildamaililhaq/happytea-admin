@@ -11,9 +11,7 @@ function useCreateHandler(api, title, defaultValues, config = {}) {
   const mapToDefault = useMapToDefault(defaultValues)
 
   const transformer = (values) => {
-    return serialize(flat.unflatten(mapToDefault(flat(values))))
-    // return values
-    // return toFormData(mapToDefault(flat(values)))
+    return values
   }
 
   const fn = async ({ values }) => api?.(transformer(values), config)
