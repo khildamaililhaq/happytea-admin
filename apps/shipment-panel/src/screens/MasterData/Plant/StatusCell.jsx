@@ -10,7 +10,7 @@ const StatusCell = (...args) => {
   const [active, setActive] = useState(false)
   const [isChange, setIsChange] = useState(false)
   const query = useQuery(
-    ['update-status-garage', original.id],
+    ['update-status-plant', original.id],
     () => api.patch(original.id, { is_active: active }),
     {
       enabled: isChange,

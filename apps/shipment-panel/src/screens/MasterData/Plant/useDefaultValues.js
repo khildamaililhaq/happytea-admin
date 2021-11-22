@@ -16,6 +16,7 @@ function useDefaultValues() {
       address: '',
       is_active: false,
       ladings: [],
+      alias: '',
     }
     return {
       ...values,

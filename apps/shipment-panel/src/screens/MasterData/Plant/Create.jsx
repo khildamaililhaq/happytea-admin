@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { plant as api } from '@api'
-import useCreateHandler from '@lib/useCreateHandler'
+import useCreateHandler from '@lib/useCreateHandler2'
 import LonLatPicker from '@components/LonLatPicker'
 import { Stack } from '@mui/material'
 import { Button } from '@sanlog/components'
@@ -60,7 +60,7 @@ function Create() {
           <Box sx={paperStyles}>
             <Fields disabled={isLoading} />
             <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterDestination)}>
+              <Button disableElevation onClick={() => history.push(path.masterPlant)}>
                 Batal
               </Button>
               <Button color="primary" variant="contained" disableElevation type="submit">

@@ -106,7 +106,7 @@
     "faker": "^5.5.3",
     "husky": "^7.0.4",
     "jsonwebtoken": "^8.5.1",
-    "lint-staged": "12.0.3",
+    "lint-staged": "12.1.2",
     "miragejs": "^0.1.42",
     "node-scp": "^0.0.16",
     "npm-check-updates": "^12.0.2",

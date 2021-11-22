@@ -3,7 +3,7 @@ import Create from './Create'
 import Edit from './Edit'
 import List from './List'
 
-function Garage() {
+function Plant() {
   const { path } = useRouteMatch()
   return (
     <Switch>
@@ -14,4 +14,4 @@ function Garage() {
   )
 }
 
-export default Garage
+export default Plant

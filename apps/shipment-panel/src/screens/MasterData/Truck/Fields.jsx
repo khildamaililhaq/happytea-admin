@@ -6,7 +6,7 @@ import DestinationField from '@components/DestinationField'
 import DriverField from '@components/DriverField'
 import YearField from '@components/YearField'
 import TruckCategoriesField from './TruckCategoriesField'
-import CapacityField from './CapacityField'
+import WithUnitField from './WithUnitField'
 import config from './config'
 
 function Fields(props) {
@@ -20,7 +20,7 @@ function Fields(props) {
         <Grid xs={12} md={6} lg={4} item>
           <TextField name="name" label="Merk Truk" disabled={disabled} />
         </Grid>
-        <Grid xs={12} md={6} lg={3} item>
+        <Grid xs={12} md={6} lg={4} item>
           <TruckCategoriesField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
@@ -44,26 +44,46 @@ function Fields(props) {
         <Grid xs={12} md={6} lg={4} item>
           <TextField name="registration_location" label="Regional SAMSAT" disabled={disabled} />
         </Grid>
-        <Grid xs={12} md={6} lg={3} item>
+        <Grid xs={12} md={6} lg={4} item>
           <DriverField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <CapacityField name="capacity" label="Kapasitas Muat" disabled={disabled} />
+          <WithUnitField name="capacity" label="Kapasitas Muat" unit="Unit" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="height" label="Tinggi" disabled={disabled} />
+          <WithUnitField name="height" label="Tinggi" unit="cm" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="bottom_deck_length" label="Panjang Bak Bawah" disabled={disabled} />
+          <WithUnitField
+            name="bottom_deck_length"
+            label="Panjang Bak Bawah"
+            unit="cm"
+            disabled={disabled}
+          />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="bottom_deck_width" label="Lebar Bak Bawah" disabled={disabled} />
+          <WithUnitField
+            name="bottom_deck_width"
+            label="Lebar Bak Bawah"
+            unit="cm"
+            disabled={disabled}
+          />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="top_deck_length" label="Panjang Bak Atas" disabled={disabled} />
+          <WithUnitField
+            name="top_deck_length"
+            label="Panjang Bak Atas"
+            unit="cm"
+            disabled={disabled}
+          />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="top_deck_width" label="Lebar Bak Atas" disabled={disabled} />
+          <WithUnitField
+            name="top_deck_width"
+            label="Lebar Bak Atas"
+            unit="cm"
+            disabled={disabled}
+          />
         </Grid>
         <Grid
           component={Divider}

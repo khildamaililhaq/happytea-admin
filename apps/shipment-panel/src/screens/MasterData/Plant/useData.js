@@ -1,6 +1,6 @@
 //
 import { useMemo } from 'react'
-import { garage as api } from '@api'
+import { lading as api } from '@api'
 import useDestroyHandler from '@lib/useDestroyHandler'
 import useResetQuery from '@lib/useResetQuery'
 import config from './config'

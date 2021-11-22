@@ -4,7 +4,7 @@ import { useQuery } from 'react-query'
 import { FormProvider, useForm } from 'react-hook-form'
 import { plant as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
-import useUpdateHandler from '@lib/useUpdateHandler'
+import useUpdateHandler from '@lib/useUpdateHandler2'
 import LonLatPicker from '@components/LonLatPicker'
 import { Stack } from '@mui/material'
 import { Button } from '@sanlog/components'
@@ -60,7 +60,7 @@ function Edit() {
   useQuery(
     [config.name, 'show', { id }],
     showFn(id, {
-      /* params: { includes: 'ladings' } */
+      params: { includes: 'ladings' },
     }),
     {
       onSuccess: (values) => reset(mapToDefault(values)),
@@ -77,7 +77,7 @@ function Edit() {
           <Box sx={paperStyles}>
             <Fields disabled={isLoadingUpdate} />
             <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterGarage)}>
+              <Button disableElevation onClick={() => history.push(path.masterPlant)}>
                 Batal
               </Button>
               <Button color="primary" variant="contained" disableElevation type="submit">

@@ -3,7 +3,7 @@ import { Fragment, memo } from 'react'
 import { useFormContext, useWatch, useFormState } from 'react-hook-form'
 
 function TextField(props) {
-  const { label, name, sx, disabled, ...restProps } = props
+  const { label, name, sx, disabled, unit = '', ...restProps } = props
   const { control, register } = useFormContext()
   const { ref, ...field } = register(name)
   const value = useWatch({ name, control, disabled })
@@ -25,7 +25,7 @@ function TextField(props) {
           autoComplete: 'off',
           spellCheck: 'false',
         },
-        endAdornment: <Typography>Unit</Typography>,
+        endAdornment: <Typography>{unit}</Typography>,
       }}
       label={label}
       value={value}
