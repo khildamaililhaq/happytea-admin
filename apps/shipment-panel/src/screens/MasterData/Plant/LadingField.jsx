@@ -42,7 +42,7 @@ function LadingField() {
   const renderOptions = useRenderOptions()
 
   const { enums: options } = useLadingOptions()
-  const fields = register('ladings')
+  const fields = register(name)
   const value = useWatch({ control, name })
 
   return (

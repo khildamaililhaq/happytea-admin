@@ -4,7 +4,7 @@ import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
 import AutocompleteFoField from '@components/AutocompleteFoField'
 import { fieldOfficer as fieldOfficerApi, subdistrict as subdistrictApi } from '@api/'
-// import LadingField from './LadingField'
+import LadingField from './LadingField'
 import config from './config'
 
 function Fields(props) {
@@ -46,9 +46,9 @@ function Fields(props) {
                 getOptionLabel={(option) => option.name}
               />
             </Grid>
-            {/* <Grid xs={12} item>
+            <Grid xs={12} item>
               <LadingField />
-            </Grid> */}
+            </Grid>
           </Grid>
         </Stack>
       </Stack>

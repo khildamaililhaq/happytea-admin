@@ -55,7 +55,12 @@ function Edit() {
 
   const { id } = useParams()
 
-  const showFn = (_id, _config) => async () => (await api?.show?.(_id, _config))?.data ?? null
+  const showFn = (_id, _config) => async () => {
+    let res = await api?.show?.(_id, _config)
+    res = res?.data ?? null
+    res.ladings = res?.ladings?.map?.((lading) => lading?.id) ?? []
+    return res
+  }
 
   useQuery(
     [config.name, 'show', { id }],
