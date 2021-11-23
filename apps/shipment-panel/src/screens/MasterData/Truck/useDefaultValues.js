@@ -32,6 +32,8 @@ function useDefaultValues() {
       vin_exp_date: '',
       vin: '',
       years: '',
+      code: '',
+      srut: '',
     }
     return {
       ...values,

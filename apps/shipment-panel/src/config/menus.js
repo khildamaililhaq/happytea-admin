@@ -16,7 +16,7 @@ export default [
     MasterIcon,
     [
       ['Karyawan', path.masterEmployee],
-      ['Petugas Lapangan', path.masterFieldOfficer],
+      // ['Petugas Lapangan', path.masterFieldOfficer],
       ['Customer', path.masterCustomer],
       ['Tujuan', path.masterDestination],
       ['Plant', path.masterPlant],
