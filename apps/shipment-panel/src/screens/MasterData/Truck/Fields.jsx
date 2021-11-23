@@ -21,6 +21,12 @@ function Fields(props) {
           <TextField name="name" label="Merk Truk" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
+          <TextField name="srut" label="SRUT" disabled={disabled} />
+        </Grid>
+        <Grid xs={12} md={6} lg={4} item>
+          <TextField name="code" label="Kode" disabled={disabled} />
+        </Grid>
+        <Grid xs={12} md={6} lg={4} item>
           <TruckCategoriesField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
