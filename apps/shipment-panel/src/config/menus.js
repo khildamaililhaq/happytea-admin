@@ -53,6 +53,7 @@ export default [
     ShipmentIcon,
     [
       ['Manajemen Truk', path.masterTruck],
+      ['Manajemen Gandengan', path.masterTrailer],
       // ['Monitoring Truk', path.secureError404],
       // ['Maintenance', path.secureError404],
       // ['Laporan Truk', path.secureError404],
