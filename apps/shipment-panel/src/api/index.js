@@ -331,6 +331,8 @@ export const enums = {
   truck_categories: (config = {}) => api_with_token.get('/masters/enum/truck-categories', config),
   lading_categories: (config = {}) => api_with_token.get('/masters/enum/lading-categories', config),
   type_points: (config = {}) => api_with_token.get('/masters/enum/type-points', config),
+  trailer_categories: (config = {}) =>
+    api_with_token.get('/masters/enum/trailer-categories', config),
 }
 
 export const plant = {
@@ -342,4 +344,15 @@ export const plant = {
   destroy: (id, config = {}) => api_with_token.delete(`/masters/plants/${id}`, config),
   patch: (id, data, config = {}) =>
     api_with_token.patch(`/masters/plants/${id}?_method=patch`, data, config),
+}
+
+export const trailer = {
+  index: (config = {}) => api_with_token.get('/masters/trailers', config),
+  show: (id, config = {}) => api_with_token.get(`/masters/trailers/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/masters/trailers', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/masters/trailers/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/masters/trailers/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/trailers/${id}?_method=patch`, data, config),
 }

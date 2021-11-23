@@ -17,6 +17,7 @@ const path = {
   dashboard: `${secured_root}/dashboard`,
   monitoring: `${secured_root}/monitoring`,
   masterTruck: `${secured_root}/master/truck`,
+  masterTrailer: `${secured_root}/master/trailer`,
   masterRouteTrip: `${secured_root}/master/route-trip`,
   masterCostRate: `${secured_root}/master/cost-rate`,
   masterGarage: `${secured_root}/master/garage`,
