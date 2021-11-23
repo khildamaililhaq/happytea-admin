@@ -62,6 +62,9 @@ function Fields(props) {
             disabled={disabled}
           />
         </Grid>
+        <Grid xs={12} md={6} lg={4} item>
+          <WithUnitField name="deck_height" label="Tinggi" unit="cm" disabled={disabled} />
+        </Grid>
       </Grid>
     </Fragment>
   )
