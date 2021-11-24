@@ -8,6 +8,7 @@ import useTableQuery from '@lib/useTableQuery'
 import TableFooter from '@components/TableFooter'
 //
 import StyledPaper from '@components/StyledPaper'
+import CreateButton from '@components/CreateButton'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
@@ -47,6 +48,7 @@ function List() {
             <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>
               Daftar {config.title}
             </Typography>
+            <CreateButton label={`Tambah ${config.title}`} />
           </Stack>
         </Stack>
         <StyledPaper>

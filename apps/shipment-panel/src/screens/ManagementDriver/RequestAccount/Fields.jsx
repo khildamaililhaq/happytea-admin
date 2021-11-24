@@ -1,15 +1,13 @@
-import { Divider, Grid, IconButton, InputAdornment, Stack } from '@mui/material'
-import { memo, Fragment, useState } from 'react'
+import { Divider, Grid, Stack } from '@mui/material'
+import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
 import { subdistrict as subdistrictApi } from '@api/'
 import DateField from '@components/DateField'
-import { Visibility } from '@mui/icons-material'
 import config from './config'
 
 function Fields(props) {
   const { disabled = false } = props
-  const [togglePassword, setTogglePassword] = useState(false)
 
   return (
     <Fragment>
@@ -64,22 +62,6 @@ function Fields(props) {
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <TextField name="user.imei" label="Imei" />
-            </Grid>
-            <Grid xs={12} md={6} lg={6} item>
-              <TextField
-                name="user.password"
-                label="Password"
-                type={togglePassword ? 'text' : 'password'}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment>
-                      <IconButton onClick={() => setTogglePassword(!togglePassword)}>
-                        <Visibility />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                }}
-              />
             </Grid>
           </Grid>
         </Stack>

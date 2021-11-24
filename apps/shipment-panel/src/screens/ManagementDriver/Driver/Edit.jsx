@@ -10,6 +10,7 @@ import { Button } from '@sanlog/components'
 import { useHistory } from 'react-router'
 import path from '@config/path'
 import StyledPaper from '@components/StyledPaper'
+import flat from 'flat'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
@@ -38,8 +39,11 @@ function Edit() {
 
   const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
 
-  useQuery([config.name, 'show', { id }], showFn(id, { params: { includes: 'user' } }), {
-    onSuccess: (values) => reset(mapToDefault(values)),
+  useQuery([config.name, 'show', { id }], showFn(id), {
+    onSuccess: (values) => {
+      const mapped = mapToDefault(flat(values))
+      reset(flat.unflatten(mapped))
+    },
   })
 
   return (

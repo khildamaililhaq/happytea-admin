@@ -21,7 +21,6 @@ function useDefaultValues() {
         name: '',
         email: '',
         phone_number: '',
-        password: '',
         imei: '',
       },
     }

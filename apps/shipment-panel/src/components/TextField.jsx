@@ -1,6 +1,7 @@
 import { TextField as MuiTextField } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useFormContext, useWatch, useFormState } from 'react-hook-form'
+import flat from 'flat'
 
 function TextField(props) {
   const { label, name, sx, disabled, ...restProps } = props
@@ -11,6 +12,9 @@ function TextField(props) {
   const textFieldProps = {
     ...restProps,
   }
+
+  const flattenErrors = flat(errors)
+
   return (
     <MuiTextField
       fullWidth
@@ -29,8 +33,8 @@ function TextField(props) {
       label={label}
       value={value}
       inputRef={ref}
-      helperText={errors?.[name]?.message ?? <Fragment>&nbsp;</Fragment>}
-      error={errors?.[name]?.message}
+      helperText={flattenErrors[`${name}.message`] ?? <Fragment>&nbsp;</Fragment>}
+      error={flattenErrors[`${name}.message`]}
       {...field}
     />
   )
