@@ -4,11 +4,11 @@ import { Integrations } from '@sentry/tracing'
 import env from '@config/env'
 import disableEmotionWarnings from '@lib/disableEmotionWarnings'
 import App from '@root/App'
-import mock from '@root/mock'
+// import mock from '@root/mock'
 
 function Prepare() {
   if (env?.IS_DEV) {
-    if (!env?.DISABLE_API_MOCK) mock(env)
+    // if (!env?.DISABLE_API_MOCK) mock(env)
     disableEmotionWarnings(env)
   }
 
