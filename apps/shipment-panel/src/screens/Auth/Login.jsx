@@ -25,12 +25,13 @@ import useResetError from '@lib/useResetError'
 import useDeepCompareEffect from 'use-deep-compare-effect'
 import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
 import { useSnackbar } from '@sanlog/notistack'
+import useAlert from '@lib/useAlert'
 import sx from './sx'
 
 const schema = yup
   .object({
-    username: yup.string().email().required(),
-    password: yup.string().required(),
+    username: yup.string().email('Email tidak valid').required('Email tidak boleh kosong'),
+    password: yup.string().required('Password tidak boleh kosong'),
   })
   .required()
 
@@ -80,6 +81,7 @@ function Login() {
   const [isFilled, setFilled] = useState(false)
   const { error, isError, isLoading, isSuccess, mutate, reset } = useLogin()
   const { enqueueSnackbar } = useSnackbar()
+  const alert = useAlert()
 
   useResetError(error, reset)
 
@@ -87,6 +89,10 @@ function Login() {
     defaultValues: { username: '', password: '' },
     resolver: yupResolver(schema),
   })
+
+  const {
+    formState: { errors },
+  } = methods
 
   const isEmailFilled = methods.watch('username') !== ''
   const isPasswordFilled = methods.watch('password') !== ''
@@ -104,7 +110,11 @@ function Login() {
     }
 
     isSuccess && enqueueSnackbar('Berhasil login', option)
-    isError && enqueueSnackbar(error?.response && 'Email Atau Password tidak ditemukan', option)
+    isError && alert.show({
+      autoHide: false,
+      timeout: 6000,
+      severity: 'error',
+      message: error?.response && 'Email Atau Password tidak ditemukan'})
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isError, isSuccess])
@@ -118,6 +128,7 @@ function Login() {
           </IconButton>
           <Zoom in={!isSuccess}>
             <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
+              <alert.Component style={{ marginTop: '40px' }} />
               <TextField
                 disabled={isLoading || isSuccess}
                 sx={{ mt: 3 }}
@@ -126,6 +137,13 @@ function Login() {
                 variant="standard"
                 label="Email"
                 autoFocus
+                helperText={
+                  errors?.username && (
+                    <Typography color="red" variant="caption">
+                      {errors?.username?.message}
+                    </Typography>
+                  )
+                }
                 {...methods.register('username')}
               />
               <TextField
@@ -133,9 +151,16 @@ function Login() {
                 sx={{ mt: 5 }}
                 required
                 fullWidth
-                label="Password"
+                label="Kata Sandi"
                 type={type}
                 variant="standard"
+                helperText={
+                  errors?.password && (
+                    <Typography color="red" variant="caption">
+                      {errors?.password?.message}
+                    </Typography>
+                  )
+                }
                 {...methods.register('password')}
               />
               <Box sx={sx.forgotPasswordContainer}>

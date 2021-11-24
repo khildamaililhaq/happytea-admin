@@ -30,7 +30,7 @@ const sx = {
     position: 'relative',
     maxWidth: '385px',
     opacity: 0.8,
-    height: '396px',
+    minHeight: '396px',
     display: 'flex',
     alignItems: 'center',
   },
@@ -41,9 +41,10 @@ const sx = {
     position: 'relative',
     maxWidth: 400,
     opacity: 0.9,
-    height: 240,
+    minHeight: 240,
     display: 'flex',
     alignItems: 'flex-end',
+    flexDirection: 'column',
   },
   titleWrapper: {
     height: (theme) => theme.spacing(2),
@@ -85,6 +86,11 @@ const sx = {
         xs: 14,
       },
     },
+  },
+  successViewContainer: {
+    alignItems: 'center',
+    textAlign: 'center',
+    paddingTop: 8,
   },
 }
 
