@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useMemo, memo } from 'react'
 import {
   Box,
@@ -15,7 +16,7 @@ import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
-import { ReactComponent as DotIcon } from '@assets/dot.svg'
+import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import path from '@config/path'
 
 const sx = {
@@ -92,6 +93,15 @@ const sx = {
     mt: 0.2,
     color: 'gray',
   },
+  dotContainer: {
+    width: 20,
+    height: 20,
+    mr: 1,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dot: { width: 10, height: 10, color: 'rgba(0, 0, 0, .5)' },
 }
 
 function useMenuMapper() {
@@ -120,6 +130,9 @@ function useMenuMapper() {
                   key={nestedIndex}
                   to={nestedPath}
                 >
+                  <Box sx={sx.dotContainer}>
+                    <Box component={FiberManualRecordIcon} sx={sx.dot} />
+                  </Box>
                   <Typography component="span" sx={sx.accordion_title}>
                     {nestedTitle}
                   </Typography>
@@ -160,7 +173,6 @@ function Menus(props) {
         justifyContent="space-between"
       >
         <SanlogIcon width="40px" height="40px" />
-        <DotIcon />
       </Stack>
       <Stack
         sx={{ pb: 1, pt: 0, justifyContent: 'center', alignItems: 'center', marginBottom: '24px' }}

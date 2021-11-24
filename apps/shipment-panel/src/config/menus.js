@@ -1,90 +1,102 @@
-/* eslint-disable no-unused-vars */
-import { ReactComponent as DashboardIcon } from '@assets/dashboard_icon.svg'
-import { ReactComponent as OrderIcon } from '@assets/order_icon.svg'
-import { ReactComponent as QueueIcon } from '@assets/queue_icon.svg'
-import { ReactComponent as MasterIcon } from '@assets/master_icon.svg'
-import { ReactComponent as MonitoringIcon } from '@assets/monitoring_icon.svg'
-import { ReactComponent as ShipmentIcon } from '@assets/shipment_icon.svg'
-import { ReactComponent as ReportIcon } from '@assets/report_icon.svg'
+import { ReactComponent as DashboardIcon } from '@assets/menu/dashboard.svg'
+import { ReactComponent as MasterIcon } from '@assets/menu/master-data.svg'
+import { ReactComponent as DriverIcon } from '@assets/menu/partner.svg'
+import { ReactComponent as TruckIcon } from '@assets/menu/truck.svg'
+import { ReactComponent as FinanceIcon } from '@assets/menu/finance.svg'
+import { ReactComponent as ShipmentIcon } from '@assets/menu/shipment.svg'
+import { ReactComponent as OrderIcon } from '@assets/menu/order-assignment.svg'
 
 import path from '@config/path'
 
-export default [
-  ['Dashboard', DashboardIcon, path.dashboard],
+let raw = [
+  ['Dashboard', DashboardIcon, path.dashboard, true],
   [
     'Master Data',
     MasterIcon,
     [
-      ['Karyawan', path.masterEmployee],
-      // ['Petugas Lapangan', path.masterFieldOfficer],
-      ['Customer', path.masterCustomer],
-      ['Tujuan', path.masterDestination],
-      ['Plant', path.masterPlant],
-      ['Garasi / Pool', path.masterGarage],
-      ['Muatan', path.masterLading],
-      ['Role', path.masterRole],
-      ['Permission', path.masterPermission],
-      ['Provinsi', path.masterProvince],
-      ['Kota', path.masterCity],
-      ['Kecamatan', path.masterDistrict],
-      ['Kelurahan', path.masterSubdistrict],
+      ['Karyawan', path.masterEmployee, true],
+      ['Customer', path.masterCustomer, true],
+      ['Tujuan', path.masterDestination, true],
+      ['Plant', path.masterPlant, true],
+      ['Garasi / Pool', path.masterGarage, true],
+      ['Muatan', path.masterLading, true],
+      ['Pengguna', path.secureError404, false],
+      ['Petugas Lapangan', path.masterFieldOfficer, false],
+      ['Role', path.masterRole, true],
+      ['Permission', path.masterPermission, true],
+      ['Provinsi', path.masterProvince, false],
+      ['Kota', path.masterCity, false],
+      ['Kecamatan', path.masterDistrict, false],
+      ['Kelurahan', path.masterSubdistrict, false],
     ],
+    true,
   ],
-  // [
-  //   'Order & Assignment',
-  //   OrderIcon,
-  //   [
-  //     ['Order', path.secureError404],
-  //     ['Assignment', path.secureError404],
-  //     ['Unfill Order', path.secureError404],
-  //   ],
-  // ],
-  // [
-  //   'Shipment',
-  //   MonitoringIcon,
-  //   [
-  //     ['Overview', path.secureError404],
-  //     ['Monitoring Shipment', path.secureError404],
-  //     ['Spesial Case Shipment', path.secureError404],
-  //   ],
-  // ],
   [
-    'Truk',
+    'Order',
+    OrderIcon,
+    [
+      ['Overview', path.masterTruck, false],
+      ['Assignment', path.secureError404, false],
+      ['Unfill Order', path.secureError404, false],
+    ],
+    false,
+  ],
+  [
+    'Shipment',
     ShipmentIcon,
     [
-      ['Manajemen Truk', path.masterTruck],
-      ['Manajemen Gandengan', path.masterTrailer],
-      // ['Monitoring Truk', path.secureError404],
-      // ['Maintenance', path.secureError404],
-      // ['Laporan Truk', path.secureError404],
+      ['Overview', path.secureError404, false],
+      ['Monitoring Shipment', path.secureError404, false],
+      ['Special Case Shipment', path.secureError404, false],
     ],
+    false,
   ],
-  // [
-  //   'Driver',
-  //   QueueIcon,
-  //   [
-  //     ['Manajemen Driver', path.secureError404],
-  //     ['Monitoring Driver', path.secureError404],
-  //     ['Laporan Driver', path.secureError404],
-  //   ],
-  // ],
+  [
+    'Truk',
+    TruckIcon,
+    [
+      ['Monitoring Truk', path.secureError404, false],
+      ['Manajemen Truk', path.masterTruck, true],
+      ['Manajemen Gandengan', path.masterTrailer, true],
+      ['Maintenance', path.secureError404, false],
+      ['Laporan Truk', path.secureError404, false],
+    ],
+    true,
+  ],
   [
     'Driver',
-    QueueIcon,
+    DriverIcon,
     [
-      ['Manajemen Driver', path.masterDriver],
-      ['Permintaan Akun Baru', path.driverRequestAccount],
-      // ['Monitoring Driver', path.secureError404],
-      // ['Laporan Driver', path.secureError404],
+      ['Monitoring Driver', path.secureError404, false],
+      ['Manajemen Driver', path.masterDriver, true],
+      ['Permintaan Akun Baru', path.driverRequestAccount, true],
+      ['Laporan Driver', path.secureError404, false],
     ],
+    true,
   ],
-  // [
-  //   'Finance',
-  //   ReportIcon,
-  //   [
-  //     ['Overview', path.secureError404],
-  //     ['Pengeluaran Kas', path.secureError404],
-  //     ['Laporan Cashflow', path.secureError404],
-  //   ],
-  // ],
+  [
+    'Finance',
+    FinanceIcon,
+    [
+      ['Overview', path.secureError404, false],
+      ['Master Harga Muatan', path.secureError404, false],
+      ['Master Uang Jalan', path.secureError404, false],
+      ['Pengeluaran Kas', path.secureError404, false],
+      ['Laporan Cashflow', path.secureError404, false],
+    ],
+    false,
+  ],
 ]
+
+raw = raw.filter(([, , , active]) => active)
+raw = raw.map((menu) => {
+  const _menu = menu
+  if (Array.isArray(_menu[2])) {
+    _menu[2] = _menu[2].filter(([, , active]) => active)
+  }
+
+  return _menu
+})
+
+const menus = raw
+export default menus
