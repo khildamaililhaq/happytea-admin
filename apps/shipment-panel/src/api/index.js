@@ -176,7 +176,7 @@ export const driver = {
   show: (id, config = {}) => api_with_token.get(`/masters/drivers/${id}`, config),
   create: (data, config = {}) => api_with_token.post('/masters/drivers', data, config),
   update: (id, data, config = {}) =>
-    api_with_token.post(`/masters/drivers/${id}?_method=put`, data, config),
+    api_with_token.put(`/masters/drivers/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/drivers/${id}`, config),
 }
 

@@ -1,23 +1,27 @@
-import { Divider, Grid, IconButton, InputAdornment, Stack } from '@mui/material'
-import { memo, Fragment, useState } from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+import { Divider, Grid, Stack } from '@mui/material'
+import { memo, Fragment, useEffect } from 'react'
 import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
 import { subdistrict as subdistrictApi } from '@api/'
 import DateField from '@components/DateField'
-import { Visibility } from '@mui/icons-material'
+import { useFormContext } from 'react-hook-form'
 import config from './config'
 
 function Fields(props) {
   const { disabled = false } = props
-  const [togglePassword, setTogglePassword] = useState(false)
+  const { watch, setValue } = useFormContext()
+
+  useEffect(() => {
+    if (watch('user.name')) {
+      setValue('name', watch('user.name'))
+    }
+  }, [watch('user.name')])
   return (
     <Fragment>
       <Stack direction="row">
         <Stack flex={1}>
           <Grid rowSpacing={4} columnSpacing={4} p={4} container>
-            <Grid xs={12} md={6} lg={6} item>
-              <TextField name="name" label="Nama" disabled={disabled} />
-            </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <TextField name="identity_number" label="Nomor Identitas" disabled={disabled} />
             </Grid>
@@ -50,6 +54,14 @@ function Fields(props) {
               <TextField name="bank_account_number" label="Nomor Rekening" />
             </Grid>
           </Grid>
+          <Grid xs={12} md={6} lg={6} item>
+            <TextField
+              name="name"
+              label="Nama"
+              disabled={disabled}
+              style={{ visibility: 'hidden' }}
+            />
+          </Grid>
           <Divider />
           <Grid rowSpacing={4} columnSpacing={4} p={4} container>
             <Grid xs={12} md={6} lg={6} item>
@@ -63,22 +75,6 @@ function Fields(props) {
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <TextField name="user.imei" label="Imei" />
-            </Grid>
-            <Grid xs={12} md={6} lg={6} item>
-              <TextField
-                name="user.password"
-                label="Password"
-                type={togglePassword ? 'text' : 'password'}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment>
-                      <IconButton onClick={() => setTogglePassword(!togglePassword)}>
-                        <Visibility />
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                }}
-              />
             </Grid>
           </Grid>
         </Stack>

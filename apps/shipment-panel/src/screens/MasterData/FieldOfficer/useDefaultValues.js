@@ -9,11 +9,11 @@ function useDefaultValues() {
     const values = {
       name: '',
       identity_number: '',
-      join_date: new Date(),
+      join_date: '',
       subdistrict_id: '',
       address: '',
       birth_place: '',
-      birth_date: new Date(),
+      birth_date: '',
       bank_account_name: '',
       bank_account_number: '',
       user: {
