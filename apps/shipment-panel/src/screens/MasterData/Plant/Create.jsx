@@ -10,6 +10,7 @@ import { Button } from '@sanlog/components'
 import { useHistory } from 'react-router'
 import { Box } from '@mui/system'
 import path from '@config/path'
+import FormActionButton from '@components/FormActionButton'
 import config from './config'
 import Fields from './Fields'
 import useResolver from './useResolver'
@@ -63,14 +64,7 @@ function Create() {
           </Box>
           <Box sx={paperStyles}>
             <Fields disabled={isLoading} />
-            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterPlant)}>
-                Batal
-              </Button>
-              <Button color="primary" variant="contained" disableElevation type="submit">
-                Simpan
-              </Button>
-            </Stack>
+            <FormActionButton />
           </Box>
         </Stack>
       </form>

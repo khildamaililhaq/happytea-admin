@@ -1,21 +1,9 @@
-import {
-  Box,
-  Button,
-  Divider,
-  Paper,
-  Stack,
-  Typography,
-  IconButton,
-  Tooltip,
-  Grid,
-  useMediaQuery,
-  useTheme,
-} from '@mui/material'
+import { Box, Stack, Typography, Grid, useMediaQuery, useTheme } from '@mui/material'
 import { memo } from 'react'
-import { useHistory } from 'react-router-dom'
 import { FormProvider } from 'react-hook-form'
-import { Close as CloseIcon, Save as SaveIcon } from '@mui/icons-material'
 import FileInput from '@components/FileInputRounded'
+import StyledPaper from '@components/StyledPaper'
+import FormActionButton from '@components/FormActionButton'
 
 function useLgDown() {
   const theme = useTheme()
@@ -24,7 +12,6 @@ function useLgDown() {
 
 function Form(props) {
   const { children, title, onSubmit, onDelete, ...methods } = props
-  const { goBack } = useHistory()
   const { handleSubmit } = methods
   const match = useLgDown()
   return (
@@ -43,22 +30,23 @@ function Form(props) {
             sx={{ justifyContent: 'center', alignItems: 'flex-start' }}
             item
           >
-            <Paper
-              sx={{
-                flex: 1,
-                borderRadius: 3,
-                height: 400,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              component={Stack}
-              variant="outlined"
-            >
-              <FileInput name="pic" />
-              <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
-                Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
-              </Typography>
-            </Paper>
+            <StyledPaper>
+              <Stack
+                sx={{
+                  flex: 1,
+                  borderRadius: 3,
+                  height: 400,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+                variant="outlined"
+              >
+                <FileInput name="pic" />
+                <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                  Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                </Typography>
+              </Stack>
+            </StyledPaper>
           </Grid>
           <Grid
             xs={12}
@@ -67,41 +55,10 @@ function Form(props) {
             sx={{ justifyContent: 'center', alignItems: 'flex-start' }}
             item
           >
-            <Paper
-              sx={{
-                flex: 1,
-                borderRadius: 3,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              variant="outlined"
-              square
-            >
-              <Stack sx={{ p: 2 }} direction="row">
-                <Typography variant="h6" sx={{ flex: 1 }}>
-                  {title}
-                </Typography>
-                <Tooltip title="Kembali">
-                  <IconButton size="small" sx={{ alignSelf: 'flex-end' }} onClick={goBack}>
-                    <CloseIcon />
-                  </IconButton>
-                </Tooltip>
-              </Stack>
-              <Divider />
+            <StyledPaper>
               {children}
-              <Divider />
-              <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-                <Button
-                  color="success"
-                  variant="contained"
-                  disableElevation
-                  type="submit"
-                  startIcon={<SaveIcon />}
-                >
-                  Simpan
-                </Button>
-              </Stack>
-            </Paper>
+              <FormActionButton />
+            </StyledPaper>
           </Grid>
         </Grid>
       </Box>

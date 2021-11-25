@@ -11,27 +11,14 @@ function CreateButton(props) {
   return (
     <ButtonLink
       disableElevation
-      color="primary"
+      color="success"
       variant="contained"
-      startIcon={
-        <SvgImage icon={AddIcon} sx={{ color: 'rgba(33, 150, 246, 1)', width: 24, height: 24 }} />
-      }
+      startIcon={<SvgImage icon={AddIcon} sx={{ color: '#ffffff', width: 24, height: 24 }} />}
       to={`${path}/create`}
       sx={{
         borderRadius: (theme) => theme.spacing(1),
-        color: 'rgba(33, 150, 246, 1)',
-        backgroundColor: 'rgba(238, 247, 254, 1)',
         border: '1px solid rgba(33, 150, 246, 0.175)',
         fontWeight: 'bold',
-        '&:hover': {
-          backgroundColor: 'rgba(238, 247, 254, 1)',
-        },
-        '&:focus': {
-          backgroundColor: 'rgba(238, 247, 254, 1)',
-        },
-        '&:active': {
-          backgroundColor: 'rgba(238, 247, 254, 1)',
-        },
       }}
     >
       {label}

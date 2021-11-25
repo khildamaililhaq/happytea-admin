@@ -8,6 +8,14 @@ const theme = createTheme(
       primary: {
         main: red[800],
       },
+      success: {
+        main: '#4CAF50',
+        contrastText: '#ffffff',
+      },
+      warning: {
+        main: '#F44336',
+        contrastText: '#ffffff',
+      },
       greyish: {
         main: 'rgba(170, 170, 170, 1)',
         contrastText: 'rgba(255, 255, 255, 1)',

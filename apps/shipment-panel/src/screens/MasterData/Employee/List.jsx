@@ -1,5 +1,5 @@
 //
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
@@ -48,7 +48,10 @@ function List() {
         }}
       >
         <Stack direction="row" spacing={2} pb={2}>
-          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'space-between' }}>
+            <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>
+              Daftar {config.title}
+            </Typography>
             <CreateButton label={`Tambah ${config.title}`} />
           </Stack>
         </Stack>
