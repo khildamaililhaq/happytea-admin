@@ -20,7 +20,9 @@ function useRenderOptions() {
 function usePositionEnums() {
   const { data, isSuccess } = useQuery('role_options', () =>
     api.index({
-      params: { filters: [{ key: 'name', value: 'Administrator, Operator, Admin', where: 'in' }] },
+      params: {
+        filters: [{ key: 'name', value: 'Driver, Customer, Field Officer', where: 'not_in' }],
+      },
     })
   )
   const enums = useMemo(() => {

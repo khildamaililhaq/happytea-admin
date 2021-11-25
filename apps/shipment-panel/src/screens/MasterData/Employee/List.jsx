@@ -14,7 +14,11 @@ import useColumns from './useColumns'
 import useData from './useData'
 
 function List() {
-  const result = useTableQuery([config.name, 'list'], api)
+  const result = useTableQuery([config.name, 'list'], api, {
+    params: {
+      filters: [{ key: 'name', value: 'Driver, Customer, Field Officer', where: 'not_in' }],
+    },
+  })
 
   const { isLoading, isFetching } = result
 
