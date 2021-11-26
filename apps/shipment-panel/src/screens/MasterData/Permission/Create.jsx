@@ -1,18 +1,17 @@
 import { memo } from 'react'
 import { useForm } from 'react-hook-form'
-import Form from '@components/Form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { permission as api } from '@api'
 import useCreateHandler from '@lib/useCreateHandler'
 //
+import FormContainer from '@components/FormContainer'
+import FormActionButton from '@components/FormActionButton'
 import config from './config'
 import Fields from './Fields'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 
 function Create() {
-  const form_title = `Tambah Data ${config.title}`
-
   const defaultValues = useDefaultValues()
 
   const resolver = useResolver()
@@ -32,9 +31,10 @@ function Create() {
   useAfterSuccesCreate(isSuccess, id)
 
   return (
-    <Form title={form_title} onSubmit={handleUpdate()} {...methods}>
+    <FormContainer methods={methods} onSubmit={handleUpdate()}>
       <Fields disabled={isLoading} />
-    </Form>
+      <FormActionButton />
+    </FormContainer>
   )
 }
 

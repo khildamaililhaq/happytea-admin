@@ -7,10 +7,8 @@ import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
 import LonLatPicker from '@components/LonLatPicker'
 import { Stack } from '@mui/material'
-import { Button } from '@sanlog/components'
-import { useHistory } from 'react-router'
 import { Box } from '@mui/system'
-import path from '@config/path'
+import FormActionButton from '@components/FormActionButton'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
@@ -34,8 +32,6 @@ const mapStyles = {
 
 function Edit() {
   //
-
-  const history = useHistory()
 
   const defaultValues = useDefaultValues()
 
@@ -70,14 +66,7 @@ function Edit() {
           </Box>
           <Box sx={paperStyles}>
             <Fields disabled={isLoadingUpdate} />
-            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterDestination)}>
-                Batal
-              </Button>
-              <Button color="primary" variant="contained" disableElevation type="submit">
-                Simpan
-              </Button>
-            </Stack>
+            <FormActionButton />
           </Box>
         </Stack>
       </form>

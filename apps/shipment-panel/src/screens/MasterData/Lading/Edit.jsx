@@ -3,19 +3,16 @@ import { useParams } from 'react-router-dom'
 import { useQuery } from 'react-query'
 import { useForm } from 'react-hook-form'
 import { lading as api } from '@api'
-import Form from '@components/Form'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
-import useDestroyHandler from '@lib/useDestroyHandler'
+import FormActionButton from '@components/FormActionButton'
+import FormContainer from '@components/FormContainer'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 import config from './config'
 import Fields from './Fields'
 
 function Edit() {
-  //
-  const form_title = `Ubah Data ${config.title}`
-
   const defaultValues = useDefaultValues()
 
   const mapToDefault = useMapToDefault(defaultValues)
@@ -26,11 +23,6 @@ function Edit() {
     api?.update,
     `Anda Akan Mengubah ${config.title}`,
     defaultValues
-  )
-
-  const { handler: handleDestroy, isLoading: isLoadingDestroy } = useDestroyHandler(
-    api?.destroy,
-    `Anda Akan Menghapus ${config.title}`
   )
 
   const methods = useForm({ defaultValues, resolver })
@@ -46,15 +38,10 @@ function Edit() {
   })
 
   return (
-    <Form
-      title={form_title}
-      loading={isLoadingUpdate || isLoadingDestroy}
-      onSubmit={handleUpdate(id)}
-      onDelete={handleDestroy(id)}
-      {...methods}
-    >
-      <Fields disabled={isLoadingUpdate || isLoadingDestroy} />
-    </Form>
+    <FormContainer methods={methods} onSubmit={handleUpdate(id)}>
+      <Fields disabled={isLoadingUpdate} />
+      <FormActionButton />
+    </FormContainer>
   )
 }
 
