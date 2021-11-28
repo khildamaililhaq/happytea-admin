@@ -10,7 +10,13 @@ function Form(props) {
   const { handleSubmit } = methods
   return (
     <FormProvider {...methods}>
-      <Box sx={{ p: 2 }} component="form" onSubmit={handleSubmit(onSubmit)}>
+      <Box
+        sx={{ p: 2 }}
+        component="form"
+        onSubmit={handleSubmit(onSubmit, (...args) => {
+          console.log(args) // eslint-disable-line
+        })}
+      >
         <Paper variant="outlined" square>
           <Stack sx={{ p: 2 }} direction="row">
             <Typography variant="h6" sx={{ flex: 1 }}>

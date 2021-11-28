@@ -1,4 +1,3 @@
-//
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
@@ -7,7 +6,6 @@ import { plant as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
-//
 import StyledPaper from '@components/StyledPaper'
 import config from './config'
 import useColumns from './useColumns'

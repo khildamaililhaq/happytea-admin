@@ -1,14 +1,9 @@
-/* eslint-disable max-len */
-/* eslint-disable no-unused-vars */
 import { Grid, Stack } from '@mui/material'
 import { memo } from 'react'
 import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
-import {
-  fieldOfficer as fieldOfficerApi,
-  subdistrict as subdistrictApi,
-  customer as customerApi,
-} from '@api/'
+import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
+import { subdistrict as subdistrictApi, customer as customerApi } from '@api/'
 import config from './config'
 
 const sx = {
@@ -53,14 +48,7 @@ function Fields(props) {
             />
           </Grid>
           <Grid xs={12} md={6} lg={6} item>
-            <AutocompleteField
-              name="user_id"
-              label="Petugas Lapangan"
-              disabled={disabled}
-              api={fieldOfficerApi.index}
-              searchKey="name"
-              getOptionLabel={(option) => option.name}
-            />
+            <AutocompleteFieldOfficer disabled={disabled} />
           </Grid>
         </Grid>
       </Stack>

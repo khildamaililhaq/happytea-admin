@@ -10,7 +10,7 @@ function useDefaultValues() {
       name: '',
       code: '',
       subdistrict_id: '',
-      user_id: '',
+      employee_id: '',
       long: '',
       lat: '',
       address: '',

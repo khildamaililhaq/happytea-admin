@@ -39,7 +39,7 @@ function Create() {
           <StyledPaper>
             <Fields disabled={isLoading} />
             <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterDestination)}>
+              <Button disableElevation onClick={() => history.push(path.masterFieldOfficer)}>
                 Batal
               </Button>
               <Button color="primary" variant="contained" disableElevation type="submit">
