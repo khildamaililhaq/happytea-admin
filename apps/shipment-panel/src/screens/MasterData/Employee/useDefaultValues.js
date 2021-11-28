@@ -8,11 +8,6 @@ function useDefaultValues() {
   return useMemo(() => {
     const values = {
       name: '',
-      'user.name': '',
-      'user.email': '',
-      'user.phone_number': '',
-      'user.role_id': '',
-      'user.password': '',
       join_date: '',
       nip: '',
       position: '',
@@ -24,6 +19,12 @@ function useDefaultValues() {
       bank_account_name: '',
       bank_account_number: '',
       pic: '',
+      'user.id': '',
+      'user.name': '',
+      'user.email': '',
+      'user.phone_number': '',
+      'user.role_id': '',
+      'user.password': '',
     }
     return {
       ...values,

@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { memo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
@@ -6,10 +5,7 @@ import { plant as api } from '@api'
 import useCreateHandler from '@lib/useCreateHandler2'
 import LonLatPicker from '@components/LonLatPicker'
 import { Stack } from '@mui/material'
-import { Button } from '@sanlog/components'
-import { useHistory } from 'react-router'
 import { Box } from '@mui/system'
-import path from '@config/path'
 import FormActionButton from '@components/FormActionButton'
 import config from './config'
 import Fields from './Fields'
@@ -33,7 +29,6 @@ const mapStyles = {
 }
 
 function Create() {
-  const history = useHistory()
   const defaultValues = useDefaultValues()
 
   const resolver = useResolver()

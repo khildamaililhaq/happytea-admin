@@ -2,7 +2,8 @@ import { Grid, Stack } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
-import { customer as customerApi, subdistrict as subdistrictApi } from '@api/'
+import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
+import { subdistrict as subdistrictApi } from '@api/'
 import config from './config'
 
 function Fields(props) {
@@ -32,14 +33,7 @@ function Fields(props) {
               />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <AutocompleteField
-                name="user_id"
-                label="Nama Penangung Jawab"
-                disabled={disabled}
-                api={customerApi.index}
-                searchKey="name"
-                getOptionLabel={(option) => option.name}
-              />
+              <AutocompleteFieldOfficer label="Penanggung Jawab" />
             </Grid>
           </Grid>
         </Stack>

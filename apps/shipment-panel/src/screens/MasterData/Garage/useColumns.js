@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import ActionCell from '@components/ActionCell'
 import StatusCell from './StatusCell'
-// import SwitchCell from './SwitchCell'
 
 const useColumns = () => {
   const columns = useMemo(

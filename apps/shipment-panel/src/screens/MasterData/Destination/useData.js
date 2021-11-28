@@ -1,4 +1,3 @@
-//
 import { useMemo } from 'react'
 import { destination as api } from '@api'
 import useDestroyHandler from '@lib/useDestroyHandler'
