@@ -323,6 +323,8 @@ export const employee = {
   update: (id, data, config = {}) =>
     api_with_token.post(`/masters/employees/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/employees/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/employees/${id}?_method=patch`, data, config),
 }
 
 export const enums = {

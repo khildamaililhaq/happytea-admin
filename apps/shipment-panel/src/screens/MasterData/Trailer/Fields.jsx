@@ -1,9 +1,9 @@
 import { Grid } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
 import YearField from '@components/YearField'
 import FieldTruckAutocomplete from '@components/FieldTruckAutocomplete'
-import WithUnitField from './WithUnitField'
+import WithUnitField from '@components/WithUnitField'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TrailerCategoriesField from './TrailerCategoriesField'
 import config from './config'
 
@@ -19,10 +19,10 @@ function Fields(props) {
           <TrailerCategoriesField name="category" label="Kategori" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="vin" label="Nomor Polisi" disabled={disabled} />
+          <TextFieldAlphaNumeric name="vin" label="Nomor Buntut" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="code" label="Kode" disabled={disabled} />
+          <TextFieldAlphaNumeric name="code" label="Kode" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <YearField name="years" label="Tahun" disabled={disabled} />

@@ -1,44 +1,25 @@
-import { TextField as MuiTextField, Typography } from '@mui/material'
-import { Fragment, memo } from 'react'
-import { useFormContext, useWatch, useFormState } from 'react-hook-form'
+import { Typography, Box } from '@mui/material'
+import TextFieldNumber from './TextFieldNumber'
 
-function TextField(props) {
-  const { label, name, sx, disabled, unit = '', ...restProps } = props
-  const { control, register } = useFormContext()
-  const { ref, ...field } = register(name)
-  const value = useWatch({ name, control, disabled })
-  const { errors } = useFormState()
-  const textFieldProps = {
-    ...restProps,
-  }
+function TextFieldNumberWithUnit({ unit, ...props }) {
   return (
-    <MuiTextField
-      fullWidth
-      sx={{ ...sx }}
-      size="small"
-      {...textFieldProps}
-      disabled={disabled}
-      InputProps={{
-        ...textFieldProps?.InputProps,
-        inputProps: {
-          ...textFieldProps?.inputProps,
-          autoComplete: 'off',
-          spellCheck: 'false',
+    <TextFieldNumber
+      {...props}
+      thousandSeparator="."
+      decimalSeparator=","
+      textFieldProps={{
+        InputProps: {
+          endAdornment: unit ? (
+            <Box sx={{ borderRadius: 1, px: 0.5, py: 0, border: '1px solid rgba(0, 0, 0, 0.15)' }}>
+              <Typography component="span" sx={{ fontSize: 13, color: 'rgba(0, 0, 0, 0.675)' }}>
+                {unit}
+              </Typography>
+            </Box>
+          ) : null,
         },
-        endAdornment: <Typography>{unit}</Typography>,
       }}
-      label={label}
-      value={value}
-      inputRef={ref}
-      helperText={errors?.[name]?.message ?? <Fragment>&nbsp;</Fragment>}
-      error={errors?.[name]?.message}
-      {...field}
     />
   )
 }
 
-const MemoizedTextField = memo(TextField)
-
-MemoizedTextField.displayName = 'TextField'
-
-export default MemoizedTextField
+export default TextFieldNumberWithUnit

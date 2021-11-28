@@ -3,18 +3,28 @@ import MuiDatePicker from '@mui/lab/DatePicker'
 import { TextField as MuiTextField, Stack, IconButton, Grow } from '@mui/material'
 import { ClassNames } from '@emotion/react'
 import { useFormContext, useWatch, useFormState } from 'react-hook-form'
-import { useMemo, memo } from 'react'
+import { useMemo, memo, Fragment } from 'react'
 import { Clear as ClearIcon } from '@mui/icons-material'
 import useInputRef from '@lib/useInputRef'
 import get from 'lodash/get'
+import flat from 'flat'
 
-function useRenderInput() {
+function useRenderInput({ name }) {
+  const { errors } = useFormState()
+  const flattenErrors = flat(errors)
   return useMemo(() => {
     return (props) => {
-      // console.log(props)
-      return <MuiTextField size="small" fullWidth {...props} />
+      return (
+        <MuiTextField
+          size="small"
+          fullWidth
+          {...props}
+          helperText={flattenErrors[`${name}.message`] ?? <Fragment>&nbsp;</Fragment>}
+          error={flattenErrors[`${name}.message`]}
+        />
+      )
     }
-  }, [])
+  }, [flattenErrors, name])
 }
 
 function useHandleChange(args) {
@@ -43,7 +53,7 @@ function DateField(props) {
   const field = register(name)
   const { ref } = field
   const value = useWatch({ control, name })
-  const renderInput = useRenderInput()
+  const renderInput = useRenderInput({ name })
   const [inputRef] = useInputRef({ ref })
   const handleChange = useHandleChange({ name })
   // eslint-disable-next-line prefer-destructuring

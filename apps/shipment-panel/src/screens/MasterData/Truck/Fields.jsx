@@ -1,12 +1,15 @@
 import { Grid, Divider, Typography } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
 import DateField from '@components/DateField'
 import DestinationField from '@components/DestinationField'
 import DriverField from '@components/DriverField'
 import YearField from '@components/YearField'
+import WithUnitField from '@components/WithUnitField'
+import TextFieldAlpha from '@components/TextFieldAlpha'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
+import TextFieldImei from '@components/TextFieldImei'
+import TextFieldPhone from '@components/TextFieldPhone'
 import TruckCategoriesField from './TruckCategoriesField'
-import WithUnitField from './WithUnitField'
 import config from './config'
 
 function Fields(props) {
@@ -18,19 +21,19 @@ function Fields(props) {
           <DestinationField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="name" label="Merk Truk" disabled={disabled} />
+          <TextFieldAlpha name="name" label="Merk Truk" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="srut" label="SRUT" disabled={disabled} />
+          <TextFieldAlphaNumeric name="srut" label="SRUT" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="code" label="Kode" disabled={disabled} />
+          <TextFieldAlphaNumeric name="code" label="Kode" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <TruckCategoriesField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="vin" label="Nomor Polisi" disabled={disabled} />
+          <TextFieldAlphaNumeric name="vin" label="Nomor Polisi" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <YearField name="years" label="Tahun" disabled={disabled} />
@@ -42,13 +45,17 @@ function Fields(props) {
           <DateField name="kir_exp_date" label="Kadaluarsa KIR" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="engine_number" label="Nomor Mesin" disabled={disabled} />
+          <TextFieldAlphaNumeric name="engine_number" label="Nomor Mesin" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="frame_number" label="Nomor Rangka" disabled={disabled} />
+          <TextFieldAlphaNumeric name="frame_number" label="Nomor Rangka" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="registration_location" label="Regional SAMSAT" disabled={disabled} />
+          <TextFieldAlphaNumeric
+            name="registration_location"
+            label="Regional SAMSAT"
+            disabled={disabled}
+          />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <DriverField />
@@ -102,10 +109,10 @@ function Fields(props) {
           GPS
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="gps_imei" label="GPS IMEI" disabled={disabled} />
+          <TextFieldImei name="gps_imei" label="GPS IMEI" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="gps_phone_number" label="GPS Phone" disabled={disabled} />
+          <TextFieldPhone name="gps_phone_number" label="GPS Phone" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <DateField name="gps_sub_start" label="GPS START" disabled={disabled} />
