@@ -1,6 +1,7 @@
 import { Grid, Stack } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
+import TextFieldAddress from '@components/TextFieldAddress'
 import AutocompleteField from '@components/AutocompleteField'
 import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
 import { subdistrict as subdistrictApi } from '@api/'
@@ -14,13 +15,13 @@ function Fields(props) {
         <Stack flex={1}>
           <Grid rowSpacing={4} columnSpacing={4} p={4} container>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="name" label="Nama Garasi" disabled={disabled} />
+              <TextFieldAlphaNumeric name="name" label="Nama Garasi" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="code" label="Kode" disabled={disabled} />
+              <TextFieldAlphaNumeric name="code" label="Kode" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="address" label="Alamat" disabled={disabled} />
+              <TextFieldAddress name="address" label="Alamat" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <AutocompleteField

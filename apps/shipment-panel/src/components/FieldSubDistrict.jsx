@@ -1,10 +1,12 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect, Fragment, useMemo, memo } from 'react'
-import { Autocomplete, TextField, Typography, Stack } from '@mui/material'
+import { Autocomplete, TextField, Typography, Stack, Box } from '@mui/material'
 import { useQuery } from 'react-query'
 import { subdistrict as api } from '@api'
-import { useFormContext, useWatch } from 'react-hook-form'
+import { useFormContext, useWatch, useFormState } from 'react-hook-form'
 import useThrottle from '@lib/useThrottle'
 import parse from 'autosuggest-highlight/parse'
+import flat from 'flat'
 
 function useGetOptionLabel(inputValue) {
   const getOptionLabel = useMemo(() => (option) => option?.name || `${inputValue}`, [inputValue])
@@ -38,20 +40,30 @@ function useRenderOption(name) {
         const parts = parse(option?.[name], matches)
         return (
           <Fragment>
-            <Stack {...props} key={option?.id}>
-              <Typography component="span">
-                {parts.map((part, index) => (
-                  <span
-                    key={`${index + 1}`}
-                    style={{
-                      fontWeight: part.highlight ? 700 : 400,
-                    }}
-                  >
-                    {part.text}
-                  </span>
-                ))}
-              </Typography>
-            </Stack>
+            <Box
+              {...props}
+              key={option?.id}
+              sx={{
+                borderBottom: '1px solid rgba(0, 0, 0, 0.15)',
+              }}
+            >
+              <Box>
+                <Typography sx={{ fontWeight: '600' }}>{option?.name}</Typography>
+                <Typography component="span" sx={{ color: 'rgba(0, 0, 0, 0.5)' }}>
+                  {parts.map((part, index) => (
+                    <Typography
+                      component="span"
+                      key={`${index + 1}`}
+                      style={{
+                        ...(part.highlight ? { color: 'red' } : {}),
+                      }}
+                    >
+                      {part.text}
+                    </Typography>
+                  ))}
+                </Typography>
+              </Box>
+            </Box>
           </Fragment>
         )
       },
@@ -74,14 +86,15 @@ function useHandleInputChange(setInputValue, setOptions, options) {
   return handleInputChange
 }
 
-function useHandleChange(setInputValue, setValue, name) {
+function useHandleChange(setInputValue, setValue, name, setOptions) {
   const handleChange = useMemo(() => {
     return (...autoCompleteArgs) => {
-      const [, value, reason] = autoCompleteArgs
+      const [, value, reason, option] = autoCompleteArgs
       if (reason === 'clear' && value === null) setInputValue(['', reason])
       setValue(name, value?.id, { shouldTouch: true, shouldValidate: true })
+      setOptions((prev) => prev.filter((opt) => opt.id === value?.id))
     }
-  }, [setInputValue, setValue, name])
+  }, [setInputValue, setValue, name, setOptions])
   return handleChange
 }
 
@@ -90,6 +103,8 @@ function FieldSubDistrict(props) {
   const [options, setOptions] = useState([])
   const [[inputValue, inputValueReason], setInputValue] = useState(['', null])
   const [initialData, setInitialData] = useState(false)
+  const { errors } = useFormState()
+  const flattenErrors = flat(errors)
   const [query, setQuery] = useState('')
   const throttle = useThrottle()
 
@@ -98,7 +113,7 @@ function FieldSubDistrict(props) {
 
   const { ref } = register(name)
 
-  useQuery(
+  const { isLoading } = useQuery(
     ['autocomplete', 'subdistrict', query],
     async () =>
       api.index({
@@ -121,7 +136,7 @@ function FieldSubDistrict(props) {
     }
   )
 
-  useQuery(
+  const { isLoading: isLoadingInitial } = useQuery(
     ['autocomplete', 'subdistrict', 'initial'],
     async () =>
       api.index({
@@ -162,15 +177,39 @@ function FieldSubDistrict(props) {
   return (
     <Fragment>
       <Autocomplete
+        loading={isLoadingInitial || isLoading}
         ref={ref}
         size="small"
-        freeSolo
+        freeSolo // ? test on next
         autoComplete
         options={options}
         filterOptions={(x) => x}
-        noOptionsText="Tidak Ada Hasil"
-        renderInput={(params) => <TextField {...params} label={label} />}
-        onChange={useHandleChange(setInputValue, setValue, name)}
+        noOptionsText={inputValue.length > 0 ? 'Tidak Ada Hasil' : 'Ketik Untuk Mencari'}
+        renderInput={(params) => {
+          const handleTextFieldChange = (e) => {
+            const _e = e
+            const regex = /[^a-zA-Z0-9\s]+/
+            let _input_value = _e?.target?.value ?? ''
+            _input_value = !_input_value.match?.(regex) ? _input_value : inputValue
+            _e.target.value = _input_value
+            params.inputProps.onChange(_e)
+          }
+          return (
+            <TextField
+              {...params}
+              inputProps={{
+                ...params.inputProps,
+                onChange: handleTextFieldChange,
+              }}
+              helperText={
+                flattenErrors[`${name}.message`] ?? <Fragment>Pilih Dari Hasil Pencarian</Fragment>
+              }
+              error={flattenErrors[`${name}.message`]}
+              label={`${label}`}
+            />
+          )
+        }}
+        onChange={useHandleChange(setInputValue, setValue, name, setOptions)}
         onInputChange={useHandleInputChange(setInputValue, setOptions, options)}
         value={value}
         inputValue={inputValue}

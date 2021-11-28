@@ -1,6 +1,7 @@
 import { Grid } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
+import TextFieldAddress from '@components/TextFieldAddress'
 import FieldSubDistrict from '@components/FieldSubDistrict'
 import config from './config'
 
@@ -10,16 +11,16 @@ function Fields(props) {
     <Fragment>
       <Grid rowSpacing={4} columnSpacing={4} p={2} container>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="name" label="Nama" disabled={disabled} />
+          <TextFieldAlphaNumeric name="name" label="Nama" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="code" label="Kode" disabled={disabled} />
+          <TextFieldAlphaNumeric name="code" label="Kode" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <FieldSubDistrict name="subdistrict_id" label="Alamat" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="address" label="Alamat Lengkap" disabled={disabled} />
+          <TextFieldAddress name="address" label="Alamat Lengkap" disabled={disabled} />
         </Grid>
       </Grid>
     </Fragment>

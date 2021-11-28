@@ -1,8 +1,11 @@
 import { Grid, Stack } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
 import AutocompleteField from '@components/AutocompleteField'
 import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
+import TextFieldPlantCode from '@components/TextFieldPlantCode'
+import TextFieldAddress from '@components/TextFieldAddress'
+
 import { subdistrict as subdistrictApi } from '@api/'
 import LadingField from './LadingField'
 import config from './config'
@@ -15,16 +18,16 @@ function Fields(props) {
         <Stack flex={1}>
           <Grid rowSpacing={4} columnSpacing={4} p={4} container>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="name" label="Nama" disabled={disabled} />
+              <TextFieldAlphaNumeric name="name" label="Nama" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="code" label="Kode" disabled={disabled} />
+              <TextFieldPlantCode name="code" label="Kode" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="alias" label="Alias" disabled={disabled} />
+              <TextFieldAlphaNumeric name="alias" label="Alias" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="address" label="Alamat" disabled={disabled} />
+              <TextFieldAddress name="address" label="Alamat" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <AutocompleteField

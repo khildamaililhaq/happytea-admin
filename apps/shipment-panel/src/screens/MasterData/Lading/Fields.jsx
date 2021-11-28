@@ -1,8 +1,8 @@
 import { Grid } from '@mui/material'
 import { memo, Fragment } from 'react'
-import TextField from '@components/TextField'
 import SwitchField from '@components/SwitchField'
 import WithUnitField from '@components/WithUnitField'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import LadingCategoriesField from './LadingCategoriesField'
 import config from './config'
 
@@ -12,10 +12,10 @@ function Fields(props) {
     <Fragment>
       <Grid rowSpacing={4} columnSpacing={4} p={4} container>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="name" label="Nama" disabled={disabled} />
+          <TextFieldAlphaNumeric name="name" label="Nama" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
-          <TextField name="code" label="Kode" disabled={disabled} />
+          <TextFieldAlphaNumeric name="code" label="Kode" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <LadingCategoriesField name="category" label="Kategori" disabled={disabled} />
