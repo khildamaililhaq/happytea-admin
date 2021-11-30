@@ -5,9 +5,18 @@ import { memo, useMemo, Fragment } from 'react'
 import { useWatch, useFormContext, useFormState } from 'react-hook-form'
 import flat from 'flat'
 
-const TextFieldNumber = ({ format, label, name, sx, disabled, textFieldProps = {}, ...props }) => {
+const TextFieldNumber = ({
+  registerOptions,
+  format,
+  label,
+  name,
+  sx,
+  disabled,
+  textFieldProps = {},
+  ...props
+}) => {
   const { register, control } = useFormContext()
-  const { ref, onChange } = register(name)
+  const { ref, onChange } = register(name, { ...registerOptions })
   const value = useWatch({ name, control, disabled })
   const { errors } = useFormState()
 
@@ -37,7 +46,7 @@ const TextFieldNumber = ({ format, label, name, sx, disabled, textFieldProps = {
       customInput={MuiTextField}
       fullWidth
       size="small"
-      helperText={flattenErrors[`${name}.message`] ?? <Fragment>&nbsp;</Fragment>}
+      helperText={flattenErrors[`${name}.message`]}
       error={flattenErrors[`${name}.message`]}
       InputProps={{
         ...textFieldProps?.InputProps,

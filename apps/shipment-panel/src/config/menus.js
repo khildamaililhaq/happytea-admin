@@ -80,11 +80,11 @@ let raw = [
     [
       ['Overview', path.secureError404, false],
       ['Master Harga Muatan', path.secureError404, false],
-      ['Master Uang Jalan', path.secureError404, false],
+      ['Master Uang Jalan', path.financeDriverAllowance, true],
       ['Pengeluaran Kas', path.secureError404, false],
       ['Laporan Cashflow', path.secureError404, false],
     ],
-    false,
+    true,
   ],
 ]
 

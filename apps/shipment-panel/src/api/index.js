@@ -358,3 +358,12 @@ export const trailer = {
   patch: (id, data, config = {}) =>
     api_with_token.patch(`/masters/trailers/${id}?_method=patch`, data, config),
 }
+
+export const driverAllowance = {
+  index: (config = {}) => api_with_token.get('/finances/driver-allowances', config),
+  show: (id, config = {}) => api_with_token.get(`/finances/driver-allowances/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/finances/driver-allowances', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.put(`/finances/driver-allowances/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/finances/driver-allowances/${id}`, config),
+}

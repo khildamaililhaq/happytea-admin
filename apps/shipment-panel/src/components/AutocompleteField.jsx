@@ -122,6 +122,7 @@ const AutocompleteField = ({ name, api, searchKey, label, disabled, getOptionLab
             label={label}
             disabled={disabled}
             getOptionLabel={getOptionLabel}
+            name={name}
             {...field}
             {...fieldState}
           />
