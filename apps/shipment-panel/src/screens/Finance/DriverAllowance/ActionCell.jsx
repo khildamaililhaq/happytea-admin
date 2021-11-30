@@ -27,6 +27,7 @@ const ActionCell = (props) => {
     const success = await trigger([fieldName.PLANT, fieldName.DESTINATION, fieldName.ALLOWANCE])
 
     if (success) {
+      setAdd(false)
       setRowEditing(false)
       setEdit(false)
     }

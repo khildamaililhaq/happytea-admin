@@ -79,8 +79,8 @@ let raw = [
     FinanceIcon,
     [
       ['Overview', path.secureError404, false],
-      ['Master Harga Muatan', path.secureError404, false],
       ['Master Uang Jalan', path.financeDriverAllowance, true],
+      ['Master Harga Muatan', path.financeLadingCost, true],
       ['Pengeluaran Kas', path.secureError404, false],
       ['Laporan Cashflow', path.secureError404, false],
     ],
