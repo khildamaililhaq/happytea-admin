@@ -8,7 +8,7 @@ import WithUnitField from '@components/WithUnitField'
 import TextFieldAlpha from '@components/TextFieldAlpha'
 import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TextFieldImei from '@components/TextFieldImei'
-import TextFieldPhone from '@components/TextFieldPhone'
+import TextFieldGPS from '@components/TextFieldGPS'
 import TruckCategoriesField from './TruckCategoriesField'
 import config from './config'
 
@@ -112,7 +112,7 @@ function Fields(props) {
           <TextFieldImei name="gps_imei" label="GPS IMEI" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
-          <TextFieldPhone name="gps_phone_number" label="GPS Phone" disabled={disabled} />
+          <TextFieldGPS name="gps_phone_number" label="GPS Phone" disabled={disabled} />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>
           <DateField name="gps_sub_start" label="GPS START" disabled={disabled} />

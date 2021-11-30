@@ -5,7 +5,7 @@ import useConfirm from '@lib/useConfirm'
 import flat from 'flat'
 import serialize from './serialize'
 
-function useUpdateHandler(api, title, defaultValues) {
+function useUpdateHandler(api, title, defaultValues, mutationOptions = {}) {
   const mapToDefault = useMapToDefault(defaultValues)
 
   const transform = (values) => {
@@ -14,7 +14,7 @@ function useUpdateHandler(api, title, defaultValues) {
 
   const fn = async ({ id, values }) => api?.(id, transform(values))
 
-  const mutation = useMutation(fn)
+  const mutation = useMutation(fn, mutationOptions)
 
   const { mutateAsync } = mutation
 

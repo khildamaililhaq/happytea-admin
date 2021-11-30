@@ -1,10 +1,8 @@
-/* eslint-disable no-unused-vars */
 import MuiDatePicker from '@mui/lab/DatePicker'
-import { TextField as MuiTextField, Stack, IconButton, Grow } from '@mui/material'
+import { TextField as MuiTextField } from '@mui/material'
 import { ClassNames } from '@emotion/react'
 import { useFormContext, useWatch, useFormState } from 'react-hook-form'
 import { useMemo, memo, Fragment } from 'react'
-import { Clear as ClearIcon } from '@mui/icons-material'
 import useInputRef from '@lib/useInputRef'
 import get from 'lodash/get'
 import flat from 'flat'
@@ -41,7 +39,7 @@ function useHandleChange(args) {
       else if (value === null) value = null
       else value = string
 
-      if (!isTouched) setValue(name, value, { shouldTouch: true })
+      if (!isTouched) setValue(name, value, { shouldTouch: true, shouldValidate: true })
       else setValue(name, value, { shouldValidate: true })
     }
   }, [name, setValue, isTouched])
@@ -56,10 +54,9 @@ function DateField(props) {
   const renderInput = useRenderInput({ name })
   const [inputRef] = useInputRef({ ref })
   const handleChange = useHandleChange({ name })
-  // eslint-disable-next-line prefer-destructuring
   return (
     <ClassNames>
-      {({ css }) => (
+      {() => (
         <MuiDatePicker
           label={label}
           value={value === '' ? null : value}

@@ -2,20 +2,12 @@
 import * as yup from 'yup'
 import AdapterDayjs from '@mui/lab/AdapterDayjs'
 
-const regex = {
+export const regex = {
   date: /([12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))/,
   email: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
 }
 
 const dayjs = new AdapterDayjs({ locale: 'id' })
-
-export const name = yup.string().required('Wajib Di Isi')
-
-export const subdistrict_id = yup.string().required('Cari Dan Pilih')
-
-export const address = yup.string().required('Wajib Di Isi')
-
-export const birth_place = yup.string().required('Wajib Di Isi')
 
 export const birth_date = yup
   .string()
