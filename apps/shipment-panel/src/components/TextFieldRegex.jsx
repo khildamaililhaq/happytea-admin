@@ -66,7 +66,7 @@ function TextFieldRegex(props) {
         endAdornment,
       }}
       label={label}
-      value={value}
+      value={value ?? ''}
       inputRef={ref}
       helperText={flattenErrors[`${name}.message`] ?? <Fragment>&nbsp;</Fragment>}
       error={flattenErrors[`${name}.message`]}
