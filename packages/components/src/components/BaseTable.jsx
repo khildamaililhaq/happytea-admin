@@ -44,7 +44,7 @@ const TableSortLabelIcon = forwardRef((props, ref) => {
 
 const sx = {
   tableContainer: { flex: 1, overflow: 'initial', borderRadius: (theme) => theme.spacing(1) },
-  table: { borderRadius: (theme) => theme.spacing(1) },
+  table: { borderRadius: (theme) => theme.spacing(1), px: 1, pb: 1 },
   tableHead: {
     '&': {
       backgroundColor: '#F0F1F9',
@@ -102,7 +102,7 @@ function BaseTable(props) {
   return (
     <TableContainer sx={sx.tableContainer}>
       {(!!FilterComponent || !!PerPageComponent || !!SearchComponent) && (
-        <Stack flexDirection="row" sx={{ px: 2, py: 1 }}>
+        <Stack flexDirection="row" sx={{ px: 2, py: 2 }}>
           <Box sx={{ flex: 1 }}>
             {!!SearchComponent && <SearchComponent />}
             {!!PerPageComponent && <PerPageComponent />}
