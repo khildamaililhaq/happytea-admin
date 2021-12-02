@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-//
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
@@ -8,7 +6,7 @@ import { truck as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
-//
+import usePerPage from '@lib/usePerPage'
 import StyledPaper from '@components/StyledPaper'
 import { useFilterExtraParams } from '@components/FilterButton'
 import config from './config'
@@ -34,7 +32,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination

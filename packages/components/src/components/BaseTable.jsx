@@ -16,6 +16,7 @@ import {
 import { forwardRef } from 'react'
 import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material'
 import { SvgImage } from '@sanlog/components'
+import PerPage from './PerPage'
 
 const TableSortLabelIcon = forwardRef((props, ref) => {
   return (
@@ -52,6 +53,9 @@ const sx = {
       borderTopRightRadius: (theme) => theme.spacing(1),
       borderBottomRightRadius: (theme) => theme.spacing(1),
       borderBottomLeftRadius: (theme) => theme.spacing(1),
+    },
+    '& .MuiTableCell-head.MuiTableCell-stickyHeader': {
+      backgroundColor: '#F0F1F9',
     },
     '& .MuiTableCell-root': {
       backgroundColor: 'transparent',
@@ -103,10 +107,11 @@ function BaseTable(props) {
     <TableContainer sx={sx.tableContainer}>
       {(!!FilterComponent || !!PerPageComponent || !!SearchComponent) && (
         <Stack flexDirection="row" sx={{ px: 2, py: 2 }}>
-          <Box sx={{ flex: 1 }}>
+          <Stack flexDirection="row" sx={{ flex: 1 }}>
             {!!SearchComponent && <SearchComponent />}
-            {!!PerPageComponent && <PerPageComponent />}
-          </Box>
+            <PerPage />
+            {!!PerPageComponent && <PerPage />}
+          </Stack>
           <Box>{!!FilterComponent && <FilterComponent />}</Box>
         </Stack>
       )}

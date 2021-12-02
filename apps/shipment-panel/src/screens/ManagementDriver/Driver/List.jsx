@@ -6,7 +6,7 @@ import { BaseTable } from '@sanlog/components'
 import { driver as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import TableFooter from '@components/TableFooter'
-//
+import usePerPage from '@lib/usePerPage'
 import StyledPaper from '@components/StyledPaper'
 import CreateButton from '@components/CreateButton'
 import config from './config'
@@ -30,7 +30,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination

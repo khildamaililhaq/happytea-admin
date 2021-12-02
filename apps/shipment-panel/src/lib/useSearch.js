@@ -26,7 +26,10 @@ function useSearch(search_key) {
       let searches = parsed?.searches ?? []
       searches = searches?.map?.(({ key, value }) => [key, value]) ?? []
       searches = Object.fromEntries(searches)
-      searches[search_key] = query_string
+      if (query_string.length > 0 && searches[search_key] !== query_string) {
+        searches[search_key] = query_string
+        delete parsed.page
+      }
       if (!query_string) delete searches[search_key]
       searches = Object.entries(searches)
       searches = searches?.map?.(([key, value]) => ({ key, value })) ?? []

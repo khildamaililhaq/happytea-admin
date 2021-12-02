@@ -3,6 +3,7 @@ import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
 import { garage as api } from '@api'
+import usePerPage from '@lib/usePerPage'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
@@ -28,7 +29,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination

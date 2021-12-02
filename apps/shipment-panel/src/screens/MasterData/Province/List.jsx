@@ -4,6 +4,7 @@ import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
 import { BaseTable } from '@sanlog/components'
 import { province as api } from '@api'
+import usePerPage from '@lib/usePerPage'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
@@ -11,6 +12,7 @@ import StyledPaper from '@components/StyledPaper'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
+import Search from './Search'
 
 function List() {
   const result = useTableQuery([config.name, 'list'], api)
@@ -28,7 +30,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination
@@ -51,7 +53,13 @@ function List() {
           </Stack>
         </Stack>
         <StyledPaper>
-          <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
+          <BaseTable
+            {...tableProps}
+            loading={isLoading}
+            SearchComponent={Search}
+            selectable={false}
+            sortable={false}
+          />
           <TableFooter
             totalPage={meta?.total_page}
             currentPage={meta?.current_page}

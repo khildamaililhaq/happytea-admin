@@ -1,4 +1,3 @@
-//
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
@@ -6,7 +5,7 @@ import { BaseTable } from '@sanlog/components'
 import { driverRequestAccount as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import TableFooter from '@components/TableFooter'
-//
+import usePerPage from '@lib/usePerPage'
 import StyledPaper from '@components/StyledPaper'
 import config from './config'
 import useColumns from './useColumns'
@@ -29,7 +28,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination
