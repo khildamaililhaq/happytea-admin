@@ -18,7 +18,7 @@ function TablePagination(props) {
       color="primary"
       size="small"
       siblingCount={1}
-      shape="rounded"
+      shape="circular"
       sx={sx}
       onChange={(e, page) => setPage(`${page}`)}
       disabled={disabled}

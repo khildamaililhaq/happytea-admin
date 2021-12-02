@@ -1,4 +1,3 @@
-//
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination } from 'react-table'
@@ -8,6 +7,8 @@ import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 import StyledPaper from '@components/StyledPaper'
+import usePerPage from '@lib/usePerPage'
+import Search from './Search'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
@@ -28,7 +29,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
     },
     usePagination
@@ -51,7 +52,13 @@ function List() {
           </Stack>
         </Stack>
         <StyledPaper>
-          <BaseTable {...tableProps} loading={isLoading} selectable={false} sortable={false} />
+          <BaseTable
+            {...tableProps}
+            loading={isLoading}
+            SearchComponent={Search}
+            selectable={false}
+            sortable={false}
+          />
           <TableFooter
             totalPage={meta?.total_page}
             currentPage={meta?.current_page}
