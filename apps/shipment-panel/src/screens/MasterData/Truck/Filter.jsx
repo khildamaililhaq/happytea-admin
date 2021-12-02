@@ -1,12 +1,9 @@
-/* eslint-disable no-console */
-/* eslint-disable prefer-const */
-/* eslint-disable no-unused-vars */
 import FilterButton, {
   TextField,
   useClearHandler,
   useFilterHandler,
-  useFilterQuery,
 } from '@components/FilterButton'
+
 import { Grid } from '@mui/material'
 import { memo, useMemo } from 'react'
 

@@ -15,7 +15,7 @@ export const birth_date = yup
     let valid = true
     if (_value === null) valid = false
     else if (_value === '') valid = false
-    else if (!_value.match(regex.date)) {
+    else if (!(_value?.match?.(regex.date) ?? false)) {
       valid = false
     } else if (!dayjs.isValid(_value)) {
       valid = false
@@ -30,7 +30,7 @@ export const join_date = yup
     let valid = true
     if (_value === null) valid = false
     else if (_value === '') valid = false
-    else if (!_value.match(regex.date)) {
+    else if (!(_value?.match?.(regex.date) ?? false)) {
       valid = false
     } else if (!dayjs.isValid(_value)) {
       valid = false
@@ -39,29 +39,42 @@ export const join_date = yup
   })
   .nullable()
 
-export const phone_number = yup.string().test('phone_number', 'Antara 10 - 15 Angka', (_value) => {
-  let valid = true
-  valid = _value?.length > 9 && _value?.length < 16
-  return valid
-})
+export const phone_number = yup
+  .string()
+  .test('phone_number', 'Antara 10 - 15 Angka', (_value) => {
+    let valid = true
+    valid = (_value?.length ?? 0) > 9 && (_value?.length ?? 0) < 16
+    return valid
+  })
+  .nullable()
 
-export const email = yup.string().test('email', 'email salah', (_value) => {
-  let valid = true
-  valid = _value.match(regex.email)
-  return valid
-})
+export const email = yup
+  .string()
+  .test('email', 'email salah', (_value) => {
+    let valid = true
+    valid = _value?.match?.(regex.email) ?? false
+    return valid
+  })
+  .nullable()
 
 export const identity_number = yup
   .string()
-  .test('identity_number', '16 Angka', (_value) => _value?.length === 16)
+  .test('identity_number', '16 Angka', (_value) => (_value?.length ?? 0) === 16)
+  .nullable()
 
 export const driver_licencse_number = yup
   .string()
-  .test('identity_number', '10 Angka', (_value) => _value?.length === 10)
+  .test('identity_number', '10 Angka', (_value) => (_value?.length ?? 0) === 10)
+  .nullable()
 
 export const password = yup
   .string()
-  .test('password', '6 - 8 Karakter', (_value) => _value?.length > 6 && _value?.length < 9)
+  .test(
+    'password',
+    '6 - 8 Karakter',
+    (_value) => (_value?.length ?? 0) > 6 && (_value?.length ?? 0) < 9
+  )
+  .nullable()
 
 export const image = yup
   .mixed()
@@ -71,9 +84,13 @@ export const image = yup
     return !_value ? true : allowed_types.includes(_type)
   })
   .test('image', 'Ukuran Terlalu Besar', (_value) => {
-    let _size = _value?.size ?? 0
-    _size /= 1024
-    _size /= 1024
-    _size = Math.round(_size * 100) / 100
+    let _size = 0
+    if (_value?.size) {
+      _size = _value?.size
+      _size /= 1024
+      _size /= 1024
+      _size = Math.round(_size * 100) / 100
+    }
     return !_value ? true : _size < 3
   })
+  .nullable()

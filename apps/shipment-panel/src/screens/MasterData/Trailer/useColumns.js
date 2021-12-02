@@ -7,7 +7,7 @@ import { useTrailerCategoriesEnums } from './TrailerCategoriesField'
 const useColumns = () => {
   const columns = useMemo(
     () => [
-      { Header: 'Nomor Polisi', accessor: 'vin' },
+      { Header: 'Nomor Buntut', accessor: 'vin' },
       { Header: 'Kode', accessor: 'code' },
       {
         Header: 'Kategori',

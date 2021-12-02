@@ -14,7 +14,7 @@ import { useFilterExtraParams } from '@components/FilterButton'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
-// import Filter from './Filter'
+import Search from './Search'
 
 function List() {
   const filterExtraParams = useFilterExtraParams()
@@ -61,6 +61,7 @@ function List() {
             loading={isLoading}
             selectable={false}
             sortable={false}
+            SearchComponent={Search}
             // FilterComponent={Filter}
           />
           <TableFooter
