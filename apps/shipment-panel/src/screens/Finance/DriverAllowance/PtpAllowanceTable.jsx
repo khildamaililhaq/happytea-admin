@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { Stack } from '@mui/material'
 import { memo, useMemo, useState } from 'react'
 import { useFieldArray, useFormContext } from 'react-hook-form'
@@ -31,12 +30,15 @@ function PtpAllowanceTable() {
   )
   const data = useMemo(() => fields, [fields])
 
-  const defaultValue = {
-    rowEditing,
-    setRowEditing,
-    isAdd,
-    setAdd,
-  }
+  const defaultValue = useMemo(
+    () => ({
+      rowEditing,
+      setRowEditing,
+      isAdd,
+      setAdd,
+    }),
+    [isAdd, rowEditing]
+  )
 
   return (
     <DriverAllowanceContext.Provider value={defaultValue}>
