@@ -335,6 +335,12 @@ export const enums = {
   type_points: (config = {}) => api_with_token.get('/masters/enum/type-points', config),
   trailer_categories: (config = {}) =>
     api_with_token.get('/masters/enum/trailer-categories', config),
+  option_religion: (config = {}) => api_with_token.get('/masters/enum/religion', config),
+  option_marital_status: (config = {}) =>
+    api_with_token.get('/masters/enum/marital-status', config),
+  option_vaccine_status: (config = {}) =>
+    api_with_token.get('/masters/enum/vaccine-status', config),
+  option_gender: (config = {}) => api_with_token.get('/masters/enum/gender', config),
 }
 
 export const plant = {

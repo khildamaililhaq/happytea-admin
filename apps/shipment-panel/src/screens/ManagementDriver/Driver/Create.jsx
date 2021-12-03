@@ -1,30 +1,40 @@
-import { memo } from 'react'
+import { memo, useMemo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { driver as api } from '@api'
 import { Stack } from '@mui/material'
-import { Button } from '@sanlog/components'
-import { useHistory } from 'react-router'
-import path from '@config/path'
 import StyledPaper from '@components/StyledPaper'
 import useCreateHandler from '@lib/useCreateHandler'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
+import FormActionButton from '@components/FormActionButton'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
 import useResolver from './useResolver'
 
 function Create() {
-  const history = useHistory()
   const defaultValues = useDefaultValues()
 
   const resolver = useResolver()
 
   const methods = useForm({ defaultValues, resolver })
   //
-  const { handler: handleUpdate, ...mutation } = useCreateHandler(
+  const { handler: handleCreate, ...mutation } = useCreateHandler(
     api?.create,
     `Anda Akan Menyimpan ${config.title}`,
     defaultValues
+  )
+
+  const submitHandler = useMemo(
+    () => (value) => {
+      const { user, ...formValue } = value
+      formValue['user.name'] = user.name
+      formValue['user.phone_number'] = user.phone_number
+      formValue['user.imei'] = user.imei
+      formValue['user.email'] = user.email
+      const handler = handleCreate()
+      handler(formValue)
+    },
+    [handleCreate]
   )
 
   const { isSuccess, isLoading, data } = mutation
@@ -35,18 +45,11 @@ function Create() {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(handleUpdate())}>
+      <form onSubmit={methods.handleSubmit(submitHandler)}>
         <Stack direction="row" p={2}>
           <StyledPaper>
             <Fields disabled={isLoading} />
-            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterDriver)}>
-                Batal
-              </Button>
-              <Button color="primary" variant="contained" disableElevation type="submit">
-                Simpan
-              </Button>
-            </Stack>
+            <FormActionButton />
           </StyledPaper>
         </Stack>
       </form>

@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { Grid, Divider } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
@@ -10,9 +9,13 @@ import TextFieldKTP from '@components/TextFieldKTP'
 import TextFieldPhone from '@components/TextFieldPhone'
 import FieldSubDistrict from '@components/FieldSubDistrict'
 import DateField from '@components/DateField'
+import PositionField from '@components/PositionField'
+import GenderField from '@components/GenderField'
+import ReligionField from '@components/ReligionField'
+import MaritalStatusField from '@components/MaritalStatusField'
+import VaccineStatusField from '@components/VaccineStatusField'
 import OptionalFields from './OptionalFields'
 import config from './config'
-import PositionField from './PositionField'
 
 function Fields(props) {
   const { disabled = false } = props
@@ -36,6 +39,18 @@ function Fields(props) {
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <DateField name="birth_date" label="Tanggal Lahir" />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <GenderField />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <ReligionField />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <MaritalStatusField />
+        </Grid>
+        <Grid xs={12} md={6} lg={3} item>
+          <VaccineStatusField />
         </Grid>
         <Grid
           component={Divider}

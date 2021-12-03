@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { Divider, Grid, Stack } from '@mui/material'
 import { memo, Fragment, useEffect } from 'react'
@@ -6,7 +7,18 @@ import AutocompleteField from '@components/AutocompleteField'
 import { subdistrict as subdistrictApi } from '@api/'
 import DateField from '@components/DateField'
 import { useFormContext } from 'react-hook-form'
+import ReligionField from '@components/ReligionField'
+import MaritalStatusField from '@components/MaritalStatusField'
+import VaccineStatusField from '@components/VaccineStatusField'
+import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
+import TextFieldAlpha from '@components/TextFieldAlpha'
+import TextFieldPhone from '@components/TextFieldPhone'
+import TextFieldImei from '@components/TextFieldImei'
+import TextFieldKTP from '@components/TextFieldKTP'
+import TextFieldAddress from '@components/TextFieldAddress'
+import TextFieldBankAccount from '@components/TextFieldBankAccount'
 import config from './config'
+import TmsFields from './TmsFields'
 
 function Fields(props) {
   const { disabled = false } = props
@@ -23,10 +35,10 @@ function Fields(props) {
         <Stack flex={1}>
           <Grid rowSpacing={4} columnSpacing={4} p={4} container>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="identity_number" label="Nomor Identitas" disabled={disabled} />
+              <TextFieldKTP name="identity_number" label="Nomor Identitas" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="address" label="Alamat" disabled={disabled} />
+              <TextFieldAddress name="address" label="Alamat" disabled={disabled} />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <DateField name="join_date" label="Tanggal Gabung" />
@@ -45,13 +57,13 @@ function Fields(props) {
               <DateField name="birth_date" label="Tanggal Lahir" />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="birth_place" label="Tempat Lahir" />
+              <TextFieldAlpha name="birth_place" label="Tempat Lahir" />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="bank_account_name" label="Nama Bank" />
+              <TextFieldAlphaNumeric name="bank_account_name" label="Nama Bank" />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="bank_account_number" label="Nomor Rekening" />
+              <TextFieldBankAccount name="bank_account_number" label="Nomor Rekening" />
             </Grid>
           </Grid>
           <Grid xs={12} md={6} lg={6} item>
@@ -71,11 +83,22 @@ function Fields(props) {
               <TextField name="user.email" label="Email" type="email" />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="user.phone_number" label="No. Telepon" />
+              <TextFieldPhone name="user.phone_number" label="No. Telepon" />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <TextField name="user.imei" label="Imei" />
+              <TextFieldImei name="user.imei" label="Imei" />
             </Grid>
+            <Grid xs={12} md={6} item>
+              <ReligionField />
+            </Grid>
+            <Grid xs={12} md={6} item>
+              <MaritalStatusField />
+            </Grid>
+            <Grid xs={12} md={6} item>
+              <VaccineStatusField />
+            </Grid>
+            <Grid component={Divider} item xs={12} />
+            <TmsFields />
           </Grid>
         </Stack>
       </Stack>

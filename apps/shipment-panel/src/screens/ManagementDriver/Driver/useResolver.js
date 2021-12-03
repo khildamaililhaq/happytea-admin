@@ -1,27 +1,10 @@
-/* eslint-disable no-unused-vars */
-
 import { useMemo } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 
-const emptyStringToNull = (currentValue, originalValue) => {
-  return originalValue === '' ? null : currentValue
-}
-
-const AlphaOrNull = yup
-  .string()
-  .matches(/^[aA-zZ\s]+$/, 'Hanya Alphabet Dan Spasi')
-  .transform(emptyStringToNull)
-  .nullable(true)
-
-const NumbeOrNull = yup.number().transform(emptyStringToNull).nullable(true)
-
-const StringOrNull = yup.string().transform(emptyStringToNull).nullable(true)
-
 const schema = yup
   .object()
   .shape({
-    // name: yup.string().required('tidak boleh kosong!'),
     identity_number: yup.string().required('tidak boleh kosong!'),
     join_date: yup.string().required('tidak boleh kosong!'),
     subdistrict_id: yup.string().required('tidak boleh kosong!'),
@@ -30,12 +13,20 @@ const schema = yup
     birth_date: yup.string().required('tidak boleh kosong!'),
     bank_account_name: yup.string().required('tidak boleh kosong!'),
     bank_account_number: yup.string().required('tidak boleh kosong!'),
-    // user: yup.object().shape({
-    //   name: yup.string().required('tidak boleh kosong!'),
-    //   email: yup.string().email('email tidak valid').required('tidak boleh kosong!'),
-    //   phone_number: yup.string().required('tidak boleh kosong!'),
-    //   imei: yup.string().required('tidak boleh kosong!'),
-    // }),
+    vaccine_status: yup.string().required('tidak boleh kosong!'),
+    marital_status: yup.string().required('tidak boleh kosong!'),
+    religion: yup.string().required('tidak boleh kosong!'),
+    //
+    user: yup.object().shape({
+      name: yup.string().required('tidak boleh kosong!'),
+      email: yup.string().required('tidak boleh kosong!'),
+      phone_number: yup.string().required('tidak boleh kosong!'),
+    }),
+    //
+    tms_active: yup.boolean(),
+    email_tms: yup.string(),
+    username_tms: yup.string(),
+    password_tms: yup.string(),
   })
   .required()
 

@@ -16,7 +16,7 @@ import Search from './Search'
 function List() {
   const result = useTableQuery([config.name, 'list'], api, {
     params: {
-      filters: [{ key: 'name', value: 'Driver, Customer, Field Officer', where: 'not_in' }],
+      filters: [{ key: 'position', value: 'mechanic', where: 'not_in' }],
     },
   })
 
@@ -35,6 +35,8 @@ function List() {
       initialState: {
         pageSize: usePerPage(),
       },
+      manualPagination: true,
+      pageCount: parseFloat(meta?.total_page ?? 1),
     },
     usePagination
   )

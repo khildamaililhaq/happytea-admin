@@ -6,19 +6,15 @@ import { driver as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
 import { Stack } from '@mui/material'
-import { Button } from '@sanlog/components'
-import { useHistory } from 'react-router'
-import path from '@config/path'
 import StyledPaper from '@components/StyledPaper'
 import flat from 'flat'
+import FormActionButton from '@components/FormActionButton'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
 import useResolver from './useResolver'
 
 function Edit() {
-  const history = useHistory()
-
   const defaultValues = useDefaultValues()
 
   const mapToDefault = useMapToDefault(defaultValues)
@@ -41,7 +37,9 @@ function Edit() {
 
   useQuery([config.name, 'show', { id }], showFn(id), {
     onSuccess: (values) => {
-      const mapped = mapToDefault(flat(values))
+      const _values = values
+      _values.tms_active = !!values.tms_active
+      const mapped = mapToDefault(flat(_values))
       reset(flat.unflatten(mapped))
     },
   })
@@ -52,14 +50,7 @@ function Edit() {
         <Stack direction="row" p={2}>
           <StyledPaper>
             <Fields disabled={isLoadingUpdate} />
-            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.masterDriver)}>
-                Batal
-              </Button>
-              <Button color="primary" variant="contained" disableElevation type="submit">
-                Simpan
-              </Button>
-            </Stack>
+            <FormActionButton />
           </StyledPaper>
         </Stack>
       </form>

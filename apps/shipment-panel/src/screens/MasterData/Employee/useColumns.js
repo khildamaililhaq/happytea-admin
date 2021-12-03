@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import ActionCell from '@components/ActionCell'
-import { usePositionEnums } from './PositionField'
+import { usePositionEnums } from '@components/PositionField'
 
 const useColumns = () => {
   const columns = useMemo(

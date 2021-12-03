@@ -20,6 +20,13 @@ function useDefaultValues() {
       'user.email': '',
       'user.phone_number': '',
       'user.imei': '',
+      vaccine_status: '',
+      marital_status: '',
+      religion: '',
+      tms_active: false,
+      email_tms: '',
+      username_tms: '',
+      password_tms: '',
     }
     return {
       ...values,
