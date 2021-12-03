@@ -367,3 +367,12 @@ export const driverAllowance = {
     api_with_token.put(`/finances/driver-allowances/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/finances/driver-allowances/${id}`, config),
 }
+
+export const ladingCost = {
+  index: (config = {}) => api_with_token.get('/finances/lading-costs', config),
+  show: (id, config = {}) => api_with_token.get(`/finances/lading-costs/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/finances/lading-costs', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.put(`/finances/lading-costs/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) => api_with_token.delete(`/finances/lading-costs/${id}`, config),
+}

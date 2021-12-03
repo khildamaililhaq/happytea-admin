@@ -45,7 +45,7 @@ function PtpAllowanceTable() {
           <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
             <AddButton
               label="Tambah Rute Tujuan"
-              disabled={rowEditing}
+              disabled={rowEditing || isAdd}
               onClick={() => {
                 setAdd(true)
                 append(emptyRow)

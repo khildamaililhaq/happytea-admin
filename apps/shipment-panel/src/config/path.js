@@ -50,6 +50,7 @@ const path = {
   reportFieldOfficer: `${secured_root}/report/field-officer`,
   reportCoordinator: `${secured_root}/report/coordinator`,
   financeDriverAllowance: `${secured_root}/finance/driver-allowance`,
+  financeLadingCost: `${secured_root}/finance/lading-cost`,
 
   // Error
   error404: '/not-found',
