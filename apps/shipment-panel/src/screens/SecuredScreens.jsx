@@ -29,6 +29,7 @@ import MasterDataEmployee from '@screens/MasterData/Employee'
 import MasterFieldOfficer from '@screens/MasterData/FieldOfficer'
 import MasterPlant from '@screens/MasterData/Plant'
 import DriverRequestAccount from '@screens/ManagementDriver/RequestAccount'
+import FinanceDriverAllowance from '@root/screens/Finance/DriverAllowance'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -72,6 +73,7 @@ function SecuredScreens() {
         <Route component={MasterDataEmployee} path={path.masterEmployee} />
         <Route component={MasterFieldOfficer} path={path.masterFieldOfficer} />
         <Route component={MasterPlant} path={path.masterPlant} />
+        <Route component={FinanceDriverAllowance} path={path.financeDriverAllowance} />
         {/*  */}
         <Route component={feature.order ? Order : NoContent} path={path.order} />
         <Route component={NoContent} path={path.queue} />

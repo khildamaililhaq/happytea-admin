@@ -1,4 +1,4 @@
-const secured_root = '/s'
+const secured_root = '/app'
 const auth_root = '/auth'
 
 const path = {
@@ -49,6 +49,7 @@ const path = {
   reportShipping: `${secured_root}/report/shipping`,
   reportFieldOfficer: `${secured_root}/report/field-officer`,
   reportCoordinator: `${secured_root}/report/coordinator`,
+  financeDriverAllowance: `${secured_root}/finance/driver-allowance`,
 
   // Error
   error404: '/not-found',

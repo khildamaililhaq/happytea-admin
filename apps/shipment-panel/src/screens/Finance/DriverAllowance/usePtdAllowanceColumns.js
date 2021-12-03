@@ -1,0 +1,21 @@
+/* eslint-disable react/jsx-filename-extension */
+import { useMemo } from 'react'
+import ActionCell from './ActionCell'
+import FieldPlant from './FieldPlant'
+import FieldCell from './FieldAllowance'
+import FieldDestination from './FieldDestination'
+
+const usePtdAllowancesColumns = () => {
+  const columns = useMemo(
+    () => [
+      { Header: 'Plant Asal', accessor: 'plant', Cell: FieldPlant },
+      { Header: 'Tujuan Akhir', accessor: 'destination', Cell: FieldDestination },
+      { Header: 'Uang Saku', accessor: 'allowance', Cell: FieldCell },
+      { id: '_', Header: '', Cell: ActionCell },
+    ],
+    []
+  )
+  return columns
+}
+
+export default usePtdAllowancesColumns

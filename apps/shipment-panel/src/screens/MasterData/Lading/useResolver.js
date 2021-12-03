@@ -8,19 +8,9 @@ const emptyStringToNull = (currentValue, originalValue) => {
   return originalValue === '' ? null : currentValue
 }
 
-const AlphaOrNull = yup
-  .string()
-  .matches(/^[aA-zZ\s]+$/, 'Hanya Alphabet Dan Spasi')
-  .transform(emptyStringToNull)
-  .nullable(true)
-
-const NumbeOrNull = yup.number().transform(emptyStringToNull).nullable(true)
-
-const StringOrNull = yup.string().transform(emptyStringToNull).nullable(true)
-
 const schema = yup
   .object({
-    // name: yup.string().required('Wajib Di Isi'),
+    truck_category: yup.string().required('Wajib Di Isi'),
   })
   .required()
 

@@ -7,13 +7,7 @@ function useDefaultValues() {
 
   return useMemo(() => {
     const values = {
-      name: '',
-      code: '',
-      category: '',
-      length: '',
-      width: '',
-      height: '',
-      is_active: false,
+      truck_category: '',
     }
     return {
       ...values,
