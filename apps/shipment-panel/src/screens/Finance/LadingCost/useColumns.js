@@ -4,7 +4,7 @@ import ActionCell from '@components/ActionCell'
 const useColumns = () => {
   const columns = useMemo(
     () => [
-      { Header: 'Nama Muatan', accessor: 'lading_name' },
+      { Header: 'Nama Muatan', accessor: 'lading.name' },
       { id: '_', Header: '', Cell: ActionCell },
     ],
     []

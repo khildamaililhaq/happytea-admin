@@ -1,5 +1,5 @@
 export default {
-  title: 'Uang Jalan',
-  name: 'driverAllowance',
+  title: 'Harga Muatan',
+  name: 'ladingCost',
   ladingCostNestedField: 'lading_routes_costs',
 }

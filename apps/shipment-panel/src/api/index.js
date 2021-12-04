@@ -375,10 +375,18 @@ export const driverAllowance = {
 }
 
 export const ladingCost = {
-  index: (config = {}) => api_with_token.get('/finances/lading-costs', config),
+  index: (config = {}) =>
+    api_with_token.get('/finances/lading-costs', {
+      ...config,
+      params: { includes: 'lading, ladingRoutesCosts.plant' },
+    }),
   show: (id, config = {}) => api_with_token.get(`/finances/lading-costs/${id}`, config),
   create: (data, config = {}) => api_with_token.post('/finances/lading-costs', data, config),
   update: (id, data, config = {}) =>
     api_with_token.put(`/finances/lading-costs/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/finances/lading-costs/${id}`, config),
+}
+
+export const truckMonitoring = {
+  index: (config = {}) => api_with_token.get('/monitorings/trucks', config),
 }

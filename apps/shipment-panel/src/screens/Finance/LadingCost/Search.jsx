@@ -20,7 +20,7 @@ function Search() {
           autoComplete: 'off',
           spellCheck: 'false',
         }}
-        placeholder="Cari Berdasrakan Muatan"
+        placeholder="Cari Berdasarkan Muatan"
         onChange={handleChange}
         value={input_value}
         endAdornment={

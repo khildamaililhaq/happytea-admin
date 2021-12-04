@@ -55,9 +55,9 @@ let raw = [
     'Truk',
     TruckIcon,
     [
-      ['Monitoring Truk', path.secureError404, false],
-      ['Manajemen Truk', path.masterTruck, true],
-      ['Manajemen Gandengan', path.masterTrailer, true],
+      ['Monitoring Truk', path.truckMonitoring, true],
+      ['Manajemen Truk', path.truckManagement, true],
+      ['Manajemen Gandengan', path.truckTrailer, true],
       ['Maintenance', path.secureError404, false],
       ['Laporan Truk', path.secureError404, false],
     ],
