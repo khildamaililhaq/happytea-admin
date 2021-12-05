@@ -13,8 +13,6 @@ import MasterDataGarage from '@screens/MasterData/Garage'
 import MasterDataPayload from '@screens/MasterData/Payload/Payload'
 import MasterDataRoleAccess from '@screens/MasterData/RoleAccess'
 import MasterDataRouteTrip from '@screens/MasterData/RouteTrip'
-import MasterDataTruck from '@screens/MasterData/Truck'
-import MasterDataTrailer from '@screens/MasterData/Trailer'
 import MasterDataUserAccount from '@screens/MasterData/UserAccount'
 import MasterDataRole from '@screens/MasterData/Role'
 import MasterDataPermission from '@screens/MasterData/Permission'
@@ -29,8 +27,13 @@ import MasterDataEmployee from '@screens/MasterData/Employee'
 import MasterFieldOfficer from '@screens/MasterData/FieldOfficer'
 import MasterPlant from '@screens/MasterData/Plant'
 import DriverRequestAccount from '@screens/ManagementDriver/RequestAccount'
+
 import FinanceDriverAllowance from '@root/screens/Finance/DriverAllowance'
 import FinanceLadingCost from '@screens/Finance/LadingCost'
+
+import TruckMonitoring from '@screens/Truck/Monitoring'
+import TruckManagement from '@screens/Truck/Truck'
+import TruckTrailer from '@screens/Truck/Trailer'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -46,8 +49,8 @@ function SecuredScreens() {
           <Redirect to={path.dashboard} />
         </Route>
         <Route component={Dashboard} path={path.dashboard} />
-        <Route component={MasterDataTruck} path={path.masterTruck} />
-        <Route component={MasterDataTrailer} path={path.masterTrailer} />
+        <Route component={TruckManagement} path={path.truckManagement} />
+        <Route component={TruckTrailer} path={path.truckTrailer} />
         <Route
           component={feature.masterDataRouteTrip ? MasterDataRouteTrip : NoContent}
           path={path.masterRouteTrip}
@@ -74,6 +77,8 @@ function SecuredScreens() {
         <Route component={MasterDataEmployee} path={path.masterEmployee} />
         <Route component={MasterFieldOfficer} path={path.masterFieldOfficer} />
         <Route component={MasterPlant} path={path.masterPlant} />
+        <Route component={TruckMonitoring} path={path.truckMonitoring} />
+
         <Route component={FinanceDriverAllowance} path={path.financeDriverAllowance} />
         <Route component={FinanceLadingCost} path={path.financeLadingCost} />
         {/*  */}

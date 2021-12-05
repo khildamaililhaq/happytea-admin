@@ -16,8 +16,6 @@ const path = {
 
   dashboard: `${secured_root}/dashboard`,
   monitoring: `${secured_root}/monitoring`,
-  masterTruck: `${secured_root}/master/truck`,
-  masterTrailer: `${secured_root}/master/trailer`,
   masterRouteTrip: `${secured_root}/master/route-trip`,
   masterCostRate: `${secured_root}/master/cost-rate`,
   masterGarage: `${secured_root}/master/garage`,
@@ -49,8 +47,13 @@ const path = {
   reportShipping: `${secured_root}/report/shipping`,
   reportFieldOfficer: `${secured_root}/report/field-officer`,
   reportCoordinator: `${secured_root}/report/coordinator`,
+
   financeDriverAllowance: `${secured_root}/finance/driver-allowance`,
   financeLadingCost: `${secured_root}/finance/lading-cost`,
+
+  truckMonitoring: `${secured_root}/truck/monitoring`,
+  truckManagement: `${secured_root}/truck/truck-management`,
+  truckTrailer: `${secured_root}/truck/trailer`,
 
   // Error
   error404: '/not-found',
