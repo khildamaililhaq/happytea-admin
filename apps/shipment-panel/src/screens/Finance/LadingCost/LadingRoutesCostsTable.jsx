@@ -32,14 +32,14 @@ function List() {
 
   const defaultValue = useMemo(
     () => ({
-    rowEditing,
-    setRowEditing,
-    isAdd,
-    setAdd,
-  }),
-  [isAdd, rowEditing]
+      rowEditing,
+      setRowEditing,
+      isAdd,
+      setAdd,
+    }),
+    [isAdd, rowEditing]
   )
-  
+
   return (
     <LadingCostContext.Provider value={defaultValue}>
       <Stack flex={1}>

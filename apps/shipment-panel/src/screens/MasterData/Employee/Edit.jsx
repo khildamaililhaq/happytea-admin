@@ -62,6 +62,10 @@ function Edit() {
         birth_date: values.birth_date,
         bank_account_name: values.bank_account_name,
         bank_account_number: values.bank_account_number,
+        vaccine_status: values.vaccine_status,
+        marital_status: values.marital_status,
+        religion: values.religion,
+        gender: values.gender,
         pic: values.pic ?? '',
         has_user: !!values?.user?.id,
       }

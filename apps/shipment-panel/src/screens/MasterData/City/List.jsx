@@ -31,6 +31,8 @@ function List() {
       initialState: {
         pageSize: usePerPage(),
       },
+      manualPagination: true,
+      pageCount: parseFloat(meta?.total_page ?? 1),
     },
     usePagination
   )

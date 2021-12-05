@@ -21,6 +21,10 @@ function useDefaultValues() {
         birth_date: '',
         bank_account_name: '',
         bank_account_number: '',
+        vaccine_status: '',
+        marital_status: '',
+        religion: '',
+        gender: '',
         pic: '',
         has_user: false,
         user: {
