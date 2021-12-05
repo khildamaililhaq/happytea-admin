@@ -54,6 +54,7 @@ const TextFieldNumber = ({
           ...textFieldProps?.inputProps,
           autoComplete: 'off',
           spellCheck: 'false',
+          disabled,
         },
       }}
     />

@@ -50,6 +50,7 @@ const path = {
 
   financeDriverAllowance: `${secured_root}/finance/driver-allowance`,
   financeLadingCost: `${secured_root}/finance/lading-cost`,
+  orderManagement: `${secured_root}/order-assignment/order`,
 
   truckMonitoring: `${secured_root}/truck/monitoring`,
   truckManagement: `${secured_root}/truck/truck-management`,

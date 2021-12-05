@@ -1,3 +1,5 @@
+/* eslint-disable max-len */
+/* eslint-disable no-unused-vars */
 /* eslint-disable no-shadow */
 import {
   Table,
@@ -12,8 +14,9 @@ import {
   Stack,
   Box,
   Checkbox,
+  Collapse,
 } from '@mui/material'
-import { forwardRef } from 'react'
+import { forwardRef, Fragment } from 'react'
 import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material'
 import { SvgImage } from '@sanlog/components'
 import PerPage from './PerPage'
@@ -101,6 +104,7 @@ function BaseTable(props) {
     PerPageComponent = null,
     SearchComponent = null,
     FilterComponent = null,
+    renderRowSubComponent,
   } = props
 
   return (
@@ -163,20 +167,26 @@ function BaseTable(props) {
           {page.map((row) => {
             prepareRow(row)
             return (
-              <TableRow {...row.getRowProps()}>
-                {selectable && (
-                  <TableCell padding="checkbox" sx={sx.cell}>
-                    <Checkbox color="primary" size="small" />
-                  </TableCell>
-                )}
-                {row.cells.map((cell) => {
-                  return (
-                    <TableCell {...cell.getCellProps()} sx={sx.cell}>
-                      {cell.render('Cell')}
+              <Fragment {...row.getRowProps()}>
+                <TableRow>
+                  {selectable && (
+                    <TableCell padding="checkbox" sx={sx.cell}>
+                      <Checkbox color="primary" size="small" />
                     </TableCell>
-                  )
-                })}
-              </TableRow>
+                  )}
+                  {row.cells.map((cell) => {
+                    return (
+                      <TableCell
+                        {...cell.getCellProps()}
+                        sx={{ ...sx.cell, ...(row.isExpanded ? { borderBottom: '0 none' } : {}) }}
+                      >
+                        {cell.render('Cell')}
+                      </TableCell>
+                    )
+                  })}
+                </TableRow>
+                {renderRowSubComponent?.({ row, tableProps: props }) ?? null}
+              </Fragment>
             )
           })}
         </TableBody>

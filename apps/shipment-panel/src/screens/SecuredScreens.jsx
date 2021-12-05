@@ -34,6 +34,7 @@ import FinanceLadingCost from '@screens/Finance/LadingCost'
 import TruckMonitoring from '@screens/Truck/Monitoring'
 import TruckManagement from '@screens/Truck/Truck'
 import TruckTrailer from '@screens/Truck/Trailer'
+import OrderManagement from '@root/screens/OrderAssignment/OrderManagement'
 
 import NoContent from '@screens/NoContent'
 import NotFound from '@screens/NotFound'
@@ -79,6 +80,9 @@ function SecuredScreens() {
         <Route component={MasterPlant} path={path.masterPlant} />
         <Route component={TruckMonitoring} path={path.truckMonitoring} />
 
+        {/*  */}
+        <Route component={OrderManagement} path={path.orderManagement} />
+        {/*  */}
         <Route component={FinanceDriverAllowance} path={path.financeDriverAllowance} />
         <Route component={FinanceLadingCost} path={path.financeLadingCost} />
         {/*  */}

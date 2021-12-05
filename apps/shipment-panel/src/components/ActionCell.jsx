@@ -7,6 +7,7 @@ import { useRouteMatch } from 'react-router-dom'
 
 const ActionCell = (...args) => {
   const [cellProps] = args
+  const hide = cellProps?.row?.depth > 0
   const rowValues = cellProps?.cell?.row?.original
   const { path } = useRouteMatch()
 
@@ -18,7 +19,7 @@ const ActionCell = (...args) => {
     },
   }
 
-  return (
+  return hide ? null : (
     <Stack direction="row" spacing={0.5} justifyContent="flex-end">
       <Tooltip title="Ubah">
         <IconButtonLink size="small" to={`${path}/${rowValues.id}`}>
