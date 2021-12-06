@@ -27,6 +27,9 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
   const query = useQuery([`${name}-autocomplete`, params], () => api(params), {
     enabled: true,
     keepPreviousData: true,
+    onSuccess: (data) => {
+      setOptions(data?.data?.data)
+    },
   })
 
   const onChangeTextField = (e) =>
@@ -46,12 +49,6 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
       setValue(name, '', { shouldValidate: true })
     }
   }
-
-  useEffect(() => {
-    if (query.data) {
-      setOptions(query.data?.data?.data)
-    }
-  }, [query.data])
 
   useEffect(() => {
     if (defaultValue && defaultValue !== '') {
