@@ -6,9 +6,10 @@ function useCreateHandler(api, title, defaultValues, config = {}) {
     const { details, ...rest } = values
     const _values = {
       ...rest,
-      details: details.map(({ lading, plant, ...detail }) => ({
+      details: details?.map?.(({ lading, plant, ...detail }) => ({
         ...detail,
-        lading_id: lading.id,
+        note: detail?.note ?? null,
+        lading_id: lading?.id ?? null,
         plant_id: plant.id,
       })),
     }

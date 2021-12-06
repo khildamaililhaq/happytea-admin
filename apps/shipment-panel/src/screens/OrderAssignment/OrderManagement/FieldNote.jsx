@@ -1,11 +1,17 @@
+/* eslint-disable no-unused-vars */
+import { Typography } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextField from '@components/TextField'
-import { useFormContext } from 'react-hook-form'
+import { useWatch, useFormContext } from 'react-hook-form'
+
+const Value = (props) => {
+  const { name, defaultValue } = props
+  const { control } = useFormContext()
+  const val = useWatch({ name, control })
+  return <Typography>{val}</Typography>
+}
 
 const FieldCell = ({ edit = true, name, defaultValue, disabled }) => {
-  const { watch } = useFormContext()
-  const value = watch(name) || defaultValue
-
   return (
     <Fragment>
       {edit ? (
@@ -17,12 +23,10 @@ const FieldCell = ({ edit = true, name, defaultValue, disabled }) => {
           thousandSeparator=","
           prefix=""
           sx={{ width: '250px' }}
-          registerOptions={{
-            required: 'tidak boleh kosong',
-          }}
+          registerOptions={{}}
         />
       ) : (
-        <Fragment>{value}</Fragment>
+        <Value name={name} defaultValue={defaultValue} />
       )}
     </Fragment>
   )

@@ -6,10 +6,11 @@ function useUpdateHandler(api, title, defaultValues, mutationOptions = {}) {
     const { details, ...rest } = values
     const _values = {
       ...rest,
-      details: details.map(({ lading, plant, ...detail }) => ({
+      details: details?.map?.(({ lading, plant, ...detail }) => ({
         ...detail,
-        lading_id: lading.id,
-        plant_id: plant.id,
+        note: detail?.note ?? null,
+        lading_id: lading?.id ?? null,
+        plant_id: plant?.id,
       })),
     }
     console.log(_values) // eslint-disable-line
