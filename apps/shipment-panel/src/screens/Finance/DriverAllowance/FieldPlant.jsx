@@ -5,15 +5,16 @@ import { memo, Fragment } from 'react'
 import { plant as plantApi } from '@api'
 import { useFormContext } from 'react-hook-form'
 
-const FieldCell = ({ edit, defaultValue, disabled, name }) => {
+const FieldCell = ({ edit, defaultValue, disabled, name, Header }) => {
   const { watch } = useFormContext()
   const label = watch(name)?.name || defaultValue?.name
+
   return (
     <Fragment>
       {edit ? (
         <AutocompleteField
           name={name}
-          label="Plant Asal"
+          label={Header}
           disabled={disabled}
           api={plantApi.index}
           searchKey="name"

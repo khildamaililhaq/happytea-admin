@@ -1,9 +1,7 @@
 import StyledPaper from '@components/StyledPaper'
 import { Tab, Tabs, TextField, Typography } from '@mui/material'
 import React, { memo, useState } from 'react'
-import ListAllTruck from './ListAllTruck'
-import ListOfflineTruck from './ListOfflineTruck'
-import ListOnlineTruck from './ListOnlineTruck'
+import ListTruck from './ListTruck'
 
 const style = {
   container: {
@@ -25,12 +23,38 @@ const style = {
 }
 
 const List = () => {
-  const [value, setValue] = useState(0)
-  const [search, setSearch] = useState()
+  const [tabValue, setTabValue] = useState(0)
   const [count, setCount] = useState(0)
+  const [params, setParams] = useState({ key: 'list-all-truck' })
   const handleTabChange = (e, newValue) => {
-    setSearch()
-    setValue(newValue)
+    switch (newValue) {
+      case 0:
+        setParams({ key: 'list-all-truck' })
+        break
+      case 1:
+        setParams({
+          key: 'list-online-truck',
+          'filters[0][key]': 'is_active',
+          'filters[0][value]': true,
+        })
+        break
+      case 2:
+        setParams({
+          key: 'list-offline-truck',
+          'filters[0][key]': 'is_active',
+          'filters[0][value]': false,
+        })
+        break
+      default:
+        break
+    }
+
+    setTabValue(newValue)
+  }
+
+  const handleSearch = (e) => {
+    const { value } = e.target
+    setParams({ ...params, 'searches[0][key]': 'vin', 'searches[0][value]': value })
   }
 
   return (
@@ -41,7 +65,7 @@ const List = () => {
             0: 'Semua ',
             1: 'Online ',
             2: 'Offline ',
-          }[value]
+          }[tabValue]
         }
         GPS ({count})
       </Typography>
@@ -49,16 +73,14 @@ const List = () => {
         variant="outlined"
         placeholder="Cari nopol truk"
         sx={style.searchInput}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={handleSearch}
       />
-      <Tabs sx={style.tabs} value={value} onChange={handleTabChange}>
+      <Tabs sx={style.tabs} value={tabValue} onChange={handleTabChange}>
         <Tab label="Semua" sx={style.tab} />
         <Tab label="Online" sx={style.tab} />
         <Tab label="Offline" sx={style.tab} />
       </Tabs>
-      <ListAllTruck value={value} index={0} search={search} setCount={(val) => setCount(val)} />
-      <ListOnlineTruck value={value} index={1} search={search} setCount={(val) => setCount(val)} />
-      <ListOfflineTruck value={value} index={2} search={search} setCount={(val) => setCount(val)} />
+      <ListTruck params={params} setCount={(val) => setCount(val)} key={params.key} />
     </StyledPaper>
   )
 }
