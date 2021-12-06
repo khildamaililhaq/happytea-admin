@@ -1,9 +1,9 @@
 /* eslint-disable max-len */
-import AutocompleteField from '@components/AutocompleteField2'
 import { Typography } from '@mui/material'
 import { memo, Fragment } from 'react'
 import { plant as plantApi } from '@api'
 import { useFormContext } from 'react-hook-form'
+import FieldDependentAutocomplete from './FieldDependentAutocomplete'
 
 const FieldCell = ({ edit, defaultValue, disabled, name, Header, ...props }) => {
   const { watch } = useFormContext()
@@ -14,7 +14,7 @@ const FieldCell = ({ edit, defaultValue, disabled, name, Header, ...props }) => 
   return (
     <Fragment>
       {edit ? (
-        <AutocompleteField
+        <FieldDependentAutocomplete
           name={name}
           label={Header}
           disabled={disabled}
