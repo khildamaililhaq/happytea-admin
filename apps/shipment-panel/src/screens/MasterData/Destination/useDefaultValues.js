@@ -9,13 +9,12 @@ function useDefaultValues() {
     const values = {
       name: '',
       code: '',
-      subdistrict_id: '',
-      employee_id: '',
-      customer_id: '',
+      subdistrict: null,
+      employee: null,
       long: '',
       lat: '',
       address: '',
-      is_active: false,
+      is_active: true,
     }
     return {
       ...values,

@@ -4,35 +4,19 @@ import { useQuery } from 'react-query'
 import { FormProvider, useForm } from 'react-hook-form'
 import { garage as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
-import useUpdateHandler from '@lib/useUpdateHandler'
 import LonLatPicker from '@components/LonLatPicker'
-import { Stack } from '@mui/material'
+import { Grid, ListItemText, Stack } from '@mui/material'
 import { Box } from '@mui/system'
 import FormActionButton from '@components/FormActionButton'
+import FieldSwitch from '@components/FieldSwitch'
+import useUpdateHandler from './useUpdateHandler'
 import Fields from './Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
 import useResolver from './useResolver'
-
-const paperStyles = {
-  display: 'flex',
-  flexDirection: 'column',
-  flex: 1,
-  borderRadius: '16px',
-  backgroundColor: 'white',
-  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
-}
-
-const mapStyles = {
-  width: '374px',
-  backgroundColor: 'white',
-  marginRight: 1,
-  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
-}
+import sx from './sx'
 
 function Edit() {
-  //
-
   const defaultValues = useDefaultValues()
 
   const mapToDefault = useMapToDefault(defaultValues)
@@ -51,24 +35,38 @@ function Edit() {
 
   const { id } = useParams()
 
-  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+  const showFn = (_id) => async () =>
+    (await api?.show?.(_id, { params: { includes: 'subdistrict, employee' } }))?.data ?? null
 
-  useQuery([config.name, 'show', { id }], showFn(id, { params: { includes: 'user' } }), {
+  useQuery([config.name, 'show', { id }], showFn(id), {
     onSuccess: (values) => reset(mapToDefault(values)),
   })
 
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
-        <Stack direction="row" p={2}>
-          <Box sx={mapStyles}>
-            <LonLatPicker longName="long" latName="lat" height="100%" />
-          </Box>
-          <Box sx={paperStyles}>
-            <Fields disabled={isLoadingUpdate} />
-            <FormActionButton />
-          </Box>
-        </Stack>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={12} md={4} lg={4} xl={4}>
+            <Box sx={sx.mapStyles}>
+              <LonLatPicker longName="long" latName="lat" />
+              <Stack direction="row" alignItems="center">
+                <ListItemText
+                  primary="Status Tujuan"
+                  secondary="Menonaktifkan ini akan membuat data tujuan tidak dapat digunakan"
+                  sx={sx.listItemText}
+                  primaryTypographyProps={{ sx: sx.textPrimary }}
+                />
+                <FieldSwitch name="is_active" />
+              </Stack>
+            </Box>
+          </Grid>
+          <Grid item xs={12} sm={12} md={8} lg={8} xl={8}>
+            <Box sx={sx.paperStyles}>
+              <Fields disabled={isLoadingUpdate} />
+              <FormActionButton />
+            </Box>
+          </Grid>
+        </Grid>
       </form>
     </FormProvider>
   )
