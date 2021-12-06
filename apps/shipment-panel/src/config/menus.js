@@ -32,14 +32,14 @@ let raw = [
     true,
   ],
   [
-    'Order',
+    'Order & Assignment',
     OrderIcon,
     [
-      ['Overview', path.masterTruck, false],
+      ['Manajemen DO', path.orderManagement, true],
       ['Assignment', path.secureError404, false],
       ['Unfill Order', path.secureError404, false],
     ],
-    false,
+    true,
   ],
   [
     'Shipment',

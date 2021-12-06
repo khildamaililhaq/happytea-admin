@@ -390,3 +390,15 @@ export const ladingCost = {
 export const truckMonitoring = {
   index: (config = {}) => api_with_token.get('/monitorings/trucks', config),
 }
+
+export const orderManagement = {
+  index: (config = {}) => api_with_token.get('/transactions/delivery-orders', config),
+  show: (id, config = {}) => api_with_token.get(`/transactions/delivery-orders/${id}`, config),
+  create: (data, config = {}) => api_with_token.post('/transactions/delivery-orders', data, config),
+  update: (id, data, config = {}) =>
+    api_with_token.post(`/transactions/delivery-orders/${id}?_method=put`, data, config),
+  destroy: (id, config = {}) =>
+    api_with_token.delete(`/transactions/delivery-orders/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/transactions/delivery-orders/${id}?_method=patch`, data, config),
+}

@@ -2,9 +2,10 @@ import { useState, useEffect, Fragment, useMemo, memo } from 'react'
 import { Autocomplete, TextField, Typography, Stack } from '@mui/material'
 import { useQuery } from 'react-query'
 import { destination as api } from '@api'
-import { useFormContext, useWatch } from 'react-hook-form'
+import { useFormContext, useWatch, useFormState } from 'react-hook-form'
 import useThrottle from '@lib/useThrottle'
 import parse from 'autosuggest-highlight/parse'
+import flat from 'flat'
 
 function useGetOptionLabel(inputValue) {
   const getOptionLabel = useMemo(() => (option) => option?.name || `${inputValue}`, [inputValue])
@@ -93,6 +94,9 @@ function DestinationField(props) {
   const [query, setQuery] = useState('')
   const throttle = useThrottle()
 
+  const { errors } = useFormState()
+  const flattenErrors = flat(errors)
+
   const { control, setValue, register } = useFormContext()
   const value = useWatch({ control, name })
 
@@ -176,7 +180,14 @@ function DestinationField(props) {
         options={options}
         filterOptions={(x) => x}
         noOptionsText="Tidak Ada Hasil"
-        renderInput={(params) => <TextField {...params} label={label} />}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label={label}
+            helperText={flattenErrors[`${name}.message`] ?? <Fragment>&nbsp;</Fragment>}
+            error={flattenErrors[`${name}.message`]}
+          />
+        )}
         onChange={useHandleChange(setInputValue, setValue, name)}
         onInputChange={useHandleInputChange(setInputValue, setOptions, options)}
         value={value}

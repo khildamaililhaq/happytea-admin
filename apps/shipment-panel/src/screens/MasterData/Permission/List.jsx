@@ -7,6 +7,7 @@ import { permission as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
+import usePerPage from '@lib/usePerPage'
 //
 import StyledPaper from '@components/StyledPaper'
 import config from './config'
@@ -30,7 +31,7 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
       manualPagination: true,
       pageCount: parseFloat(meta?.total_page ?? 1),
