@@ -9,6 +9,7 @@ import env from '@config/env'
 import { useQuery } from 'react-query'
 import { truckMonitoring } from '@api'
 import TruckIcon from '@assets/truck.png'
+import * as dayjs from 'dayjs'
 
 // eslint-disable-next-line
 mapboxgl.workerClass = require('worker-loader!mapbox-gl/dist/mapbox-gl-csp-worker').default
@@ -107,7 +108,7 @@ const Mgl = ({ mapboxApiAccessToken, ...props }) => {
     }
   }
 
-  const popupStyle = { fontSize: 14, maxWidth: 200 }
+  const popupStyle = { fontSize: 14, maxWidth: 200, verticalAlign: 'top' }
 
   return (
     <React.Fragment>
@@ -144,7 +145,12 @@ const Mgl = ({ mapboxApiAccessToken, ...props }) => {
               </tr>
               <tr>
                 <td style={popupStyle}>Update Terakhir</td>
-                <td style={popupStyle}>: {selectedFeature?.data?.updated_at}</td>
+                <td style={popupStyle}>
+                  :{' '}
+                  {dayjs(selectedFeature?.data?.updated_at)
+                    .locale('id')
+                    .format('d MMMM YYYY hh:mm')}
+                </td>
               </tr>
               <tr>
                 <td style={popupStyle}>Lokasi Terakhir</td>

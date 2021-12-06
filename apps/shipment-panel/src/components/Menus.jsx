@@ -79,7 +79,7 @@ const sx = {
     minHeight: '42px',
     color: (theme) => theme.palette.text.primary,
     '&.active': {
-      backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.2),
+      backgroundColor: (theme) => alpha('#AAAAAA', 0.2),
       color: (theme) => theme.palette.primary.main,
     },
   },
