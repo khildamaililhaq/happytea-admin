@@ -10,7 +10,7 @@ const sx = {
 }
 
 function Search() {
-  const { handleChange, handleClear, input_value } = useSearch('order_management')
+  const { handleChange, handleClear, input_value } = useSearch('customer.name')
 
   return (
     <Fragment>
