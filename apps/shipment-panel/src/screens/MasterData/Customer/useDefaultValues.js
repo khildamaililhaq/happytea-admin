@@ -12,6 +12,7 @@ function useDefaultValues() {
       subdistrict_id: '',
       address: '',
       pic: '',
+      plants: [],
     }
     return {
       ...values,
