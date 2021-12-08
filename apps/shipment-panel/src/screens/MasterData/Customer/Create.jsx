@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { useForm } from 'react-hook-form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { customer as api } from '@api'
-import useCreateHandler from '@lib/useCreateHandler'
+import useCreateHandler from '@lib/useCreateHandler2'
 //
 import Form from './Form'
 import config from './config'

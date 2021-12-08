@@ -4,6 +4,7 @@ import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TextFieldAddress from '@components/TextFieldAddress'
 import FieldSubDistrict from '@components/FieldSubDistrict'
 import config from './config'
+import PlantField from './PlantField'
 
 function Fields(props) {
   const { disabled = false } = props
@@ -21,6 +22,9 @@ function Fields(props) {
         </Grid>
         <Grid xs={12} md={6} lg={3} item>
           <TextFieldAddress name="address" label="Alamat Lengkap" disabled={disabled} />
+        </Grid>
+        <Grid xs={12} md={12} lg={12} item>
+          <PlantField />
         </Grid>
       </Grid>
     </Fragment>

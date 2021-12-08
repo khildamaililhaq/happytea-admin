@@ -38,9 +38,14 @@ function Edit() {
 
   const { id } = useParams()
 
-  const showFn = (_id) => async () => (await api?.show?.(_id))?.data ?? null
+  const showFn = (_id, _config) => async () => {
+    let res = await api?.show?.(_id, _config)
+    res = res?.data ?? null
+    res.plants = res?.plants?.map?.((plant) => plant?.id) ?? []
+    return res
+  }
 
-  useQuery([config.name, 'show', { id }], showFn(id), {
+  useQuery([config.name, 'show', { id }], showFn(id, { params: { includes: 'plants' } }), {
     onSuccess: (values) => reset(mapToDefault(values)),
   })
 
