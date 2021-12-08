@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { driverRequestAccount as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler4'
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { Button } from '@sanlog/components'
 import { useHistory } from 'react-router'
 import path from '@config/path'
@@ -45,6 +45,7 @@ function CreateNewDriverForm() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Tambah Driver Baru</Typography>
         <Stack direction="row" p={2}>
           <StyledPaper>
             <input

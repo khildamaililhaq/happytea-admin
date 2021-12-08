@@ -28,7 +28,7 @@ function Create() {
   useAfterSuccesCreate(isSuccess, id)
 
   return (
-    <FormContainer methods={methods} onSubmit={handleUpdate()}>
+    <FormContainer methods={methods} onSubmit={handleUpdate()} title={`Tambah ${config.title}`}>
       <Fields disabled={isLoading} />
       <FormActionButton />
     </FormContainer>

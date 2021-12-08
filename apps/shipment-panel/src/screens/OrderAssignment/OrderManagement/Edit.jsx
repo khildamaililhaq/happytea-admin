@@ -64,7 +64,7 @@ function Edit() {
   })
 
   return (
-    <FormContainer methods={methods} onSubmit={handleUpdate(id)}>
+    <FormContainer methods={methods} onSubmit={handleUpdate(id)} title={`Tambah ${config.title}`}>
       <Fields disabled={isLoadingUpdate} />
       <FormActionButton />
     </FormContainer>

@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { driver as api } from '@api'
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import StyledPaper from '@components/StyledPaper'
 import useCreateHandler from '@lib/useCreateHandler'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
@@ -46,6 +46,7 @@ function Create() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(submitHandler)}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Tambah {config.title}</Typography>
         <Stack direction="row" p={2}>
           <StyledPaper>
             <Fields disabled={isLoading} />

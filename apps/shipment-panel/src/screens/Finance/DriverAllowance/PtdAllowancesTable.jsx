@@ -1,4 +1,4 @@
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { memo, useMemo, useState } from 'react'
 import { useFieldArray, useFormContext } from 'react-hook-form'
 import AddButton from './AddButton'
@@ -44,7 +44,8 @@ function PtdAllowanceTable() {
     <DriverAllowanceContext.Provider value={defaultValue}>
       <Stack flex={1}>
         <Stack direction="row" spacing={2} pb={2}>
-          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Stack direction="row" spacing={2} sx={{ flex: 1, justifyContent: 'space-between' }}>
+            <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Daftar Pengiriman</Typography>
             <AddButton
               label="Tambah Rute Tujuan"
               disabled={rowEditing || isAdd}
