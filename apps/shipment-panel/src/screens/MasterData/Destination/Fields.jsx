@@ -3,10 +3,10 @@ import { memo } from 'react'
 import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TextFieldDestinationCode from '@components/TextFieldDestinationCode'
 import TextFieldAddress from '@components/TextFieldAddress'
-import AutocompleteField from '@components/AutocompleteField'
-import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
-import { subdistrict as subdistrictApi, customer as customerApi } from '@api/'
+import AutocompleteField from '@components/AutocompleteField2'
+import { subdistrict as subdistrictApi, employee as employeeApi } from '@api/'
 import config from './config'
+import {} from '@api'
 
 const sx = {
   container: {
@@ -31,8 +31,8 @@ function Fields(props) {
           </Grid>
           <Grid xs={12} md={6} lg={6} item>
             <AutocompleteField
-              name="subdistrict_id"
-              label="Keluarahan"
+              name="subdistrict"
+              label="Kelurahan"
               disabled={disabled}
               api={subdistrictApi.index}
               searchKey="name"
@@ -41,16 +41,13 @@ function Fields(props) {
           </Grid>
           <Grid xs={12} md={6} lg={6} item>
             <AutocompleteField
-              name="customer_id"
-              label="Nama Customer"
+              name="employee"
+              label="Nama Petugas Lapangan"
               disabled={disabled}
-              api={customerApi.index}
+              api={employeeApi.index}
               searchKey="name"
               getOptionLabel={(option) => option.name}
             />
-          </Grid>
-          <Grid xs={12} md={6} lg={6} item>
-            <AutocompleteFieldOfficer disabled={disabled} />
           </Grid>
         </Grid>
       </Stack>

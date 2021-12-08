@@ -9,8 +9,8 @@ function useDefaultValues() {
     const values = {
       name: '',
       code: '',
-      subdistrict_id: '',
-      employee_id: '',
+      subdistrict: '',
+      employee: '',
       long: '',
       lat: '',
       address: '',

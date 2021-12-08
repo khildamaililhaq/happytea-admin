@@ -1,4 +1,3 @@
-/* eslint-disable radix */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-shadow */
 import { useState, forwardRef, useEffect, Fragment } from 'react'
@@ -10,9 +9,23 @@ import { SvgImage } from '@sanlog/components'
 import { ReactComponent as PointerSVG } from '@assets/pointer.svg'
 import env from '@config/env'
 import { useFormContext } from 'react-hook-form'
+import PlaceAutocomplete from './PlaceAutocomplete'
 
 // eslint-disable-next-line
 mapboxgl.workerClass = require('worker-loader!mapbox-gl/dist/mapbox-gl-csp-worker').default
+
+const LATITUDE = -2.5
+const LONGITUDE = 117.9
+const ZOOM = 5
+const navControlStyle = {
+  right: 10,
+  top: 10,
+}
+
+const fullscreenControlStyle = {
+  right: 10,
+  top: 100,
+}
 
 const LongLatText = ({ lngLat }) =>
   lngLat && (
@@ -23,20 +36,10 @@ const LongLatText = ({ lngLat }) =>
   )
 
 const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
-  const navControlStyle = {
-    right: 10,
-    top: 10,
-  }
-
-  const fullscreenControlStyle = {
-    right: 10,
-    top: 100,
-  }
-
   const [viewport, setViewport] = useState({
-    latitude: -2.5,
-    longitude: 117.9,
-    zoom: 5,
+    latitude: LATITUDE,
+    longitude: LONGITUDE,
+    zoom: ZOOM,
     bearing: 0,
     pitch: 0,
   })
@@ -69,6 +72,24 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
     }
   }, [getValues(latName || 'lat'), getValues(longName, 'long')])
 
+  const handlePlaceAutocompleteChange = (value) => {
+    if (value) {
+      setViewport({
+        ...viewport,
+        latitude: value?.geometry?.coordinates[1],
+        longitude: value?.geometry?.coordinates[0],
+        zoom: 12,
+      })
+    } else {
+      setViewport({
+        ...viewport,
+        latitude: LATITUDE,
+        longitude: LONGITUDE,
+        zoom: ZOOM,
+      })
+    }
+  }
+
   return (
     <Fragment>
       <Box
@@ -76,7 +97,9 @@ const Mgl = forwardRef(({ mapboxApiAccessToken, ...props }, ref) => {
         width="100%"
         border={errors[latName || 'lat'] && 2}
         borderColor={errors[latName || 'lat'] && 'red'}
+        style={{ position: 'relative' }}
       >
+        <PlaceAutocomplete onChange={handlePlaceAutocompleteChange} />
         <MapGL
           ref={ref}
           mapStyle="mapbox://styles/mapbox/streets-v9"

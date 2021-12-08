@@ -2,31 +2,17 @@ import { memo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import useAfterSuccesCreate from '@lib/useAfterSuccesCreate'
 import { destination as api } from '@api'
-import useCreateHandler from '@lib/useCreateHandler'
 import LonLatPicker from '@components/LonLatPicker'
-import { Stack } from '@mui/material'
+import { Grid, ListItemText, Stack } from '@mui/material'
 import { Box } from '@mui/system'
 import FormActionButton from '@components/FormActionButton'
+import FieldSwitch from '@components/FieldSwitch'
+import useCreateHandler from './useCreateHandler'
 import config from './config'
 import Fields from './Fields'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
-
-const paperStyles = {
-  display: 'flex',
-  flexDirection: 'column',
-  flex: 1,
-  borderRadius: '16px',
-  backgroundColor: 'white',
-  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
-}
-
-const mapStyles = {
-  width: '374px',
-  backgroundColor: 'white',
-  marginRight: 1,
-  boxShadow: '0px 16px 32px -4px rgba(145, 158, 171, 0.24), 0px 0px 2px rgba(145, 158, 171, 0.24)',
-}
+import sx from './sx'
 
 function Create() {
   const defaultValues = useDefaultValues()
@@ -50,15 +36,28 @@ function Create() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate())}>
-        <Stack direction="row" p={2}>
-          <Box sx={mapStyles}>
-            <LonLatPicker longName="long" latName="lat" height="100%" />
-          </Box>
-          <Box sx={paperStyles}>
-            <Fields disabled={isLoading} />
-            <FormActionButton />
-          </Box>
-        </Stack>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={12} md={4} lg={4} xl={4}>
+            <Box sx={sx.mapStyles}>
+              <LonLatPicker longName="long" latName="lat" />
+              <Stack direction="row" alignItems="center">
+                <ListItemText
+                  primary="Status Tujuan"
+                  secondary="Menonaktifkan ini akan membuat data tujuan tidak dapat digunakan"
+                  sx={sx.listItemText}
+                  primaryTypographyProps={{ sx: sx.textPrimary }}
+                />
+                <FieldSwitch name="is_active" />
+              </Stack>
+            </Box>
+          </Grid>
+          <Grid item xs={12} sm={12} md={8} lg={8} xl={8}>
+            <Box sx={sx.paperStyles}>
+              <Fields disabled={isLoading} />
+              <FormActionButton />
+            </Box>
+          </Grid>
+        </Grid>
       </form>
     </FormProvider>
   )

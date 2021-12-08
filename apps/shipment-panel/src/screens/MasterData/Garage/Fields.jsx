@@ -2,9 +2,8 @@ import { Grid, Stack } from '@mui/material'
 import { memo, Fragment } from 'react'
 import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TextFieldAddress from '@components/TextFieldAddress'
-import AutocompleteField from '@components/AutocompleteField'
-import AutocompleteFieldOfficer from '@components/AutocompleteFieldOfficer'
-import { subdistrict as subdistrictApi } from '@api/'
+import AutocompleteField from '@components/AutocompleteField2'
+import { subdistrict as subdistrictApi, employee as employeeApi } from '@api/'
 import config from './config'
 
 function Fields(props) {
@@ -13,7 +12,7 @@ function Fields(props) {
     <Fragment>
       <Stack direction="row">
         <Stack flex={1}>
-          <Grid rowSpacing={4} columnSpacing={4} p={4} container>
+          <Grid rowSpacing={4} columnSpacing={4} p={2} container>
             <Grid xs={12} md={6} lg={6} item>
               <TextFieldAlphaNumeric name="name" label="Nama Garasi" disabled={disabled} />
             </Grid>
@@ -25,7 +24,7 @@ function Fields(props) {
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
               <AutocompleteField
-                name="subdistrict_id"
+                name="subdistrict"
                 label="Kelurahan"
                 disabled={disabled}
                 api={subdistrictApi.index}
@@ -34,7 +33,14 @@ function Fields(props) {
               />
             </Grid>
             <Grid xs={12} md={6} lg={6} item>
-              <AutocompleteFieldOfficer label="Penanggung Jawab" />
+              <AutocompleteField
+                name="employee"
+                label="Petugas Lapangan"
+                disabled={disabled}
+                api={employeeApi.index}
+                searchKey="name"
+                getOptionLabel={(option) => option.name}
+              />
             </Grid>
           </Grid>
         </Stack>

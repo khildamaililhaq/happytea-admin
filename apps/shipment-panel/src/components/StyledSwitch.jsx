@@ -50,7 +50,7 @@ const Root = styled('span')`
     }
 
     .${switchUnstyledClasses.track} {
-      background: #007fff;
+      background: #66bb6a;
     }
   }
 
