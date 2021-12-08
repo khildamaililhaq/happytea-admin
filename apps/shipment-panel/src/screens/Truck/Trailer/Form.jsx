@@ -16,6 +16,7 @@ function Form(props) {
   const match = useLgDown()
   return (
     <FormProvider {...methods}>
+      <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>{title}</Typography>
       <Box sx={{ py: 2, px: 2 }}>
         <Grid
           {...(match ? { rowSpacing: 2, pt: 2 } : { columnSpacing: 2, pl: 2 })}

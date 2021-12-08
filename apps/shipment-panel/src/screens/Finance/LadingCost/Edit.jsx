@@ -60,7 +60,7 @@ function Edit() {
   })
 
   return (
-    <FormContainer methods={methods} onSubmit={handleUpdate(id)}>
+    <FormContainer methods={methods} onSubmit={handleUpdate(id)} title={`Ubah ${config.title}`}>
       <Fields disabled={isLoadingUpdate} />
       <FormActionButton />
     </FormContainer>

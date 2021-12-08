@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { destination as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import LonLatPicker from '@components/LonLatPicker'
-import { Grid, ListItemText, Stack } from '@mui/material'
+import { Grid, ListItemText, Stack, Typography } from '@mui/material'
 import { Box } from '@mui/system'
 import FormActionButton from '@components/FormActionButton'
 import FieldSwitch from '@components/FieldSwitch'
@@ -51,6 +51,7 @@ function Edit() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Ubah {config.title}</Typography>
         <Grid container spacing={2}>
           <Grid item xs={12} sm={12} md={4} lg={4} xl={4}>
             <Box sx={sx.mapStyles}>

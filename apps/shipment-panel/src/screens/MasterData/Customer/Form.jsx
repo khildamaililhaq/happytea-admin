@@ -20,6 +20,7 @@ function Form(props) {
   return (
     <FormProvider {...methods}>
       <Box sx={{ py: 2, px: 2 }}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>{title}</Typography>
         <Grid
           {...(match ? { rowSpacing: 2, pt: 2 } : { columnSpacing: 2, pl: 2 })}
           component="form"

@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { driverRequestAccount as api, driver } from '@api'
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import { Button } from '@sanlog/components'
 import { useHistory, useParams } from 'react-router'
 import path from '@config/path'
@@ -32,6 +32,7 @@ function AssignToDriverForm() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Tambah ke Driver</Typography>
         <Stack direction="row" p={2}>
           <StyledPaper>
             <Stack p={2}>

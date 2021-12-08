@@ -5,7 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { driver as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler'
-import { Stack } from '@mui/material'
+import { Stack, Typography } from '@mui/material'
 import StyledPaper from '@components/StyledPaper'
 import flat from 'flat'
 import FormActionButton from '@components/FormActionButton'
@@ -47,6 +47,7 @@ function Edit() {
   return (
     <FormProvider {...methods}>
       <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Ubah {config.title}</Typography>
         <Stack direction="row" p={2}>
           <StyledPaper>
             <Fields disabled={isLoadingUpdate} />
