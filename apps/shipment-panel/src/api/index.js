@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /* eslint-disable consistent-return */
 /* eslint-disable no-unused-vars */
 import Axios from 'axios'
@@ -403,4 +404,14 @@ export const orderManagement = {
     api_with_token.delete(`/transactions/delivery-orders/${id}`, config),
   patch: (id, data, config = {}) =>
     api_with_token.patch(`/transactions/delivery-orders/${id}?_method=patch`, data, config),
+  listQueueTruck: (assignment_id, config = {}) =>
+    api_with_token.get(`/transactions/assignments/queue/trucks/${assignment_id}`, config),
+  createAssignment: (data, config = {}) =>
+    api_with_token.post('/transactions/assignments', data, config),
+  showAssignment: (id, config = {}) =>
+    api_with_token.get(`/transactions/assignments/${id}`, config),
+  updateAssignment: (id, data, config = {}) =>
+    api_with_token.put(`/transactions/assignments/${id}`, data, config),
+  patchAssignment: (id, config = {}) =>
+    api_with_token.patch(`/transactions/assignments/${id}`, config),
 }

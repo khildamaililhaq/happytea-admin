@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import ActionCell from './ActionCell'
+// import ActionCell from './ActionCell'
 
 import FieldLading from './FieldLading'
 import FieldPlant from './FieldPlant'
@@ -13,7 +13,7 @@ const useNestedColums = () => {
       { Header: 'Jenis Muatan', accessor: 'lading', Cell: FieldLading },
       { Header: 'Jumlah Unit', accessor: 'estimation_qty', Cell: FieldUnit },
       { Header: 'Catatan', accessor: 'note', Cell: FieldNote },
-      { id: '_', Header: '', Cell: ActionCell },
+      // { id: '_', Header: '', Cell: ActionCell },
     ],
     []
   )

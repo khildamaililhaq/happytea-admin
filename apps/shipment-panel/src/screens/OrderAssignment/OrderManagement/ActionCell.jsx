@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { Stack, IconButton, Tooltip } from '@mui/material'
 import { memo, Fragment, useContext } from 'react'
 import { Check as CheckIcon, Close as CloseIcon } from '@mui/icons-material'
@@ -67,7 +68,7 @@ const ActionCell = (props) => {
   return (
     <Fragment>
       <Stack direction="row" spacing={0.5} justifyContent="flex-end">
-        {edit && (
+        {/* {edit && (
           <Fragment>
             <Tooltip title="simpan">
               <IconButton size="large" onClick={handleFieldSave}>
@@ -94,7 +95,7 @@ const ActionCell = (props) => {
               </IconButton>
             </Tooltip>
           </Fragment>
-        )}
+        )} */}
       </Stack>
     </Fragment>
   )
