@@ -5,7 +5,7 @@ import useDeepCompareEffect from 'use-deep-compare-effect'
 import { PhotoCamera as PhotoCameraIcon } from '@mui/icons-material'
 
 function FileInput(props) {
-  const { name } = props
+  const { name, label } = props
 
   const { control } = useFormContext()
 
@@ -81,10 +81,16 @@ function FileInput(props) {
       alignItems: 'center',
       backgroundColor: 'rgba(0,0,0,0.1)',
     },
+    label: {
+      fontSize: 22,
+      fontWeight: 'bold',
+      marginBottom: 2,
+    },
   }
 
   return (
     <Fragment>
+      {label && <Typography sx={sx.label}>{label}</Typography>}
       <Box sx={sx.outerBox}>
         <Box sx={sx.cropBox}>
           {display ? (
