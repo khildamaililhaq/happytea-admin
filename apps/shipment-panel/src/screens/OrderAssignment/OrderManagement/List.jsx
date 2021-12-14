@@ -1,12 +1,13 @@
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo, useMemo } from 'react'
-import { useTable, usePagination, useExpanded } from 'react-table'
+import { useTable, usePagination, useExpanded, useSortBy } from 'react-table'
 import { BaseTable } from '@sanlog/components'
 import { orderManagement as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 import StyledPaper from '@components/StyledPaper'
+import useSortQuery from '@lib/useSortQuery'
 //
 import config from './config'
 import useData from './useData'
@@ -46,10 +47,15 @@ function List() {
         pageSize: 10,
       },
       expandSubRows: false,
+      disableMultiSort: true,
+      manualSortBy: true,
     },
+    useSortBy,
     useExpanded,
     usePagination
   )
+
+  useSortQuery(tableProps?.state?.sortBy)
 
   return (
     <Fragment>
@@ -73,7 +79,7 @@ function List() {
             SearchComponent={Search}
             loading={isLoading}
             selectable={false}
-            sortable={false}
+            sortable
             renderRowSubComponent={renderRowSubComponent}
           />
           <TableFooter

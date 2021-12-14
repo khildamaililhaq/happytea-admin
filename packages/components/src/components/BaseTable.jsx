@@ -17,34 +17,8 @@ import {
   Collapse,
 } from '@mui/material'
 import { forwardRef, Fragment } from 'react'
-import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material'
 import { SvgImage } from '@sanlog/components'
 import PerPage from './PerPage'
-
-const TableSortLabelIcon = forwardRef((props, ref) => {
-  return (
-    <Stack {...props} ref={ref} sx={{}}>
-      <Box
-        component={ButtonBase}
-        sx={{
-          borderRadius: '50%',
-          color: (theme) => theme.palette.primary.main,
-        }}
-      >
-        <SvgImage icon={KeyboardArrowUp} fontSize="small" />
-      </Box>
-      <Box
-        component={ButtonBase}
-        sx={{
-          borderRadius: '50%',
-          color: (theme) => theme.palette.grey[400],
-        }}
-      >
-        <SvgImage icon={KeyboardArrowDown} fontSize="small" />
-      </Box>
-    </Stack>
-  )
-})
 
 const sx = {
   tableContainer: { flex: 1, overflow: 'initial', borderRadius: (theme) => theme.spacing(1) },
@@ -135,8 +109,12 @@ function BaseTable(props) {
                   sx={{ ...sx.cell, fontWeight: 'bold' }}
                 >
                   {column.render('Header')}
-                  {sortable && (
-                    <TableSortLabel direction="desc" active IconComponent={TableSortLabelIcon} />
+                  {sortable && column.canSort && (
+                    <TableSortLabel
+                      active={column.isSorted}
+                      direction={column.isSortedDesc ? 'desc' : 'asc'}
+                      {...column.getSortByToggleProps()}
+                    />
                   )}
                 </TableCell>
               ))}

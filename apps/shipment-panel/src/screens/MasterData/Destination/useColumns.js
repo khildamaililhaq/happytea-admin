@@ -8,7 +8,7 @@ const useColumns = () => {
       { Header: 'Name', accessor: 'name' },
       { Header: 'Kode', accessor: 'code' },
       { Header: 'Aktif', accessor: 'is_active', Cell: StatusCell },
-      { id: '_', Header: '', Cell: ActionCell },
+      { id: '_', Header: '', Cell: ActionCell, disableSortBy: true },
     ],
     []
   )
