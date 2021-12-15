@@ -1,12 +1,14 @@
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
-import { useTable, usePagination } from 'react-table'
+import { useTable, usePagination, useSortBy } from 'react-table'
 import { BaseTable } from '@sanlog/components'
 import { driverAllowance as api } from '@api'
 import useTableQuery from '@lib/useTableQuery'
+import usePerPage from '@lib/usePerPage'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 import StyledPaper from '@components/StyledPaper'
+import useSortQuery from '@lib/useSortQuery'
 import config from './config'
 import useData from './useData'
 import useColumns from './useColumns'
@@ -28,11 +30,18 @@ function List() {
       columns,
       data,
       initialState: {
-        pageSize: 10,
+        pageSize: usePerPage(),
       },
+      manualPagination: true,
+      pageCount: parseFloat(meta?.total_page ?? 1),
+      disableMultiSort: true,
+      manualSortBy: true,
     },
+    useSortBy,
     usePagination
   )
+
+  useSortQuery(tableProps?.state?.sortBy)
 
   return (
     <Fragment>
@@ -56,7 +65,7 @@ function List() {
             SearchComponent={Search}
             loading={isLoading}
             selectable={false}
-            sortable={false}
+            sortable
           />
           <TableFooter
             totalPage={meta?.total_page}

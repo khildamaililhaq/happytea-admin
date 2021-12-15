@@ -6,9 +6,9 @@ const useColumns = () => {
     () => [
       { Header: 'Nama', accessor: 'name' },
       { Header: 'Kode', accessor: 'code' },
-      { Header: 'Alamat', accessor: 'subdistrict.name' },
+      { Header: 'Alamat', accessor: 'subdistrict.name', disableSortBy: true },
       { Header: 'Alamat Lengkap', accessor: 'address' },
-      { id: '_', Header: '', Cell: ActionCell },
+      { id: '_', Header: '', Cell: ActionCell, disableSortBy: true },
     ],
     []
   )

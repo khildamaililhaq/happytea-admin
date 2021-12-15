@@ -5,14 +5,14 @@ import { usePositionEnums } from '@components/PositionField'
 const useColumns = () => {
   const columns = useMemo(
     () => [
-      { Header: 'Name', accessor: 'name' },
+      { id: 'name', Header: 'Name', accessor: 'name' },
       { Header: 'NIP', accessor: 'nip' },
       {
         Header: 'Jabatan',
         accessor: 'position',
         Cell: ({ value }) => usePositionEnums().toLabel(value),
       },
-      { id: '_', Header: '', Cell: ActionCell },
+      { id: '_', Header: '', Cell: ActionCell, disableSortBy: true },
     ],
     []
   )

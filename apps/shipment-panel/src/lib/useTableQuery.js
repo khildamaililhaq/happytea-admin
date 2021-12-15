@@ -20,8 +20,21 @@ const useTableQuery = (key, api, extraParams = {}) => {
     return searches
   }, [parse, search])
 
+  const orderParams = useMemo(() => {
+    const parsed = parse(search, { ignoreQueryPrefix: true })
+    let order = parsed?.order ?? []
+    order = order?.length ? { order } : {}
+    return order
+  }, [parse, search])
+
   const result = useQuery(
-    [...key, `per_page: ${perPage}`, `page: ${page}`, `search: ${JSON.stringify(searchesParams)}`],
+    [
+      ...key,
+      `per_page: ${perPage}`,
+      `page: ${page}`,
+      `search: ${JSON.stringify(searchesParams)}`,
+      `order: ${JSON.stringify(orderParams)}`,
+    ],
     async () =>
       (
         await api?.index?.({
@@ -29,6 +42,7 @@ const useTableQuery = (key, api, extraParams = {}) => {
             ...extraParams,
             page,
             limit: perPage,
+            ...orderParams,
             ...searchesParams,
           },
         })
