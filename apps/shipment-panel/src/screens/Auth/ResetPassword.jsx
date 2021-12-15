@@ -1,192 +1,230 @@
-import { Fragment, memo, useState } from 'react'
-import { Typography, Box, TextField, Zoom, Fade } from '@mui/material'
+/* eslint-disable no-unused-expressions */
+import { Fragment, memo, useEffect, useState } from 'react'
+import { Typography, Box, Zoom, TextField, Stack } from '@mui/material'
 import LoadingButton from '@mui/lab/LoadingButton'
+
 import { auth as api } from '@api'
-import { ButtonLink } from '@sanlog/components'
-import { ArrowBack as ArrowBackIcon, VpnKey as KeyIcon } from '@mui/icons-material'
-import { useParams } from 'react-router-dom'
-import useInputLabelProps from '@lib/useInputLabelProps'
-import { useForm, FormProvider } from 'react-hook-form'
+import { useForm, useFormContext } from 'react-hook-form'
 import { useDelay } from '@sanlog/dialog'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useMutation } from 'react-query'
 import useResetError from '@lib/useResetError'
-import path from '@config/path'
+import useAlert from '@lib/useAlert'
+import ResetPasswordImage from '@assets/undraw-my-password.png'
+import SuccesResetPasswordImage from '@assets/undraw-done.png'
+import { Button } from '@sanlog/components'
+import { Link } from 'react-router-dom'
 import sx from './sx'
-import TogglePassword from './TogglePassword'
+import FormWrapper from './FormWrapper'
 
 const schema = yup
   .object({
-    password: yup.string().min(6, 'Password Minimal 6 Karakter').required('Wajib Di Isi'),
-    confirm_password: yup
+    password: yup.string().required('Kata Sandi tidak boleh kosong').min(8, 'minimal 8 karakter'),
+    password_confirmation: yup
       .string()
-      .oneOf([yup.ref('password'), null], 'Konfirmasi Password Tidak Sama'),
+      .required('konfirmasi Kata Sandi tidak boleh kosong')
+      .min(8, 'minimal 8 karakter'),
   })
-  .required('Wajib Di Isi')
+  .required()
 
-function useResetPassword() {
-  const params = useParams()
+const useResetPassword = () => {
   const delay = useDelay()
-  return useMutation(async (values) => {
+  const mutation = useMutation(async (values) => {
     try {
-      await api.resetPassword(params?.key, values)
+      await api.ResetPassword(values)
       await delay(600)
     } catch (e) {
       await delay(600)
       throw e
     }
   })
+
+  return mutation
+}
+
+const Form = ({ isSuccess, mutate, isLoading, alert, isFilled }) => {
+  const {
+    handleSubmit,
+    register,
+    trigger,
+    formState: { errors },
+  } = useFormContext()
+
+  const { ref: passwordRef, ...passwordField } = register('password')
+  const { ref: passwordConfirmationRef, ...passwordConfirmationField } =
+    register('password_confirmation')
+
+  return (
+    <Fragment>
+      <Zoom in={!isSuccess}>
+        <Box
+          component="form"
+          noValidate
+          onSubmit={handleSubmit(mutate)}
+          sx={{ mt: 0, pt: 4, alignItems: 'center', display: 'flex', flexDirection: 'column' }}
+        >
+          <img src={ResetPasswordImage} alt="undraw reset password" height="150px" width="180px" />
+          <Typography
+            variant="h6"
+            fontWeight="bold"
+            marginBottom="16px"
+            textAlign="center"
+            marginTop="40px"
+          >
+            Atur Ulang Kata Sandi
+          </Typography>
+          <Typography fontSize="14px" lineHeight="19px" color="gray" textAlign="center">
+            Silahkan masukkan kata sandi baru Anda menggunakan huruf atau angka minimal 8 karakter.
+          </Typography>
+          <alert.Component style={{ marginTop: '37px' }} />
+          <TextField
+            type="password"
+            disabled={isLoading}
+            required
+            fullWidth
+            autoComplete="off"
+            autoFocus
+            label="Kata Sandi Baru"
+            variant="standard"
+            sx={{ marginTop: '24px' }}
+            InputProps={{
+              inputProps: {
+                spellCheck: false,
+              },
+            }}
+            inputRef={passwordRef}
+            {...passwordField}
+            onChange={(e) => {
+              passwordField?.onChange?.(e)
+              trigger?.(passwordField?.name)
+            }}
+            helperText={
+              errors?.password && (
+                <Typography color="red" variant="caption">
+                  {errors?.password?.message}
+                </Typography>
+              )
+            }
+          />{' '}
+          <TextField
+            disabled={isLoading}
+            required
+            type="password"
+            fullWidth
+            autoComplete="off"
+            autoFocus
+            label="Konfirmasi Kata Sandi"
+            variant="standard"
+            sx={{ marginTop: '24px', marginBottom: '32px' }}
+            InputProps={{
+              inputProps: {
+                spellCheck: false,
+              },
+            }}
+            inputRef={passwordConfirmationRef}
+            {...passwordConfirmationField}
+            onChange={(e) => {
+              passwordConfirmationField?.onChange?.(e)
+              trigger?.(passwordConfirmationField?.name)
+            }}
+            helperText={
+              errors?.password_confirmation && (
+                <Typography color="red" variant="caption">
+                  {errors?.password_confirmation?.message}
+                </Typography>
+              )
+            }
+          />
+          <LoadingButton
+            loading={isLoading}
+            disabled={isLoading || !isFilled}
+            type="submit"
+            fullWidth
+            variant="contained"
+            disableElevation
+            sx={sx.loadingButton}
+            size="large"
+          >
+            Atur Ulang Kata Sandi
+          </LoadingButton>
+        </Box>
+      </Zoom>
+    </Fragment>
+  )
+}
+
+const SuccessView = () => {
+  return (
+    <Stack sx={sx.successViewContainer}>
+      <img
+        src={SuccesResetPasswordImage}
+        alt="undraw reset password"
+        height="150px"
+        width="180px"
+      />
+      <Typography variant="h6" fontWeight="bold" marginTop="40px" marginBottom="16px">
+        Berhasil Mengatur Ulang Kata Sandi!
+      </Typography>
+      <Typography fontSize={14} color="GrayText">
+        Kata sandi Anda telah berhasil diatur ulang. Silahkan masuk menggunakan kata sandi baru
+        Anda.
+      </Typography>
+      <Button
+        variant="contained"
+        color="primary"
+        sx={{ ...sx.loadingButton, marginTop: 2, fontWeight: 'bold' }}
+        component={Link}
+        to="/auth/login"
+        fullWidth
+      >
+        Kembali ke Halaman Masuk
+      </Button>
+    </Stack>
+  )
 }
 
 function ResetPassword() {
-  const [type, setType] = useState('password')
-  const InputLabelProps = useInputLabelProps()
-
-  const { error, mutate, reset, isError, isIdle, isLoading, isSuccess } = useResetPassword()
-
-  const methods = useForm({
-    defaultValues: { password: '', confirm_password: '' },
-    resolver: yupResolver(schema),
-  })
+  const { error, isLoading, isSuccess, mutate, reset, isError } = useResetPassword()
+  const [isFilled, setFilled] = useState(false)
+  const alert = useAlert()
 
   useResetError(error, reset)
 
-  const { errors } = methods.formState
+  const methods = useForm({
+    defaultValues: { password: '', password_confirmation: '' },
+    resolver: yupResolver(schema),
+  })
 
-  const { ref: passwordFieldRef, ...passwordField } = methods.register('password')
-  const { ref: confirmPasswordFieldRef, ...confirmPasswordField } =
-    methods.register('confirm_password')
+  const isPasswordFilled = methods.watch('password') !== ''
+  const isPasswordConfirmationFilled = methods.watch('password_confirmation') !== ''
 
-  const passwordError = errors?.password?.message
-  const confirmPasswordError = errors?.confirm_password?.message
+  useEffect(() => {
+    if (isPasswordFilled && isPasswordConfirmationFilled) {
+      setFilled(true)
+    }
+  }, [isPasswordFilled, isPasswordConfirmationFilled])
+
+  // prettier-ignore
+  useEffect(() => {
+
+    isError && alert.show({
+      autoHide: false,
+      timeout: 6000,
+      severity: 'error',
+      message: error?.response && 'Tidak ada alamat email yang sesuai dengan email yang Anda isi.'})
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isError, isSuccess])
 
   return (
-    <FormProvider {...methods}>
-      <Zoom in>
-        <Box sx={sx.form_container}>
-          <Typography component="h1" variant="h3" sx={sx.title}>
-            {isSuccess && 'Berhasil'}
-            {isLoading && 'Harap Tunggu'}
-            {isError && 'Terjadi Kesalahan'}
-            {isIdle && 'Reset Password'}
-          </Typography>
-          <Typography
-            component="h2"
-            variant="h6"
-            sx={{
-              ...sx.sub_title,
-              textAlign: 'center',
-              ...(isError || passwordError || confirmPasswordError
-                ? { color: (theme) => theme.palette.error.main }
-                : {}),
-            }}
-          >
-            {isSuccess && 'Silahkan Login Dengan Password Baru'}
-            {isLoading && 'Memproses Password Baru'}
-            {isError && error?.response === undefined && error?.message && 'Gangguan Koneksi'}
-            {isError &&
-              error?.response &&
-              (error?.response?.data?.message ?? 'Salah Memasukan Data')}
-            {isIdle && !passwordError && !confirmPasswordError && 'Masukan Password Baru'}
-            {passwordError || confirmPasswordError}
-          </Typography>
-          <Fade in={!!isSuccess} {...(isSuccess ? { timeout: 600 } : {})}>
-            <Box sx={isSuccess ? {} : { display: 'none' }}>
-              <ButtonLink
-                startIcon={<ArrowBackIcon />}
-                variant="contained"
-                to={path.login}
-                disableElevation
-              >
-                Kembali
-              </ButtonLink>
-            </Box>
-          </Fade>
-          <Fade in={!isSuccess}>
-            <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
-              <TextField
-                disabled={isLoading}
-                sx={{ mt: 3 }}
-                required
-                fullWidth
-                label="Password"
-                type={type}
-                id="password"
-                autoComplete="off"
-                InputLabelProps={InputLabelProps}
-                InputProps={{
-                  inputProps: {
-                    spellCheck: false,
-                  },
-                  sx: { mt: 1 },
-                  notched: false,
-                  startAdornment: (
-                    <Fragment>
-                      <KeyIcon color={isLoading ? 'disabled' : 'primary'} sx={sx.start_adornment} />
-                    </Fragment>
-                  ),
-                  endAdornment: (
-                    <TogglePassword
-                      disabled={isLoading}
-                      type={type}
-                      onToggle={() => setType(type === 'password' ? 'type' : 'password')}
-                      sx={sx.end_adornment_button}
-                    />
-                  ),
-                }}
-                inputRef={passwordFieldRef}
-                {...passwordField}
-              />
-              <TextField
-                disabled={isLoading}
-                sx={{ mt: 5 }}
-                required
-                fullWidth
-                label="Konfirmasi Password"
-                type={type}
-                id="confirm_password"
-                autoComplete="off"
-                InputLabelProps={InputLabelProps}
-                InputProps={{
-                  inputProps: {
-                    spellCheck: false,
-                  },
-                  sx: { mt: 1 },
-                  notched: false,
-                  startAdornment: (
-                    <Fragment>
-                      <KeyIcon color={isLoading ? 'disabled' : 'primary'} sx={sx.start_adornment} />
-                    </Fragment>
-                  ),
-                  endAdornment: (
-                    <TogglePassword
-                      disabled={isLoading}
-                      type={type}
-                      onToggle={() => setType(type === 'password' ? 'type' : 'password')}
-                      sx={sx.end_adornment_button}
-                    />
-                  ),
-                }}
-                inputRef={confirmPasswordFieldRef}
-                {...confirmPasswordField}
-              />
-              <LoadingButton
-                loading={isLoading}
-                type="submit"
-                fullWidth
-                variant="contained"
-                disableElevation
-                sx={sx.login_button}
-                size="large"
-              >
-                Simpan
-              </LoadingButton>
-            </Box>
-          </Fade>
-        </Box>
-      </Zoom>
-    </FormProvider>
+    <FormWrapper methods={methods}>
+      {isSuccess ? (
+        <SuccessView />
+      ) : (
+        <Form alert={alert} isLoading={isLoading} mutate={mutate} isFilled={isFilled} />
+      )}
+    </FormWrapper>
   )
 }
 
