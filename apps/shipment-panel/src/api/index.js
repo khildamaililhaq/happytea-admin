@@ -203,6 +203,8 @@ export const truck = {
   update: (id, data, config = {}) =>
     api_with_token.post(`/masters/trucks/${id}?_method=put`, data, config),
   destroy: (id, config = {}) => api_with_token.delete(`/masters/trucks/${id}`, config),
+  patch: (id, data, config = {}) =>
+    api_with_token.patch(`/masters/trucks/${id}?_method=patch`, data, config),
 }
 
 export const route_trip = {

@@ -18,6 +18,9 @@ function Fields(props) {
     <Fragment>
       <Grid rowSpacing={4} columnSpacing={4} p={4} container>
         <Grid xs={12} md={6} lg={4} item>
+          <TextFieldAlphaNumeric name="id_truck" label="ID Truck" disabled={disabled} />
+        </Grid>
+        <Grid xs={12} md={6} lg={4} item>
           <DestinationField />
         </Grid>
         <Grid xs={12} md={6} lg={4} item>

@@ -31,24 +31,62 @@ function Form(props) {
             sx={{ justifyContent: 'center', alignItems: 'flex-start' }}
             item
           >
-            <StyledPaper>
-              <Stack
-                sx={{
-                  flex: 1,
-                  borderRadius: 3,
-                  height: 400,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-                component={Stack}
-                variant="outlined"
-              >
-                <FileInput name="pic" />
-                <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
-                  Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
-                </Typography>
-              </Stack>
-            </StyledPaper>
+            <Stack direction="column" spacing={2}>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="pic" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="vehicle_registration_image" label="SRUT" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="kir_image" label="KIR" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
+            </Stack>
           </Grid>
           <Grid
             xs={12}
