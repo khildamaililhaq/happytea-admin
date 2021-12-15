@@ -1,3 +1,4 @@
+/* eslint-disable prefer-destructuring */
 import { useMemo } from 'react'
 import { useDia } from '@sanlog/dialog'
 import { useTheme } from '@mui/material'
@@ -44,13 +45,25 @@ function useConfirm(title, mutateAsync) {
           })
         } catch (e) {
           delay()
+          let errorMessage = 'Data Yang Anda Masukan Salah'
+          try {
+            errorMessage = e?.response?.data?.errors
+            errorMessage = Object.values(errorMessage)[0]
+          } catch (_e) {
+            //
+            errorMessage = 'Data Yang Anda Masukan Salah'
+          }
           const subTitle =
             {
-              422: 'Mohon Periksa Data Yang Anda Masukan',
+              422: errorMessage,
               404: 'Data Tidak Ditemukan',
-            }?.[e?.response?.status] ?? 'Kesalahan Server'
+              500: 'Silahkan Hubungi Admin',
+            }?.[e?.response?.status] ?? 'Silahkan Hubungi Admin'
           await fire({
-            title: 'Terjadi Kesalahan',
+            title:
+              { 422: 'Mohon Periksa Data Yang Anda Masukan', 404: 'Mohon Maaf' }?.[
+                e?.response?.status
+              ] ?? 'Terjadi Kesalahan Sistem',
             subTitle,
             icon: 'error',
             confirmText: 'OK',
