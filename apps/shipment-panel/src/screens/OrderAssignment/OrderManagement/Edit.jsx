@@ -40,7 +40,7 @@ function Edit() {
           },
           plant: {
             id: _item?.plant_id,
-            name: _item?.plant?.name,
+            name: `${_item?.plant?.alias} - ${_item?.plant?.name}`,
           },
           note: _item?.note,
           estimation_qty: _item?.estimation_qty,

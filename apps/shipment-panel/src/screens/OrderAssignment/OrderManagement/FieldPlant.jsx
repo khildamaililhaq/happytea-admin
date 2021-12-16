@@ -10,7 +10,7 @@ const FieldCell = ({ edit, defaultValue, disabled, name }) => {
   const label = watch(name)?.name || defaultValue?.name
   return (
     <Fragment>
-      {edit ? (
+      {!edit ? (
         <AutocompleteField
           name={name}
           label="Nama Plant"

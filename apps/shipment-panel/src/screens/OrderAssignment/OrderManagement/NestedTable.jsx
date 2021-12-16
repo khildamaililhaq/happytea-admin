@@ -6,6 +6,7 @@ import sx from './sx'
 
 const Row = ({ field, nestedFieldName, index, handleRemove, columns }) => {
   const { register } = useFormContext()
+  // eslint-disable-next-line no-unused-vars
   const { isAdd } = useContext(context)
   const [edit, setEdit] = useState(isAdd)
   const [hidden, setHidden] = useState(false)

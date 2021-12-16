@@ -7,13 +7,62 @@ function useDefaultValues() {
 
   return useMemo(() => {
     const values = {
-      order_date: '',
+      order_date: new Date(),
       customer_id: '',
       customer_name: '',
       destination_id: '',
       destination_name: '',
-      order_type: '',
-      details: [],
+      order_type: 'REG',
+      details: [
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+        {
+          id: '',
+          plant: '',
+          destination: '',
+          estimation_qty: 0,
+          note: '',
+          _destroy: false,
+        },
+      ],
     }
     return {
       ...values,

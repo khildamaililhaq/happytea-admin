@@ -1,6 +1,11 @@
-import { Stack, Typography } from '@mui/material'
-import { memo, useMemo, useState } from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable no-unused-vars */
+import { Stack, Typography, CircularProgress } from '@mui/material'
+import { memo, useEffect, useMemo, useState } from 'react'
 import { useFieldArray, useFormContext } from 'react-hook-form'
+import { useQuery } from 'react-query'
+import { plant as plantApi } from '@api'
+import { Box } from '@mui/system'
 import AddButton from './AddButton'
 import useNestedColumns from './useNestedColumns'
 import NestedTable from './NestedTable'
@@ -8,9 +13,9 @@ import config from './config'
 import { Provider } from './context'
 
 function List() {
-  const { control } = useFormContext()
-  const [rowEditing, setRowEditing] = useState(false)
-  const [isAdd, setAdd] = useState(false)
+  const { control, setValue } = useFormContext()
+  const [rowEditing, setRowEditing] = useState(true)
+  const [isAdd, setAdd] = useState(true)
   const { fields, append, remove } = useFieldArray({
     control,
     name: config.nestedFieldName,
@@ -41,6 +46,29 @@ function List() {
     [isAdd, rowEditing]
   )
 
+  const plants = useQuery(
+    ['plants'],
+    () => plantApi.index({ params: { 'order[0][key]': 'alias', 'order[0][value]': 'asc' } }),
+    {
+      enabled: false,
+      onSuccess: (res) => {
+        // eslint-disable-next-line no-shadow
+        const { data } = res
+
+        data?.data?.map((item, index) =>
+          setValue(`${config.nestedFieldName}[${index}].plant`, {
+            id: item?.id,
+            name: `${item?.alias} - ${item?.name}`,
+          })
+        )
+      },
+    }
+  )
+
+  useEffect(() => {
+    plants.refetch()
+  }, [])
+
   return (
     <Provider value={value}>
       <Stack flex={1}>
@@ -49,22 +77,28 @@ function List() {
             <Typography variant="h6" fontWeight="bold">
               Daftar Plant / Penjemputan
             </Typography>
-            <AddButton
+            {/* <AddButton
               label="Tambah Plant"
               disabled={rowEditing || isAdd}
               onClick={() => {
                 setAdd(true)
                 append(emptyRow)
               }}
-            />
+            /> */}
           </Stack>
         </Stack>
-        <NestedTable
-          columns={columns}
-          fields={data}
-          handleRemove={remove}
-          nestedFieldName={config.nestedFieldName}
-        />
+        {plants.isFetching ? (
+          <Box display="flex" justifyContent="center">
+            <CircularProgress size={24} />
+          </Box>
+        ) : (
+          <NestedTable
+            columns={columns}
+            fields={data}
+            handleRemove={remove}
+            nestedFieldName={config.nestedFieldName}
+          />
+        )}
       </Stack>
     </Provider>
   )

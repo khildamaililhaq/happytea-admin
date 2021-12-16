@@ -39,6 +39,7 @@ const path = {
   masterDriver: `${secured_root}/driver`,
   driverRequestAccount: `${secured_root}/driver-request-account`,
   order: `${secured_root}/order`,
+  assignment: `${secured_root}/order`,
   queue: `${secured_root}/queue`,
   monitoringOverview: `${secured_root}/monitoring/overview`,
   monitoringVehicleRoute: `${secured_root}/monitoring/vehicle-route`,

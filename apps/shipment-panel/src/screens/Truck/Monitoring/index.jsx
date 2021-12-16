@@ -1,7 +1,7 @@
 import { Grid, Stack, Typography } from '@mui/material'
 import React from 'react'
 import config from './config'
-import List from './List'
+import List from './TruckList/List'
 // import MapIndicator from './MapIndicator'
 import MapViewer from './MapViewer'
 

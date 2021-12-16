@@ -37,7 +37,7 @@ const sx = {
     height: 57,
     borderBottom: '1px solid rgba(0,0,0,0.0375)',
     fontWeight: 'bold',
-    width: '33.33333%',
+    width: '25%',
   },
 }
 
