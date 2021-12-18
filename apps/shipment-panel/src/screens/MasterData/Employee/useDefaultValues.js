@@ -25,7 +25,7 @@ function useDefaultValues() {
         marital_status: '',
         religion: '',
         gender: '',
-        pic: '',
+        photo: '',
         has_user: false,
         user: {
           id: '',

@@ -1,0 +1,377 @@
+[
+  {
+      "id": 1,
+      "name": "master.employees.index",
+      "title": "Menu Master Karyawan"
+  },
+  {
+      "id": 2,
+      "name": "master.employees.show",
+      "title": "Lihat Master Karyawan"
+  },
+  {
+      "id": 3,
+      "name": "master.employees.store",
+      "title": "Buat Master Karyawan"
+  },
+  {
+      "id": 4,
+      "name": "master.employees.update",
+      "title": "Ubah Master Karyawan"
+  },
+  {
+      "id": 5,
+      "name": "master.employees.destroy",
+      "title": "Hapus Master Karyawan"
+  },
+  {
+      "id": 6,
+      "name": "master.customers.index",
+      "title": "Menu Master Customer"
+  },
+  {
+      "id": 7,
+      "name": "master.customers.show",
+      "title": "Lihat Master Customer"
+  },
+  {
+      "id": 8,
+      "name": "master.customers.store",
+      "title": "Buat Master Customer"
+  },
+  {
+      "id": 9,
+      "name": "master.customers.update",
+      "title": "Ubah Master Customer"
+  },
+  {
+      "id": 10,
+      "name": "master.customers.destroy",
+      "title": "Hapus Master Customer"
+  },
+  {
+      "id": 11,
+      "name": "master.destinations.index",
+      "title": "Menu Master Tujuan"
+  },
+  {
+      "id": 12,
+      "name": "master.destinations.show",
+      "title": "Lihat Master Tujuan"
+  },
+  {
+      "id": 13,
+      "name": "master.destinations.store",
+      "title": "Buat Master Tujuan"
+  },
+  {
+      "id": 14,
+      "name": "master.destinations.update",
+      "title": "Ubah Master Tujuan"
+  },
+  {
+      "id": 15,
+      "name": "master.destinations.destroy",
+      "title": "Hapus Master Tujuan"
+  },
+  {
+      "id": 16,
+      "name": "master.plants.index",
+      "title": "Menu Master Plant"
+  },
+  {
+      "id": 17,
+      "name": "master.plants.show",
+      "title": "Lihat Master Plant"
+  },
+  {
+      "id": 18,
+      "name": "master.plants.store",
+      "title": "Buat Master Plant"
+  },
+  {
+      "id": 19,
+      "name": "master.plants.update",
+      "title": "Ubah Master Plant"
+  },
+  {
+      "id": 20,
+      "name": "master.plants.destroy",
+      "title": "Hapus Master Plant"
+  },
+  {
+      "id": 21,
+      "name": "master.garages.index",
+      "title": "Menu Master Garasi"
+  },
+  {
+      "id": 22,
+      "name": "master.garages.show",
+      "title": "Lihat Master Garasi"
+  },
+  {
+      "id": 23,
+      "name": "master.garages.store",
+      "title": "Buat Master Garasi"
+  },
+  {
+      "id": 24,
+      "name": "master.garages.update",
+      "title": "Ubah Master Garasi"
+  },
+  {
+      "id": 25,
+      "name": "master.garages.destroy",
+      "title": "Hapus Master Garasi"
+  },
+  {
+      "id": 26,
+      "name": "master.ladings.index",
+      "title": "Menu Master Lading"
+  },
+  {
+      "id": 27,
+      "name": "master.ladings.show",
+      "title": "Lihat Master Lading"
+  },
+  {
+      "id": 28,
+      "name": "master.ladings.store",
+      "title": "Buat Master Lading"
+  },
+  {
+      "id": 29,
+      "name": "master.ladings.update",
+      "title": "Ubah Master Lading"
+  },
+  {
+      "id": 30,
+      "name": "master.ladings.destroy",
+      "title": "Hapus Master Lading"
+  },
+  {
+      "id": 31,
+      "name": "master.roles.index",
+      "title": "Menu Master Role"
+  },
+  {
+      "id": 32,
+      "name": "master.roles.show",
+      "title": "Lihat Master Role"
+  },
+  {
+      "id": 33,
+      "name": "master.roles.store",
+      "title": "Buat Master Role"
+  },
+  {
+      "id": 34,
+      "name": "master.roles.update",
+      "title": "Ubah Master Role"
+  },
+  {
+      "id": 35,
+      "name": "master.roles.destroy",
+      "title": "Hapus Master Role"
+  },
+  {
+      "id": 36,
+      "name": "do.management.index",
+      "title": "Menu Manajemen Order"
+  },
+  {
+      "id": 37,
+      "name": "do.management.show",
+      "title": "Lihat Manajemen Order"
+  },
+  {
+      "id": 38,
+      "name": "do.management.store",
+      "title": "Buat Manajemen Order"
+  },
+  {
+      "id": 39,
+      "name": "do.management.update",
+      "title": "Ubah Manajemen Order"
+  },
+  {
+      "id": 40,
+      "name": "do.management.destroy",
+      "title": "Hapus Manajemen Order"
+  },
+  {
+      "id": 41,
+      "name": "truck.monitoring.index",
+      "title": "Menu Monitoring Truk"
+  },
+  {
+      "id": 42,
+      "name": "truck.monitoring.show",
+      "title": "Lihat Monitoring Truk"
+  },
+  {
+      "id": 43,
+      "name": "truck.monitoring.store",
+      "title": "Buat Monitoring Truk"
+  },
+  {
+      "id": 44,
+      "name": "truck.monitoring.update",
+      "title": "Ubah Monitoring Truk"
+  },
+  {
+      "id": 45,
+      "name": "truck.monitoring.destroy",
+      "title": "Hapus Monitoring Truk"
+  },
+  {
+      "id": 46,
+      "name": "truck.trailer.index",
+      "title": "Menu Manajemen Gandengan"
+  },
+  {
+      "id": 47,
+      "name": "truck.trailer.show",
+      "title": "Lihat Manajemen Gandengan"
+  },
+  {
+      "id": 48,
+      "name": "truck.trailer.store",
+      "title": "Buat Manajemen Gandengan"
+  },
+  {
+      "id": 49,
+      "name": "truck.trailer.update",
+      "title": "Ubah Manajemen Gandengan"
+  },
+  {
+      "id": 50,
+      "name": "truck.trailer.destroy",
+      "title": "Hapus Manajemen Gandengan"
+  },
+  {
+      "id": 51,
+      "name": "truck.management.index",
+      "title": "Menu Manajemen Truk"
+  },
+  {
+      "id": 52,
+      "name": "truck.management.show",
+      "title": "Lihat Manajemen Truk"
+  },
+  {
+      "id": 53,
+      "name": "truck.management.store",
+      "title": "Buat Manajemen Truk"
+  },
+  {
+      "id": 54,
+      "name": "truck.management.update",
+      "title": "Ubah Manajemen Truk"
+  },
+  {
+      "id": 55,
+      "name": "truck.management.destroy",
+      "title": "Hapus Manajemen Truk"
+  },
+  {
+      "id": 56,
+      "name": "driver.management.index",
+      "title": "Menu Manajemen Driver"
+  },
+  {
+      "id": 57,
+      "name": "driver.management.show",
+      "title": "Lihat Manajemen Driver"
+  },
+  {
+      "id": 58,
+      "name": "driver.management.store",
+      "title": "Buat Manajemen Driver"
+  },
+  {
+      "id": 59,
+      "name": "driver.management.update",
+      "title": "Ubah Manajemen Driver"
+  },
+  {
+      "id": 60,
+      "name": "driver.management.destroy",
+      "title": "Hapus Manajemen Driver"
+  },
+  {
+      "id": 61,
+      "name": "driver.new_account.index",
+      "title": "Menu Permintaan Akun Baru"
+  },
+  {
+      "id": 62,
+      "name": "driver.new_account.show",
+      "title": "Lihat Permintaan Akun Baru"
+  },
+  {
+      "id": 63,
+      "name": "driver.new_account.store",
+      "title": "Buat Permintaan Akun Baru"
+  },
+  {
+      "id": 64,
+      "name": "driver.new_account.update",
+      "title": "Ubah Permintaan Akun Baru"
+  },
+  {
+      "id": 65,
+      "name": "driver.new_account.destroy",
+      "title": "Hapus Permintaan Akun Baru"
+  },
+  {
+      "id": 66,
+      "name": "finance.driver_allowance.index",
+      "title": "Menu Master Uang Jalan"
+  },
+  {
+      "id": 67,
+      "name": "finance.driver_allowance.show",
+      "title": "Lihat Master Uang Jalan"
+  },
+  {
+      "id": 68,
+      "name": "finance.driver_allowance.store",
+      "title": "Buat Master Uang Jalan"
+  },
+  {
+      "id": 69,
+      "name": "finance.driver_allowance.update",
+      "title": "Ubah Master Uang Jalan"
+  },
+  {
+      "id": 70,
+      "name": "finance.driver_allowance.destroy",
+      "title": "Hapus Master Uang Jalan"
+  },
+  {
+      "id": 71,
+      "name": "finance.lading_cost.index",
+      "title": "Menu Master Harga Muatan"
+  },
+  {
+      "id": 72,
+      "name": "finance.lading_cost.show",
+      "title": "Lihat Master Harga Muatan"
+  },
+  {
+      "id": 73,
+      "name": "finance.lading_cost.store",
+      "title": "Buat Master Harga Muatan"
+  },
+  {
+      "id": 74,
+      "name": "finance.lading_cost.update",
+      "title": "Ubah Master Harga Muatan"
+  },
+  {
+      "id": 75,
+      "name": "finance.lading_cost.destroy",
+      "title": "Hapus Master Harga Muatan"
+  }
+]

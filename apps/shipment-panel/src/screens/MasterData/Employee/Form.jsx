@@ -43,7 +43,7 @@ function Form(props) {
                 }}
                 variant="outlined"
               >
-                <FileInput name="pic" />
+                <FileInput name="photo" />
                 <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
                   Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
                 </Typography>

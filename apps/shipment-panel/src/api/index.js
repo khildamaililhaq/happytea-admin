@@ -1,6 +1,4 @@
-/* eslint-disable max-len */
-/* eslint-disable consistent-return */
-/* eslint-disable no-unused-vars */
+/* eslint-disable no-console */
 import Axios from 'axios'
 import env from '@config/env'
 import store from '@lib/store'
@@ -9,6 +7,8 @@ import toSearchParams from '@lib/toSearchParams'
 import * as cookies from '@lib/cookies'
 import { logInAction, logOutAction } from '@lib/auth/authSlice'
 import qs from 'qs'
+
+import { temporaryInterceptor } from '@lib/rolePermission'
 
 export { default as toFormData } from '@lib/toFormData'
 
@@ -55,6 +55,7 @@ const refresh = (data, config = {}) =>
     }
   )
 
+// eslint-disable-next-line no-unused-vars
 const handleAuthError = async (_error) => {
   const config = _error?.config
   const refresh_token = cookies.getRefreshToken()
@@ -115,7 +116,7 @@ const handleError = async (error) => {
 const api_with_token = api
 
 api_with_token.interceptors.request.use(setBearerToken, identity)
-api_with_token.interceptors.response.use(identity, handleError)
+api_with_token.interceptors.response.use(temporaryInterceptor, handleError)
 
 export const auth = {
   //
@@ -132,9 +133,8 @@ export const auth = {
       config
     ),
 
-  //
-  refresh: (data, config = {}) =>
-    api.post(
+  refresh: async (data, config = {}) => {
+    const res = await api.post(
       'token',
       toSearchParams({
         ...data,
@@ -149,9 +149,10 @@ export const auth = {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
       }
-    ),
+    )
+    return res
+  },
 
-  //
   forgotPassword: (data, config = {}) =>
     api.post(
       'auth/forgot',
@@ -161,7 +162,6 @@ export const auth = {
       config
     ),
 
-  //
   resetPassword: (key, data, config = {}) =>
     api.post(
       `auth/reset-password/${key}`,
@@ -170,6 +170,11 @@ export const auth = {
       },
       config
     ),
+
+  me: () =>
+    api.get('auth/me', {
+      headers: {},
+    }),
 }
 
 export const driver = {

@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 import qs from 'qs'
 import usePerPage from './usePerPage'
 
-const useTableQuery = (key, api, extraParams = {}) => {
+const useTableQuery = (key, api, extraParams = {}, options = {}) => {
   const { parse } = qs
   const { search } = useLocation()
   const { params } = useQueryString()
@@ -47,7 +47,7 @@ const useTableQuery = (key, api, extraParams = {}) => {
           },
         })
       )?.data ?? [],
-    { keepPreviousData: true }
+    { ...options, keepPreviousData: true }
   )
   return result
 }

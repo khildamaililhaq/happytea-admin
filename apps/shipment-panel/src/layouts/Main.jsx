@@ -1,6 +1,5 @@
 import { Stack, Paper, IconButton, SwipeableDrawer, Zoom } from '@mui/material'
 import { ProfileMenu, Content, NotificationPanel } from '@sanlog/components'
-import menus from '@config/menus'
 import Menus from '@components/Menus'
 import useAuth from '@lib/auth/useAuth'
 import useUi from '@lib/ui/useUi'
@@ -9,6 +8,7 @@ import uiConfig from '@config/ui'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
 import NotificationsIcon from '@mui/icons-material/Notifications'
+import menus from '@config/menus'
 
 const sx = {
   outer: { width: '100%', height: '100vh', position: 'relative' },
