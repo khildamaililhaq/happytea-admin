@@ -419,4 +419,8 @@ export const orderManagement = {
     api_with_token.put(`/transactions/assignments/${id}`, data, config),
   patchAssignment: (id, config = {}) =>
     api_with_token.patch(`/transactions/assignments/${id}`, config),
+  createShipment: (data, config = {}) =>
+    api_with_token.post('/transactions/shipments', data, config),
+  confirmShipment: (truck_id, config) =>
+    api_with_token.get(`/transactions/shipments/show-confirm/${truck_id}`, config),
 }

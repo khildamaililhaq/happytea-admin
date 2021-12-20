@@ -20,7 +20,7 @@ const AssignmentButton = (props) => {
         if (res.status === 200) {
           const { id } = res?.data
 
-          history.push(`${path}/${original?.id}/${id}/${assignmentPathName}`)
+          history.push(`${path}/${original?.id}/${assignmentPathName}/${id}`)
         }
       },
     }
