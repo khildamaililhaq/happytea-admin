@@ -7,7 +7,7 @@ module.exports = (shipit) => {
   shipit.initConfig({
     default: {
       workspace: '/tmp/shipment-panel',
-      repositoryUrl: 'git@ekacita.gitlab.com:ekacita/sanlog/shipment-panel.git',
+      repositoryUrl: 'git@gitlab.com:ekacita/sanlog/shipment-panel.git',
       ignores: ['node_modules'],
       keepReleases: 5,
       keepWorkspace: false,
@@ -59,52 +59,8 @@ module.exports = (shipit) => {
   })
 
   // eslint-disable-next-line max-len
-  shipit.blTask('install', () => shipit.remote(`cd ${shipit.releasePath} && npm install`))
+  shipit.blTask('install', () =>
+    shipit.remote(`cd ${shipit.releasePath} && npm install && npm run build`)
+  )
   shipit.on('updated', () => shipit.start('install'))
 }
-
-// backup shipit
-
-// const currentPath = '/tmp/sanlog-panel'
-//
-// module.exports = (shipit) => {
-//   // eslint-disable-next-line global-require
-//   require('shipit-deploy')(shipit)
-//   // eslint-disable-next-line global-require
-//   require('shipit-shared')(shipit)
-// }
-//
-// shipit.initConfig({
-//   default: {
-//     deployTo: '/var/www/test/shipment-panel',
-//     repositoryUrl: 'git@ekacita.gitlab.com:ekacita/sanlog/shipment-panel.git',
-//     ignores: ['.git', 'node_modules'],
-//     keepRelease: 10,
-//     workspace: currentPath,
-//     rsync: ['--del'],
-//     shared: {
-//       overwrite: true,
-//       dirs: ['node_modules'],
-//     },
-//   },
-//   // Staging Server
-//   staging: {
-//     branch: 'development',
-//     servers: [
-//       {
-//         host: '139.162.5.250',
-//         user: 'deploy',
-//       },
-//     ],
-//   },
-//   // Production Server
-//   production: {
-//     branch: 'production',
-//     servers: [
-//       {
-//         host: '1.2.3.4',
-//         user: 'deploy',
-//       },
-//     ],
-//   },
-// })
