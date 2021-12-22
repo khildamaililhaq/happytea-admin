@@ -4,9 +4,10 @@ import { useQuery } from 'react-query'
 import { useForm } from 'react-hook-form'
 import { role as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
-import useUpdateHandler from '@lib/useUpdateHandler'
+import useUpdateHandler from '@lib/useUpdateHandlerNoTransform'
 import FormActionButton from '@components/FormActionButton'
 import FormContainer from '@components/FormContainer'
+import { useTemporaryHandler } from '@lib/rolePermission'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 import config from './config'
@@ -19,8 +20,11 @@ function Edit() {
 
   const resolver = useResolver()
 
+  // const { update: apiUpdate } = api
+  const temporaryHandler = useTemporaryHandler()
+
   const { handler: handleUpdate, isLoading: isLoadingUpdate } = useUpdateHandler(
-    api?.update,
+    temporaryHandler,
     `Anda Akan Mengubah ${config.title}`,
     defaultValues
   )

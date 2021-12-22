@@ -2,3 +2,4 @@ upgrade: true
 reject:
   - react-router-dom
   - react-scripts
+  - '@types/node'

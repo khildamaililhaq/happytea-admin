@@ -8,8 +8,6 @@ function useDefaultValues() {
   return useMemo(() => {
     const values = {
       name: '',
-      guard_name: '',
-      group: '',
       permissions: [],
     }
     return {

@@ -18,6 +18,7 @@ import { ReactQueryDevtools } from 'react-query/devtools'
 import 'dayjs/locale/id'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
+import { TemporaryRolePermissionProvider } from '@lib/rolePermission'
 // import pluralGetSet from 'dayjs/plugin/pluralGetSet'
 // import toObject from 'dayjs/plugin/toObject'
 // import objectSupport from 'dayjs/plugin/objectSupport'
@@ -35,25 +36,27 @@ function App() {
   return (
     <StrictMode>
       <CssBaseline />
-      <ReduxProvider store={store}>
-        <QueryClientProvider client={queryClient}>
-          <ThemeProvider theme={theme}>
-            <LocalizationProvider dateAdapter={AdapterDayjs} dateLibInstance={dayjs} locale="id">
-              <BrowserRouter>
-                <HtmlHeader />
-                <AuthGateway>
-                  <DiaProvider>
-                    <SnackbarProvider>
-                      <Screens />
-                    </SnackbarProvider>
-                  </DiaProvider>
-                </AuthGateway>
-              </BrowserRouter>
-            </LocalizationProvider>
-          </ThemeProvider>
-          <ReactQueryDevtools initialIsOpen={false} />
-        </QueryClientProvider>
-      </ReduxProvider>
+      <TemporaryRolePermissionProvider>
+        <ReduxProvider store={store}>
+          <QueryClientProvider client={queryClient}>
+            <ThemeProvider theme={theme}>
+              <LocalizationProvider dateAdapter={AdapterDayjs} dateLibInstance={dayjs} locale="id">
+                <BrowserRouter>
+                  <HtmlHeader />
+                  <AuthGateway>
+                    <DiaProvider>
+                      <SnackbarProvider>
+                        <Screens />
+                      </SnackbarProvider>
+                    </DiaProvider>
+                  </AuthGateway>
+                </BrowserRouter>
+              </LocalizationProvider>
+            </ThemeProvider>
+            <ReactQueryDevtools initialIsOpen={false} />
+          </QueryClientProvider>
+        </ReduxProvider>
+      </TemporaryRolePermissionProvider>
     </StrictMode>
   )
 }
