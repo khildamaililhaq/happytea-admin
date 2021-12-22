@@ -27,6 +27,9 @@ function useDefaultValues() {
       email_tms: '',
       username_tms: '',
       password_tms: '',
+      photo: '',
+      driving_license_image: '',
+      vaccine_card_image: '',
     }
     return {
       ...values,
