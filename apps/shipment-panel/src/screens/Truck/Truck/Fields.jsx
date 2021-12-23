@@ -9,6 +9,7 @@ import TextFieldAlpha from '@components/TextFieldAlpha'
 import TextFieldAlphaNumeric from '@components/TextFieldAlphaNumeric'
 import TextFieldImei from '@components/TextFieldImei'
 import TextFieldGPS from '@components/TextFieldGPS'
+import SwitchField from '@components/SwitchField'
 import TruckCategoriesField from './TruckCategoriesField'
 import config from './config'
 
@@ -123,12 +124,16 @@ function Fields(props) {
         <Grid xs={12} md={6} lg={4} item>
           <DateField name="gps_sub_end" label="GPS END" disabled={disabled} />
         </Grid>
-        {/* <Grid xs={12} md={6} lg={4} item>
-          <TextField name="long" label="Long" disabled={disabled} />
-        </Grid>
+        <Grid
+          component={Divider}
+          item
+          flexItem
+          xs={12}
+          sx={{ '&.MuiGrid-item': { ml: 2, p: 2 } }}
+        />
         <Grid xs={12} md={6} lg={4} item>
-          <TextField name="lat" label="Lat" disabled={disabled} />
-        </Grid> */}
+          <SwitchField name="is_active" label="Aktif" />
+        </Grid>
       </Grid>
     </Fragment>
   )

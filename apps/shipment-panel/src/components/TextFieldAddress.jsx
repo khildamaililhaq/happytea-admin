@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import TextFieldRegex from './TextFieldRegex'
 
 function TextFieldAddress(props) {

@@ -15,7 +15,9 @@ import useData from './useData'
 import Search from './Search'
 
 function List() {
-  const result = useTableQuery([config.name, 'list'], api)
+  const result = useTableQuery([config.name, 'list'], api, {
+    includes: ['employee'],
+  })
 
   const { isLoading, isFetching } = result
 

@@ -7,6 +7,9 @@ const useColumns = () => {
     () => [
       { id: 'name', Header: 'Name', accessor: 'name' },
       { Header: 'NIP', accessor: 'nip' },
+      { Header: 'HP', accessor: 'phone_number' },
+      { Header: 'Email', accessor: 'email' },
+      { Header: 'Role', accessor: 'user.role.name', disableSortBy: true },
       {
         Header: 'Jabatan',
         accessor: 'position',

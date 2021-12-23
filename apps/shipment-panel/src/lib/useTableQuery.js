@@ -34,6 +34,7 @@ const useTableQuery = (key, api, extraParams = {}, options = {}) => {
       `page: ${page}`,
       `search: ${JSON.stringify(searchesParams)}`,
       `order: ${JSON.stringify(orderParams)}`,
+      JSON.stringify(extraParams),
     ],
     async () =>
       (

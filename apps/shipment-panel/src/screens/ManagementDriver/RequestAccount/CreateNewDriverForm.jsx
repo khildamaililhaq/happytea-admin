@@ -5,18 +5,22 @@ import { FormProvider, useForm } from 'react-hook-form'
 import { driverRequestAccount as api } from '@api'
 import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandler4'
-import { Stack, Typography } from '@mui/material'
-import { Button } from '@sanlog/components'
-import { useHistory } from 'react-router'
-import path from '@config/path'
+import { Stack, Typography, Grid, useMediaQuery, useTheme } from '@mui/material'
+import FormActionButton from '@components/FormActionButton'
+import FileInput from '@components/FileInputRounded'
 import StyledPaper from '@components/StyledPaper'
-import Fields from './Fields'
+import Fields from '../Driver/Fields'
 import config from './config'
 import useDefaultValues from './useDefaultValues'
 import useResolver from './useResolver'
 
+function useLgDown() {
+  const theme = useTheme()
+  return useMediaQuery(theme.breakpoints.down('lg'))
+}
+
 function CreateNewDriverForm() {
-  const history = useHistory()
+  const match = useLgDown()
 
   const defaultValues = useDefaultValues()
 
@@ -32,7 +36,7 @@ function CreateNewDriverForm() {
 
   const methods = useForm({ defaultValues, resolver })
 
-  const { reset } = methods
+  const { reset, handleSubmit, register } = methods
 
   const { id } = useParams()
 
@@ -44,29 +48,89 @@ function CreateNewDriverForm() {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
-        <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Tambah Driver Baru</Typography>
-        <Stack direction="row" p={2}>
-          <StyledPaper>
-            <input
-              type="text"
-              value="create_new_driver"
-              name="form_type"
-              {...methods.register('form_type')}
-              hidden
-            />
-            <Fields disabled={isLoadingUpdate} />
-            <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
-              <Button disableElevation onClick={() => history.push(path.driverRequestAccount)}>
-                Batal
-              </Button>
-              <Button color="primary" variant="contained" disableElevation type="submit">
-                Simpan
-              </Button>
+      <Stack direction="column" py={3} px={2}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '24px', mb: 2, mx: 2 }}>
+          Tambah {config.title}
+        </Typography>
+        <Grid
+          {...(match ? { rowSpacing: 2, pt: 2 } : { columnSpacing: 2, pl: 2 })}
+          component="form"
+          container
+          onSubmit={handleSubmit(handleUpdate(id))}
+        >
+          <input
+            type="text"
+            value="create_new_driver"
+            name="form_type"
+            {...register('form_type')}
+            hidden
+          />
+          <Grid lg={3} item>
+            <Stack direction="column" spacing={2}>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="photo" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="driving_license_image" label="SIM" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
+              <StyledPaper>
+                <Stack
+                  sx={{
+                    flex: 1,
+                    borderRadius: 3,
+                    height: 400,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  component={Stack}
+                  variant="outlined"
+                >
+                  <FileInput name="vaccine_card_image" label="Kartu Vaksin" />
+                  <Typography sx={{ px: 5, pt: 2, fontSize: 14, textAlign: 'center' }}>
+                    Diizinkan *.jpeg, *.jpg, *.png, *.gif ukuran maksimal 3,1 MB
+                  </Typography>
+                </Stack>
+              </StyledPaper>
             </Stack>
-          </StyledPaper>
-        </Stack>
-      </form>
+          </Grid>
+          <Grid lg={9} item>
+            <StyledPaper>
+              <Fields disabled={isLoadingUpdate} />
+              <FormActionButton />
+            </StyledPaper>
+          </Grid>
+        </Grid>
+      </Stack>
     </FormProvider>
   )
 }

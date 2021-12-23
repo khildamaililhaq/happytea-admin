@@ -8,7 +8,7 @@ import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 import usePerPage from '@lib/usePerPage'
 import StyledPaper from '@components/StyledPaper'
-import { useFilterExtraParams } from '@components/FilterButton'
+import { useFilterParams } from '@components/FilterButton'
 import useSortQuery from '@lib/useSortQuery'
 import config from './config'
 import useColumns from './useColumns'
@@ -16,8 +16,10 @@ import useData from './useData'
 import Search from './Search'
 
 function List() {
-  const filterExtraParams = useFilterExtraParams()
-  const result = useTableQuery([config.name, 'list'], api, { ...filterExtraParams() })
+  const filters = useFilterParams()
+  const extraParams = {}
+  extraParams.filters = filters
+  const result = useTableQuery([config.name, 'list'], api, extraParams)
 
   const { isLoading, isFetching } = result
 

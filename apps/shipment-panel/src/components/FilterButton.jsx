@@ -1,5 +1,6 @@
-import { useState, memo, Fragment, forwardRef, useMemo } from 'react'
+import { useState, memo, Fragment, forwardRef, useCallback, useMemo } from 'react'
 import { FilterList as FilterListIcon, Close as CloseIcon } from '@mui/icons-material'
+import flat from 'flat'
 import {
   IconButton,
   Dialog,
@@ -11,6 +12,8 @@ import {
   Typography,
   Paper,
   TextField as MuiTextField,
+  MenuItem,
+  FormControl,
 } from '@mui/material'
 import { useForm, FormProvider, useFormContext, useWatch } from 'react-hook-form'
 import { useLocation, useHistory } from 'react-router-dom'
@@ -19,47 +22,38 @@ import qs from 'qs'
 function useFilterQuery() {
   const { search } = useLocation()
   const { parse } = qs
-  return useMemo(
-    () => () => {
-      const parsed = parse(search, { ignoreQueryPrefix: true })
-      let filter = parsed?.filter ?? {} // eslint-disable-line
-      return filter
-    },
-    [parse, search]
-  )
+  return useMemo(() => {
+    const parsed = parse(search, { ignoreQueryPrefix: true })
+    const filters = parsed?.filters ?? {}
+    return filters
+  }, [parse, search])
 }
 
-function useFilterExtraParams() {
-  const filterQuery = useFilterQuery()
-  return useMemo(
-    () => () => {
-      const q = filterQuery()
-      const filters = Object.entries(q)?.map(([key, value]) => ({ key, value }))
-      return filters?.length > 0 ? { filters } : {}
-    },
-    [filterQuery]
-  )
+function useFilterParams() {
+  const query = useFilterQuery()
+  return useMemo(() => {
+    const filters = Object.entries(query)?.map(([key, value]) => ({ key, value }))
+    return filters
+  }, [query])
 }
 
 function useFilterHandler() {
   const { push } = useHistory()
   const { search } = useLocation()
   const { parse } = qs
-  return useMemo(
-    () => (data) => {
+  return useCallback(
+    (_data) => {
+      const data = flat(_data)
       const parsed = parse(search, { ignoreQueryPrefix: true })
-      let filter = parsed?.filter ?? []
-      filter = filter?.map?.(({ key, value }) => [key, value]) ?? []
-      filter = Object.fromEntries(filter)
-      // merge filter with new data
-      filter = { ...filter, ...data }
-      // remove empty
-      filter = Object.fromEntries(
-        Object.entries(filter)?.filter?.(([, value]) => value?.length > 0)
+      let filters = parsed?.filters ?? []
+      filters = filters?.map?.(({ key, value }) => [key, value]) ?? []
+      filters = Object.fromEntries(filters)
+      filters = { ...filters, ...data }
+      filters = Object.fromEntries(
+        Object.entries(filters)?.filter?.(([, value]) => value?.length > 0)
       )
-      // to string
-      filter = qs.stringify({ filter }, { arrayFormat: 'indices', encodeValuesOnly: true })
-      push(`?${filter}`)
+      filters = qs.stringify({ filters }, { arrayFormat: 'indices', encodeValuesOnly: true })
+      push(`?${filters}`)
     },
     [parse, push, search]
   )
@@ -69,14 +63,50 @@ function useClearHandler() {
   const { push } = useHistory()
   const { search } = useLocation()
   const { parse } = qs
-  return useMemo(
-    () => () => {
-      let parsed = parse(search, { ignoreQueryPrefix: true })
-      parsed.filter = undefined
-      parsed = qs.stringify({ ...parsed }, { arrayFormat: 'indices', encodeValuesOnly: true })
-      push(`?${parsed}`)
-    },
-    [push, search, parse]
+  return useCallback(() => {
+    let parsed = parse(search, { ignoreQueryPrefix: true })
+    parsed.filters = undefined
+    parsed = qs.stringify({ ...parsed }, { arrayFormat: 'indices', encodeValuesOnly: true })
+    push(`?${parsed}`)
+  }, [push, search, parse])
+}
+
+function Select(props) {
+  const { items, label, name, sx, disabled, ...restProps } = props
+  const { control, register } = useFormContext()
+  const { ref, ...field } = register(name)
+  const value = useWatch({ name, control, disabled })
+  const textFieldProps = {
+    ...restProps,
+  }
+  return (
+    <FormControl fullWidth>
+      <MuiTextField
+        fullWidth
+        sx={{ ...sx }}
+        size="small"
+        {...textFieldProps}
+        disabled={disabled}
+        InputProps={{
+          ...textFieldProps?.InputProps,
+          inputProps: {
+            ...textFieldProps?.inputProps,
+            autoComplete: 'off',
+            spellCheck: 'false',
+          },
+        }}
+        label={label}
+        value={value}
+        inputRef={ref}
+        {...field}
+        select
+      >
+        <MenuItem value="">Pilih {label}</MenuItem>
+        {items.map(([key, d]) => (
+          <MenuItem value={key}>{d}</MenuItem>
+        ))}
+      </MuiTextField>
+    </FormControl>
   )
 }
 
@@ -139,7 +169,7 @@ function FilterButton(props) {
     children,
     onClear = () => null,
     onFilter = () => null,
-    maxWidth = 'sm',
+    maxWidth = 'xs',
     emptyValues = {},
     queryValues = {},
   } = props
@@ -159,7 +189,7 @@ function FilterButton(props) {
   }
 
   const handleEntered = () => {
-    reset(filterQuery())
+    reset(filterQuery)
   }
 
   const handleExit = () => {}
@@ -203,6 +233,6 @@ function FilterButton(props) {
   )
 }
 
-export { TextField, useFilterHandler, useClearHandler, useFilterQuery, useFilterExtraParams }
+export { TextField, useFilterHandler, useClearHandler, useFilterQuery, useFilterParams, Select }
 
 export default memo(FilterButton)
