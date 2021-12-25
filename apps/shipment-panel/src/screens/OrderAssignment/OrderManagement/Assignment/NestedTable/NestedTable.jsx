@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable radix */
 /* eslint-disable no-return-assign */
@@ -24,7 +25,7 @@ import { Fragment, memo, useEffect, useMemo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReactComponent as TruckDeliveryIcon } from '@assets/truck-delivery.svg'
 import { DeleteOutline } from '@mui/icons-material'
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import sx from './sx'
 
 const Row = memo(({ planPickups, pickupIndex }) => {
@@ -91,7 +92,10 @@ const Row = memo(({ planPickups, pickupIndex }) => {
       </TableCell>
       <TableCell sx={{ width }}>
         <Stack direction="row" alignItems="center">
-          <IconButton>
+          <IconButton
+            component={Link}
+            to={`/app/order-assignment/order/shipment/${pickups[pickupIndex].truck_id}`}
+          >
             <TruckDeliveryIcon />
           </IconButton>
           <IconButton onClick={handleRemoveAssignment}>

@@ -26,6 +26,7 @@ const AssignmentTable = () => {
         if (res.status === 200) {
           enqueueSnackbar('Berhasil disimpan', { variant: 'success' })
           queryClient.invalidateQueries('queueTruck')
+          queryClient.invalidateQueries('showAssignment')
         }
       },
     }
