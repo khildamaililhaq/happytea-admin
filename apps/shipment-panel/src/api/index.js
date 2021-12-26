@@ -397,6 +397,7 @@ export const ladingCost = {
 
 export const truckMonitoring = {
   index: (config = {}) => api_with_token.get('/monitorings/trucks', config),
+  generateQr: (config = {}) => api_with_token.post('/monitorings/qr', config),
 }
 
 export const orderManagement = {
