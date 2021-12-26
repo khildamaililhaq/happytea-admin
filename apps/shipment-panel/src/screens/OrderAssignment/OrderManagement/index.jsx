@@ -4,6 +4,7 @@ import List from './List'
 import Create from './Create'
 import Assignment from './Assignment'
 import Shipment from './Shipment'
+import GenerateQRCode from './GenerateQRCode'
 
 function OrderManagement() {
   const { path } = useRouteMatch()
@@ -14,6 +15,7 @@ function OrderManagement() {
       <Route exact path={`${path}/:id`} component={Edit} />
       <Route exact path={`${path}/:do_id/:assignment_name/:id`} component={Assignment} />
       <Route exact path={`${path}/shipment/:truck_id`} component={Shipment} />
+      <Route exact path={`${path}/driver/generate-qr-code`} component={GenerateQRCode} />
     </Switch>
   )
 }
