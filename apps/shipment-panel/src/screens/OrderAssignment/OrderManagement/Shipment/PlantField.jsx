@@ -2,18 +2,14 @@
 import { TextField as MuiTextField, MenuItem, Box, Chip } from '@mui/material'
 import { memo, Fragment, useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
-import { useQuery } from 'react-query'
-import { plant as api } from '@api'
 
 function useRenderOptions() {
   return useMemo(() => {
     return (option) => {
-      const {
-        plant: { id, name },
-      } = option
+      const { id, name, alias } = option
       return (
         <MenuItem key={id} value={id}>
-          {name}
+          {`${alias} - ${name}`}
         </MenuItem>
       )
     }
@@ -39,9 +35,9 @@ function PlantField({ options }) {
           renderValue: (selected) => (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((item) => {
-                const option = options.find((opt) => opt?.plant?.id === item)
+                const option = options.find((opt) => opt?.id === item)
 
-                return <Chip key={option?.plant?.id} label={option?.plant?.name} />
+                return <Chip key={option?.id} label={`${option?.alias} - ${option?.name}`} />
               })}
             </Box>
           ),
