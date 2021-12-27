@@ -23,7 +23,7 @@ const Form = ({ options }) => {
 
   const createShipment = useMutation(
     ['createShipment'],
-    (data) => transactionApi.createAssignment(data),
+    (data) => transactionApi.createShipment(data),
     {
       onSuccess: (res) => {
         if (res.status === 200) {
