@@ -68,41 +68,7 @@ const Shipment = () => {
 
             <TableBase columns={columns} data={shipment?.assignments} />
 
-            <Form
-              options={
-                shipment?.plant_orders || [
-                  {
-                    assignment_pickup_id: 211,
-                    created_at: '2021-12-22T13:24:42.000000Z',
-                    created_by: 1,
-                    deleted_at: null,
-                    deleted_by: null,
-                    estimation_qty: 30,
-                    id: 305,
-                    plant: {
-                      address: 'Jl. otoiskandar dinata, karawang',
-                      alias: 'P2',
-                      code: '1200',
-                      created_at: '2021-11-22T11:34:33.000000Z',
-                      created_by: 1,
-                      customer_id: null,
-                      deleted_at: null,
-                      deleted_by: null,
-                      employee_id: 35,
-                      id: 6,
-                      is_active: true,
-                      lat: '-6.978947',
-                      long: '107.58629',
-                      name: 'PEGANGSAAN',
-                      subdistrict_id: 3273010005,
-                      type: 'plant',
-                      user_id: 21,
-                      plant_id: 6,
-                    },
-                  },
-                ]
-              }
-            />
+            <Form options={shipment?.plants || []} />
           </StyledPaper>
         )}
       </Box>
