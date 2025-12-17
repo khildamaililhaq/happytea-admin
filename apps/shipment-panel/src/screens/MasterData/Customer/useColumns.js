@@ -1,13 +1,15 @@
 import { useMemo } from 'react'
-import ActionCell from '@components/ActionCell'
+import ActionCell from './ActionIndex'
 
 const useColumns = () => {
   const columns = useMemo(
     () => [
-      { Header: 'Nama', accessor: 'name' },
-      { Header: 'Kode', accessor: 'code' },
-      { Header: 'Alamat', accessor: 'subdistrict.name', disableSortBy: true },
-      { Header: 'Alamat Lengkap', accessor: 'address' },
+      { id: 'name', Header: 'Name', accessor: 'name' },
+      { Header: 'HP', accessor: 'phone_number' },
+      { Header: 'OS', accessor: 'outstanding' },
+      { Header: 'Kategori', accessor: 'customer_category_label', disableSortBy: true },
+      { Header: 'Alamat', accessor: 'address', disableSortBy: true },
+      { Header: 'Plant', accessor: 'plant.name', disableSortBy: true },
       { id: '_', Header: '', Cell: ActionCell, disableSortBy: true },
     ],
     []

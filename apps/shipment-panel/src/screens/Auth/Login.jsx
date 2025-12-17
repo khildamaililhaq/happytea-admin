@@ -23,14 +23,14 @@ import { auth as api } from '@api'
 import { useDelay } from '@sanlog/dialog'
 import useResetError from '@lib/useResetError'
 import useDeepCompareEffect from 'use-deep-compare-effect'
-import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
+import SanlogIcon from '@assets/happytea.png'
 import { useSnackbar } from '@sanlog/notistack'
 import useAlert from '@lib/useAlert'
 import sx from './sx'
 
 const schema = yup
   .object({
-    username: yup.string().email('Email tidak valid').required('Email tidak boleh kosong'),
+    phone_number: yup.string().required('Nomor Handphone tidak boleh kosong'),
     password: yup.string().required('Password tidak boleh kosong'),
   })
   .required()
@@ -86,7 +86,7 @@ function Login() {
   useResetError(error, reset)
 
   const methods = useForm({
-    defaultValues: { username: '', password: '' },
+    defaultValues: { phone_number: '', password: '' },
     resolver: yupResolver(schema),
   })
 
@@ -94,7 +94,7 @@ function Login() {
     formState: { errors },
   } = methods
 
-  const isEmailFilled = methods.watch('username') !== ''
+  const isEmailFilled = methods.watch('phone_number') !== ''
   const isPasswordFilled = methods.watch('password') !== ''
 
   useEffect(() => {
@@ -114,7 +114,7 @@ function Login() {
       autoHide: false,
       timeout: 6000,
       severity: 'error',
-      message: error?.response && 'Email Atau Password tidak ditemukan'})
+      message: error?.response && 'Handphone Atau Password tidak ditemukan'})
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isError, isSuccess])
@@ -124,7 +124,7 @@ function Login() {
       <Zoom in appear={false}>
         <Box sx={sx.formContainer}>
           <IconButton sx={sx.logo}>
-            <SanlogIcon />
+            <img src={SanlogIcon} width="180px" alt="Logo" />
           </IconButton>
           <Zoom in={!isSuccess}>
             <Box component="form" noValidate onSubmit={methods.handleSubmit(mutate)} sx={sx.form}>
@@ -135,16 +135,16 @@ function Login() {
                 required
                 fullWidth
                 variant="standard"
-                label="Email"
+                label="Nomor Handphone"
                 autoFocus
                 helperText={
-                  errors?.username && (
+                  errors?.phone_number && (
                     <Typography color="red" variant="caption">
-                      {errors?.username?.message}
+                      {errors?.phone_number?.message}
                     </Typography>
                   )
                 }
-                {...methods.register('username')}
+                {...methods.register('phone_number')}
               />
               <TextField
                 disabled={isLoading || isSuccess}

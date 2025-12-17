@@ -9,7 +9,7 @@ function ModalButton(props) {
   return (
     <Button
       disableElevation
-      color="primary"
+      color="secondary"
       variant="contained"
       startIcon={
         <SvgImage icon={AddIcon} sx={{ color: 'rgba(33, 150, 246, 1)', width: 24, height: 24 }} />

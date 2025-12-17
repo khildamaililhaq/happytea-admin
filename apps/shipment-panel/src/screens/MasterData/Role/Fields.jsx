@@ -5,7 +5,7 @@ import config from './config'
 import PermissionFields from './PermissionFields'
 
 function Fields(props) {
-  const { disabled = false } = props
+  const { disabled = false, isCreate } = props
   return (
     <Fragment>
       <input type="hidden" name="id" />
@@ -21,7 +21,7 @@ function Fields(props) {
           </Stack>
         </Grid>
         <Grid xs={12} md={6} lg={8} item>
-          <PermissionFields />
+          {isCreate && <PermissionFields />}
         </Grid>
       </Grid>
     </Fragment>

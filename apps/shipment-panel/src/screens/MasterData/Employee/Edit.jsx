@@ -50,31 +50,25 @@ function Edit() {
     onSuccess: (values) => {
       const _next_value = {
         name: values.name,
-        join_date: values.join_date,
+        date_of_join: values.date_of_join,
         nip: values.nip,
         position: values.position,
         email: values.email,
         phone_number: values.phone_number,
         identity_number: values.identity_number,
-        subdistrict_id: values.subdistrict_id,
         address: values.address,
-        birth_place: values.birth_place,
-        birth_date: values.birth_date,
-        bank_account_name: values.bank_account_name,
-        bank_account_number: values.bank_account_number,
-        vaccine_status: values.vaccine_status,
-        marital_status: values.marital_status,
-        religion: values.religion,
+        birthplace: values.birthplace,
+        date_of_birth: values.date_of_birth,
+        bank_name: values.bank_number,
+        bank_number: values.bank_number,
+        role_id: values?.role_id ?? '',
+        salary: values.salary,
+        password: values?.password,
         gender: values.gender,
+        photo: values?.photo,
+        plant_id: values?.plant?.id,
         pic: values.pic ?? '',
-        has_user: !!values?.user?.id,
-      }
-      if (values.user?.id) {
-        _next_value.user = {
-          id: values.user?.id,
-          role_id: values.user?.role_id,
-          password: '',
-        }
+        has_user: !!values?.role_id,
       }
       reset(_next_value)
     },
@@ -84,21 +78,13 @@ function Edit() {
     <Form
       title={form_title}
       loading={isLoadingUpdate || isLoadingDestroy}
-      onSubmit={({ has_user, user, ..._value }) => {
+      onSubmit={(value) => {
+        const data = value
+        if (typeof value?.photo === 'string') {
+          delete data.photo
+        }
         const handler = handleUpdate(id)
-        const _user = user
-        if (_user.id === '') delete _user.id
-        return handler(
-          serialize(
-            {
-              ..._value,
-              ...(has_user ? { user: _user } : {}),
-            },
-            {
-              // nullsAsUndefineds: true,
-            }
-          )
-        )
+        return handler(serialize(data, {}))
       }}
       onDelete={handleDestroy(id)}
       {...methods}

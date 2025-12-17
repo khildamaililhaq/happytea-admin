@@ -21,7 +21,6 @@ import Filter from './Filter'
 function List() {
   const filters = useFilterParams()
   const result = useTableQuery([config.name, 'list'], api, {
-    filters: [{ key: 'position', value: 'driver', where: 'not_in' }, ...filters],
     includes: ['user'],
   })
 

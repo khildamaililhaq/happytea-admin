@@ -80,6 +80,18 @@ function ChartCard(props) {
               ],
               hoverOffset: 4,
             },
+            {
+              label: 'My First Datset',
+              labels: ['Red', 'Blue', 'Yellow', 'A'],
+              data: [300, 50, 100, 22],
+              backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(243, 245, 248)',
+              ],
+              hoverOffset: 4,
+            },
           ],
         },
         options: {

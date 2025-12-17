@@ -1,58 +1,96 @@
+/* eslint-disable no-unused-vars */
 import { Stack, IconButton, Tooltip } from '@mui/material'
-import { memo, Fragment } from 'react'
-import { SvgImage } from '@sanlog/components'
+import { memo, Fragment, useContext } from 'react'
 import { Check as CheckIcon, Close as CloseIcon } from '@mui/icons-material'
-import { ReactComponent as EditIcon } from '@assets/edit_icon.svg'
-import { ReactComponent as TrashIcon } from '@assets/trash_icon.svg'
+import EditIcon from '@mui/icons-material/Edit'
+import TrashIcon from '@mui/icons-material/Delete'
+import { useFormContext } from 'react-hook-form'
+import LadingCostContext from './context'
 
-const ActionCell = (...args) => {
-  const [cellProps] = args
-  const rowValues = cellProps?.cell?.row?.original
+const ActionCell = (props) => {
+  const { handleRemove, index, edit, setEdit, nestedFieldName, columns, setHidden } = props
+  const { trigger, setValue, watch } = useFormContext()
+  const { setRowEditing, isAdd, setAdd } = useContext(LadingCostContext)
 
-  const sx = {
-    svg: {
-      color: (theme) => theme.palette.grey[800],
-      width: 18,
-      height: 18,
-    },
+  const fieldName = {
+    ID: `${nestedFieldName}.${index}.id`,
+    PLANT: `${nestedFieldName}.${index}.${columns[0].accessor}`,
+    DESTINATION: `${nestedFieldName}.${index}.${columns[1].accessor}`,
+    COST: `${nestedFieldName}.${index}.${columns[2].accessor}`,
+    DESTROY: `${nestedFieldName}.${index}._destroy`,
+  }
+
+  const isClientDestroy = watch(fieldName.ID) === ''
+  const isApiDestroy = watch(fieldName.ID) !== '' && !isClientDestroy
+
+  const handleFieldSave = async () => {
+    const success = await trigger([fieldName.PLANT, fieldName.DESTINATION, fieldName.COST])
+
+    if (success) {
+      setAdd(false)
+      setRowEditing(false)
+      setEdit(false)
+    }
+  }
+
+  const handleFieldCancel = () => {
+    if (isAdd) {
+      setRowEditing(false)
+      setEdit(false)
+      handleRemove(index)
+      setAdd(false)
+    } else {
+      setRowEditing(false)
+      setEdit(false)
+    }
+  }
+
+  const handleFieldEdit = () => {
+    setRowEditing(true)
+    setEdit(true)
+  }
+
+  const handleFieldRemove = () => {
+    if (isApiDestroy) {
+      setValue(fieldName.DESTROY, true, { shouldValidate: true })
+      setHidden(true)
+    } else if (isClientDestroy) {
+      setRowEditing(false)
+      setEdit(false)
+      handleRemove(index)
+    } else {
+      setRowEditing(false)
+      setEdit(false)
+    }
   }
 
   return (
     <Fragment>
       <Stack direction="row" spacing={0.5} justifyContent="flex-end">
-        {rowValues?._editing && (
+        {edit && (
           <Fragment>
             <Tooltip title="simpan">
-              <IconButton size="large" onClick={rowValues?.handleSave?.(cellProps) ?? (() => null)}>
-                <CheckIcon fontSize="small" />
+              <IconButton size="large" onClick={handleFieldSave}>
+                <CheckIcon color="success" />
               </IconButton>
             </Tooltip>
             <Tooltip title="batal">
-              <IconButton
-                size="large"
-                onClick={rowValues?.handleDiscard?.(cellProps) ?? (() => null)}
-              >
-                <CloseIcon fontSize="small" />
+              <IconButton size="large" onClick={handleFieldCancel}>
+                <CloseIcon color="warning" />
               </IconButton>
             </Tooltip>
           </Fragment>
         )}
-        {!rowValues?._editing && (
+        {!edit && (
           <Fragment>
             <Tooltip title="ubah">
-              <IconButton size="large" onClick={rowValues?.handleEdit?.(cellProps) ?? (() => null)}>
-                <SvgImage icon={EditIcon} sx={sx.svg} />
+              <IconButton size="large" onClick={handleFieldEdit}>
+                <EditIcon />
               </IconButton>
             </Tooltip>
             <Tooltip title="hapus">
-              <IconButton
-                size="large"
-                onClick={rowValues?.handleRemove?.(cellProps) ?? (() => null)}
-              >
-                <SvgImage
-                  icon={TrashIcon}
-                  sx={{ ...sx.svg, ...(rowValues?._destroy ? { color: 'red' } : {}) }}
-                />
+              <IconButton size="large" onClick={handleFieldRemove}>
+                <TrashIcon />
               </IconButton>
             </Tooltip>
           </Fragment>

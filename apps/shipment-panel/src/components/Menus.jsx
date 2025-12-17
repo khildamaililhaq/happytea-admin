@@ -15,7 +15,7 @@ import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material'
 import { SvgImage, ButtonLink } from '@sanlog/components'
 import { useLocation } from 'react-router-dom'
 import clsx from 'clsx'
-import { ReactComponent as SanlogIcon } from '@assets/sanlog-icon.svg'
+import LogoHappy from '@assets/happytea.png'
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import path from '@config/path'
 
@@ -162,7 +162,8 @@ function useMenuMapper() {
 }
 
 function Menus(props) {
-  const { menus: arrays } = props
+  const { menus } = props
+  const arrays = menus()
   const mapper = useMenuMapper()
   return (
     <Stack sx={sx.menu_container}>
@@ -172,7 +173,7 @@ function Menus(props) {
         alignItems="center"
         justifyContent="space-between"
       >
-        <SanlogIcon width="40px" height="40px" />
+        <img src={LogoHappy} alt="logo" height="40px" />
       </Stack>
       <Stack
         sx={{ pb: 1, pt: 0, justifyContent: 'center', alignItems: 'center', marginBottom: '24px' }}

@@ -1,4 +1,4 @@
 export default {
-  title: 'Plant',
+  title: 'Lini Produksi',
   name: 'plant',
 }

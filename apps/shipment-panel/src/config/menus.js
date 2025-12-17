@@ -5,26 +5,28 @@ import { ReactComponent as TruckIcon } from '@assets/menu/truck.svg'
 import { ReactComponent as FinanceIcon } from '@assets/menu/finance.svg'
 import { ReactComponent as ShipmentIcon } from '@assets/menu/shipment.svg'
 import { ReactComponent as OrderIcon } from '@assets/menu/order-assignment.svg'
+import { useSelector } from 'react-redux'
 
 import path from '@config/path'
 
-let raw = [
+const raw = [
   ['Dashboard', DashboardIcon, path.dashboard, true, 'dasboard.all.index'],
   [
     'Master Data',
     MasterIcon,
     [
-      ['Karyawan', path.masterEmployee, true, 'master.employee.index'],
-      ['Customer', path.masterCustomer, true, 'master.customer.index'],
-      ['Tujuan', path.masterDestination, true, 'master.destination.index'],
-      ['Plant', path.masterPlant, true, 'master.plant.index'],
-      ['Garasi / Pool', path.masterGarage, true, 'master.garage.index'],
-      ['Muatan', path.masterLading, true, 'master.lading.index'],
+      ['Karyawan', path.masterEmployee, true, 'master_data.employee.index'],
+      ['Tujuan', path.masterDestination, false, 'master.destination.index'],
+      ['Lini Produksi', path.masterPlant, true, 'master_data.plant.index'],
+      ['Material & Bahan Baku', path.masterMaterial, true, 'master_data.material.index'],
+      ['Cup & Kemasan', path.masterCup, true, 'master_data.cup.index'],
+      ['Produk', path.masterLading, true, 'master_data.product.index'],
+      ['Varian Produk', path.masterProductVariant, true, 'master_data.product_variant.index'],
       ['Pengguna', path.secureError404, false, 'master.user.index'],
       ['Petugas Lapangan', path.masterFieldOfficer, false, 'master.field_office.index'],
-      ['Role', path.masterRole, true, 'master.role.index'],
+      ['Role', path.masterRole, true, 'master_data.role.index'],
       ['Permission', path.masterPermission, false, 'master.permission.index'],
-      ['Provinsi', path.masterProvince, false, 'master.province.index'],
+      ['Setting', path.setting, true, 'master_data.setting.index'],
       ['Kota', path.masterCity, false, 'master.city.index'],
       ['Kecamatan', path.masterDistrict, false, 'master.district.index'],
       ['Kelurahan', path.masterSubdistrict, false, 'master.village.index'],
@@ -32,24 +34,51 @@ let raw = [
     true,
   ],
   [
-    'Order & Assignment',
+    'Pesanan & Customer',
     OrderIcon,
     [
-      ['Manajemen DO', path.orderManagement, true, 'master.village.index'],
+      ['Pesanan', path.orderManagement, true, 'order_and_customer.order.index'],
+      ['Customer', path.masterCustomer, true, 'order_and_customer.customer.index'],
+      ['Retur', path.retur, true, 'order.retur.index'],
       ['Assignment', path.secureError404, false, 'master.village.index'],
       ['Unfill Order', path.secureError404, false, 'master.village.index'],
     ],
     true,
   ],
   [
-    'Shipment',
+    'Produksi',
     ShipmentIcon,
     [
-      ['Overview', path.secureError404, false, 'shipment.overview.index'],
-      ['Monitoring Shipment', path.secureError404, false, 'shipment.monitoring.index'],
+      ['Batch Produksi', path.batch, true, 'production.batch.index'],
+      ['Produk Stok', path.productStock, true, 'production.product_stock.index'],
       ['Special Case Shipment', path.secureError404, false, 'shipment.special_case.index'],
     ],
-    false,
+    true,
+  ],
+  [
+    'Gudang',
+    ShipmentIcon,
+    [
+      ['Rencana Produksi', path.batchWarehouse, true, 'warehouse.batch.index'],
+      [
+        'Transaksi Stok Material',
+        path.stockTransaction,
+        true,
+        'warehouse.material_transaction.index',
+      ],
+      ['Stock Material', path.stockExisting, true, 'warehouse.material_stock.index'],
+    ],
+    true,
+  ],
+  [
+    'Packing & Pengiriman',
+    ShipmentIcon,
+    [
+      ['Packing', path.packing, true, 'packing_and_delivery.packing.index'],
+      ['Pengambilan', path.picking, true, 'packing_and_delivery.picking.index'],
+      ['Pengiriman', path.delivery, true, 'packing_and_delivery.delivery.index'],
+    ],
+    true,
   ],
   [
     'Truk',
@@ -61,7 +90,7 @@ let raw = [
       ['Maintenance', path.secureError404, false, 'truck.maintenance.index'],
       ['Laporan Truk', path.secureError404, false, 'truck.report.index'],
     ],
-    true,
+    false,
   ],
   [
     'Driver',
@@ -72,7 +101,7 @@ let raw = [
       ['Permintaan Akun Baru', path.driverRequestAccount, true, 'driver.new_account.index'],
       ['Laporan Driver', path.secureError404, false, 'driver.report.index'],
     ],
-    true,
+    false,
   ],
   [
     'Finance',
@@ -88,15 +117,29 @@ let raw = [
   ],
 ]
 
-raw = raw.filter(([, , , active]) => active)
-raw = raw.map((menu) => {
-  const _menu = menu
-  if (Array.isArray(_menu[2])) {
-    _menu[2] = _menu[2].filter(([, , active]) => active)
-  }
+function menus() {
+  const menu_ = raw.filter(([, , , active]) => active)
+  const unfilteredMenu = menu_.map((menu) => {
+    const _menu = menu
+    if (Array.isArray(_menu[2])) {
+      _menu[2] = _menu[2].filter(([, , active]) => active)
+    }
 
-  return _menu
-})
+    return _menu
+  })
 
-const menus = raw
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const availableMenu = useSelector(({ auth }) => auth?.menus ?? false)
+
+  const filteredMenu = unfilteredMenu.map((menu) => {
+    const _menu = menu
+    if (Array.isArray(_menu[2])) {
+      _menu[2] = _menu[2].filter(([, , , permission]) => availableMenu.includes(permission))
+    }
+    return _menu
+  })
+
+  return filteredMenu
+}
+
 export default menus

@@ -128,7 +128,7 @@
     "lint": "eslint --ext .js,.jsx \"./{apps,packages}/**/src/**/*.{js,jsx}\"",
     "lint:fix": "eslint --ext .js,.jsx \"./{apps,packages}/**/src/**/*.{js,jsx}\" --fix",
     "dev": "cross-env SKIP_PREFLIGHT_CHECK=true npm start --workspace=\"apps/shipment-panel\"",
-    "build": "cross-env SKIP_PREFLIGHT_CHECK=true npm run build --workspace=\"apps/shipment-panel\"",
+    "build": "cross-env  DISABLE_ESLINT_PLUGIN=true SKIP_PREFLIGHT_CHECK=true npm run build --workspace=\"apps/shipment-panel\"",
     "server:local": "cd ./apps/shipment-panel/build && serve . -s --cors",
     "server:start": "npx pm2 startOrRestart ecosystem.config.js",
     "server:stop": "npx pm2 stop ecosystem.config.js",

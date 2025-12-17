@@ -54,7 +54,7 @@ function Content(props) {
         <Stack sx={sx.content}>{children}</Stack>
       </Box>
       <Box sx={sx.content_footer}>
-        <Typography sx={sx.content_footer_text}>PT Anugrah Catur Putra Santoso</Typography>
+        <Typography sx={sx.content_footer_text}>CV Rizki Amanah Berkah</Typography>
       </Box>
     </Stack>
   )

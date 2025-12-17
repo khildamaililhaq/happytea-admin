@@ -33,7 +33,7 @@ function Form(props) {
           <Divider />
           <Stack sx={{ p: 2 }} justifyContent="flex-end" direction="row" spacing={2}>
             <Button
-              color="primary"
+              color="secondary"
               variant="contained"
               disableElevation
               type="submit"

@@ -3,9 +3,9 @@
 // import { orderManagement as transactionApi } from '@api'
 
 export function appendAssignmentReducer(state, action) {
-  const { pickups, deliveryOrderOpen, trucks } = state
+  const { pickups, trucks } = state
   const {
-    truck: { id, vin },
+    truck: { id, name, remain, variant },
   } = action.payload
   const newPickups = pickups
   const newTrucks = trucks
@@ -18,37 +18,12 @@ export function appendAssignmentReducer(state, action) {
   }
 
   const pickup = {
-    truck_id: id,
-    vin,
+    order_item_id: id,
+    name,
     _destroy: false,
-    status: 6,
-    total: 0,
-    pickup_plants: [
-      {
-        plant_id: deliveryOrderOpen[0]?.plant_id,
-        estimation_qty: 0,
-      },
-      {
-        plant_id: deliveryOrderOpen[1]?.plant_id,
-        estimation_qty: 0,
-      },
-      {
-        plant_id: deliveryOrderOpen[2]?.plant_id,
-        estimation_qty: 0,
-      },
-      {
-        plant_id: deliveryOrderOpen[3]?.plant_id,
-        estimation_qty: 0,
-      },
-      {
-        plant_id: deliveryOrderOpen[4]?.plant_id,
-        estimation_qty: 0,
-      },
-      {
-        plant_id: deliveryOrderOpen[5]?.plant_id,
-        estimation_qty: 0,
-      },
-    ],
+    qty: remain,
+    remain,
+    variant,
   }
 
   newPickups.push(pickup)
@@ -60,25 +35,10 @@ export function appendAssignmentReducer(state, action) {
 export function setPickupsReducer(state, action) {
   const pickups = []
 
-  action?.payload?.pickups.map((pickup) => {
-    const pickup_plants = []
-
-    pickup?.pickup_plants?.map((pickupPlant) => {
-      pickup_plants.push({
-        id: pickupPlant?.id,
-        plant_id: pickupPlant?.plant_id,
-        estimation_qty: pickupPlant?.estimation_qty || 0,
-      })
-    })
-
+  action?.payload?.delivery_items_attributes.map((pickup) => {
     pickups.push({
-      id: pickup?.id,
-      truck_id: pickup?.truck_id,
-      vin: pickup?.truck?.vin,
       _destroy: false,
-      total: pickup?.total,
-      status: pickup?.status,
-      pickup_plants,
+      ...pickup,
     })
   })
 
@@ -86,8 +46,8 @@ export function setPickupsReducer(state, action) {
 }
 
 export function handleEstimationChangeReducer(state, action) {
-  const { pickupIndex, planPickupIndex, estimation_qty } = action.payload
-  state.pickups[pickupIndex].pickup_plants[planPickupIndex].estimation_qty = estimation_qty
+  const { pickupIndex, qty } = action.payload
+  state.pickups[pickupIndex].qty = qty
 }
 
 export const removeAssignmentReducer = (state, action) => {

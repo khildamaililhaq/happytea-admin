@@ -74,7 +74,7 @@ function ChartCard(props) {
           datasets: [
             {
               data: formatedData.data,
-              backgroundColor: 'rgba(255, 99, 132, 0.5)',
+              Color: 'rgba(255, 99, 132, 0.5)',
               borderWidth: isLine ? 3 : 0,
               cubicInterpolationMode: 'monotone',
             },

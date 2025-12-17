@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet'
 function Header() {
   return (
     <Helmet>
-      <title>SANLOG</title>
+      <title>HAPPYTEA - APPS</title>
     </Helmet>
   )
 }

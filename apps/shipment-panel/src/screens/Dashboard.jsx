@@ -2,19 +2,23 @@
 import { Box, Typography, Card, Stack } from '@mui/material'
 import NotificationButton from '@components/NotificationButton'
 import { SvgImage, MapViewer } from '@sanlog/components'
-import { ReactComponent as DashboardCost } from '@assets/dashboard_cost.svg'
-import { ReactComponent as DashboardRevenue } from '@assets/dashboard_revenue.svg'
-import { ReactComponent as DashboardOrder } from '@assets/dashboard_order.svg'
-// eslint-disable-next-line max-len
-import { ReactComponent as DummyDashboardExpenses } from '@assets/dummy_dashboard_expenses.svg'
-// eslint-disable-next-line max-len
-import { ReactComponent as DummyDashboardRevenue } from '@assets/dummy_dashboard_revenue.svg'
-import { Fragment } from 'react'
+import { Moped, ShoppingBag, Paid, Sell } from '@mui/icons-material'
+import { Fragment, useState } from 'react'
 import LineChart from '@components/LineChart'
 import DoughnutChart from '@components/DoughnutChart'
 import env from '@config/env'
+import { useQuery } from 'react-query'
+import { dashboards } from '@api'
+import ListMaterial from '@screens/Productions/StockExisting/List'
 
 function Dashboard() {
+  const [data, setData] = useState({})
+  useQuery(['dashboard', 'card'], dashboards.card, {
+    onSuccess: ({ data: item }) => setData(item),
+  })
+
+  console.log(data)
+
   return (
     <Fragment>
       <Stack sx={{ p: 2, backgroundColor: (theme) => theme.palette.grey[100] }}>
@@ -26,8 +30,9 @@ function Dashboard() {
             component={Stack}
             spacing={2}
           >
-            <SvgImage icon={DashboardOrder} />
-            <Typography>Total Order</Typography>
+            <SvgImage icon={Sell} color="green" />
+            <Typography>Order Hari Ini :</Typography>
+            <Typography>{data?.order_today}</Typography>
           </Card>
           <Card
             direction="row"
@@ -36,8 +41,9 @@ function Dashboard() {
             component={Stack}
             spacing={2}
           >
-            <SvgImage icon={DashboardRevenue} />
-            <Typography>Total Order</Typography>
+            <SvgImage icon={Sell} color="blue" />
+            <Typography>Order Selesai :</Typography>
+            <Typography>{data?.order_count}</Typography>
           </Card>
           <Card
             direction="row"
@@ -46,21 +52,60 @@ function Dashboard() {
             component={Stack}
             spacing={2}
           >
-            <SvgImage icon={DashboardCost} />
-            <Typography>Total Order</Typography>
+            <SvgImage icon={ShoppingBag} color="green" />
+            <Typography>Produk Terjual :</Typography>
+            <Typography>{data?.item_delivered}</Typography>
+          </Card>
+          <Card
+            direction="row"
+            sx={{ flex: 1, borderRadius: 1, alignItems: 'center', p: 2 }}
+            variant="outlined"
+            component={Stack}
+            spacing={2}
+          >
+            <SvgImage icon={ShoppingBag} color="blue" />
+            <Typography>Produk Terjual Hari Ini:</Typography>
+            <Typography>{data?.item_delivered_today}</Typography>
+          </Card>
+        </Stack>
+        <Stack direction="row" spacing={2}>
+          <Card
+            direction="row"
+            sx={{ flex: 1, borderRadius: 1, alignItems: 'center', p: 2 }}
+            variant="outlined"
+            component={Stack}
+            spacing={2}
+          >
+            <SvgImage icon={Paid} color="green" />
+            <Typography>Pembayaran Hari ini :</Typography>
+            <Typography>{data?.today_payment}</Typography>
+          </Card>
+          <Card
+            direction="row"
+            sx={{ flex: 1, borderRadius: 1, alignItems: 'center', p: 2 }}
+            variant="outlined"
+            component={Stack}
+            spacing={2}
+          >
+            <SvgImage icon={Paid} color="blue" />
+            <Typography>Pembayaran Bulan ini :</Typography>
+            <Typography>{data?.monthly_payment}</Typography>
+          </Card>
+          <Card
+            direction="row"
+            sx={{ flex: 1, borderRadius: 1, alignItems: 'center', p: 2 }}
+            variant="outlined"
+            component={Stack}
+            spacing={2}
+          >
+            <SvgImage icon={Paid} color="red" />
+            <Typography>Piutang :</Typography>
+            <Typography>{data?.os}</Typography>
           </Card>
         </Stack>
         <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
-          <Box sx={{ flex: 1 }}>
-            <SvgImage icon={DummyDashboardExpenses} sx={{ width: '100%' }} />
-          </Box>
-          <Box sx={{ flex: 1 }}>
-            <SvgImage icon={DummyDashboardRevenue} sx={{ width: '100%' }} />
-          </Box>
-        </Stack>
-        <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
-          <DoughnutChart
-            title="Expenses"
+          {/* <DoughnutChart
+            title="Expens"
             isLoading={false}
             data={[
               { date: '2001-10-10', value: 10 },
@@ -70,8 +115,9 @@ function Dashboard() {
               { date: '2001-4-10', value: 20 },
               { date: '2001-10-9', value: 15 },
             ]}
-          />
-          <LineChart
+          /> */}
+          <ListMaterial />
+          {/* <LineChart
             title="Revenue"
             isLoading={false}
             data={[
@@ -82,15 +128,15 @@ function Dashboard() {
               { date: '2001-4-10', value: 20 },
               { date: '2001-10-9', value: 15 },
             ]}
-          />
+          /> */}
         </Stack>
-        <Box sx={{ p: 2 }}>
+        {/* <Box sx={{ p: 2 }}>
           <Typography>Dashboard</Typography>
           <NotificationButton />
         </Box>
         <Box sx={{ backgroundColor: 'blue', height: '400px' }}>
           <MapViewer mapboxApiAccessToken={env.MAPBOX_API_ACCESS_TOKEN} />
-        </Box>
+        </Box> */}
       </Stack>
     </Fragment>
   )

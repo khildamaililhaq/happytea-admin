@@ -1,4 +1,4 @@
-import bgTruck from '@assets/bg-truck.webp'
+import bgTruck from '@assets/bg.png'
 
 const sx = {
   container: {
@@ -6,7 +6,7 @@ const sx = {
     position: 'fixed',
     height: '100%',
     width: '100%',
-    backgroundImage: `url(${bgTruck})`,
+    // backgroundImage: `url(${bgTruck})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
   },
@@ -30,7 +30,7 @@ const sx = {
     position: 'relative',
     maxWidth: '385px',
     opacity: 0.8,
-    minHeight: '396px',
+    minHeight: '450px',
     display: 'flex',
     alignItems: 'center',
   },
@@ -55,9 +55,9 @@ const sx = {
     width: (theme) => theme.spacing(10),
     left: '50%',
     transform: 'translate(-50%)',
-    top: -40,
-    backgroundColor: '#EBEBEB',
-    boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.06)',
+    top: 10,
+    // backgroundColor: '#EBEBEB',
+    // boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.06)',
   },
   forgotPasswordContainer: {
     height: 50,

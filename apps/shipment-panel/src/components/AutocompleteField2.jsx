@@ -10,7 +10,16 @@ import { Controller, useFormContext } from 'react-hook-form'
 import { Typography } from '@mui/material'
 import flat from 'flat'
 
-const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...props }) => {
+const AsyncField = ({
+  name,
+  api,
+  searchKey,
+  label,
+  disabled,
+  getOptionLabel,
+  addedParams,
+  ...props
+}) => {
   const {
     setValue,
     getValues,
@@ -18,7 +27,11 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
   } = useFormContext()
   const [fieldValue, setFieldValue] = useState(null)
   const [options, setOptions] = useState([])
-  const [params, setParams] = useState(null)
+  const [params, setParams] = useState({
+    params: {
+      ...addedParams,
+    },
+  })
 
   const defaultValue = getValues(name)
 
@@ -37,6 +50,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
       params: {
         'searches[0][key]': searchKey,
         'searches[0][value]': e.target.value,
+        ...addedParams,
       },
     })
 
@@ -101,7 +115,16 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
   )
 }
 
-const AutocompleteField = ({ name, api, searchKey, label, disabled, getOptionLabel, rules }) => {
+const AutocompleteField = ({
+  name,
+  api,
+  searchKey,
+  label,
+  disabled,
+  getOptionLabel,
+  rules,
+  addedParams,
+}) => {
   const { control } = useFormContext()
 
   return (
@@ -118,6 +141,7 @@ const AutocompleteField = ({ name, api, searchKey, label, disabled, getOptionLab
             disabled={disabled}
             getOptionLabel={getOptionLabel}
             name={name}
+            addedParams={addedParams}
             {...field}
             {...fieldState}
           />

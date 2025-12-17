@@ -5,21 +5,25 @@ function useDefaultValues() {
   const params = useParams()
   const id = params?.id ?? false
 
-  return useMemo(() => {
-    const values = {
-      name: '',
-      code: '',
-      subdistrict_id: '',
-      address: '',
-      pic: '',
-      plants: [],
-    }
-    return {
-      ...values,
-      ...(id ? { id } : {}),
-      ...(id ? { users: [] } : {}),
-    }
-  }, [id])
+  return useMemo(
+    () => () => {
+      const values = {
+        name: '',
+        date_of_join: '',
+        customer_category: '',
+        address: '',
+        referral_code: '',
+        phone_number: '',
+        photo: '',
+        has_user: false,
+      }
+      return {
+        ...values,
+        ...(id ? { id } : {}),
+      }
+    },
+    [id]
+  )
 }
 
 export default useDefaultValues

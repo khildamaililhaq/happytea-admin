@@ -1,4 +1,4 @@
-//
+/* eslint-disable no-unused-vars */
 import { Stack, Typography } from '@mui/material'
 import { Fragment, memo } from 'react'
 import { useTable, usePagination, useSortBy } from 'react-table'
@@ -8,16 +8,21 @@ import useTableQuery from '@lib/useTableQuery'
 import CreateButton from '@components/CreateButton'
 import TableFooter from '@components/TableFooter'
 import usePerPage from '@lib/usePerPage'
-import useSortQuery from '@lib/useSortQuery'
-//
 import StyledPaper from '@components/StyledPaper'
+import { useFilterParams } from '@components/FilterButton'
+import useSortQuery from '@lib/useSortQuery'
 import config from './config'
 import useColumns from './useColumns'
 import useData from './useData'
 import Search from './Search'
 
+import Filter from './Filter'
+
 function List() {
-  const result = useTableQuery([config.name, 'list'], api, { includes: ['subdistrict'] })
+  const filters = useFilterParams()
+  const result = useTableQuery([config.name, 'list'], api, {
+    includes: ['user'],
+  })
 
   const { isLoading, isFetching } = result
 
@@ -68,6 +73,7 @@ function List() {
             loading={isLoading}
             selectable={false}
             sortable
+            FilterComponent={Filter}
           />
           <TableFooter
             totalPage={meta?.total_page}

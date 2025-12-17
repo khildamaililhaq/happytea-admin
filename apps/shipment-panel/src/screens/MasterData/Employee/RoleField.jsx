@@ -1,8 +1,8 @@
 import { TextField as MuiTextField, MenuItem } from '@mui/material'
-import { memo, useMemo } from 'react'
+import { memo, Fragment, useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import { useQuery } from 'react-query'
-import { role as api } from '@api'
+import { enums as api } from '@api'
 
 function useRenderOptions() {
   return useMemo(() => {
@@ -18,19 +18,11 @@ function useRenderOptions() {
 }
 
 function usePositionEnums() {
-  const { data, isSuccess } = useQuery('role_options', () =>
-    api.index({
-      params: {
-        filters: [{ key: 'name', value: 'Driver, Customer, Field Officer', where: 'not_in' }],
-      },
-    })
-  )
-  const enums = useMemo(() => {
-    return isSuccess ? data?.data?.data?.map?.(({ id, name }) => [id, name]) : []
-  }, [data, isSuccess])
+  const { data } = useQuery(['option-employee-role'], () => api.roles())
+  const enums = useMemo(() => (data?.data ? Object.entries(data?.data ?? {}) : []), [data])
 
   const toLabel = useMemo(
-    () => (key) => enums.find(([keyString]) => keyString === key)?.[1],
+    () => (key) => enums.find(([keyString]) => keyString === key)?.[1] ?? '',
     [enums]
   )
 
@@ -40,30 +32,26 @@ function usePositionEnums() {
   }
 }
 
-function RoleField() {
-  const name = 'user.role_id'
+function Position() {
+  const name = 'role_id'
   const { register, control } = useFormContext()
   const renderOptions = useRenderOptions()
 
   const { enums: options } = usePositionEnums()
-  const fields = register(name)
+  const fields = register('role_id')
   const value = useWatch({ control, name })
 
   return (
-    <MuiTextField
-      label="Role"
-      size="small"
-      fullWidth
-      select
-      {...fields}
-      value={options?.length ? value ?? '' : ''}
-    >
-      <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
-        Role
-      </MenuItem>
-      {options.map(renderOptions)}
-    </MuiTextField>
+    <Fragment>
+      <MuiTextField label="Role" size="small" fullWidth select {...fields} value={value ?? ''}>
+        <MenuItem sx={{ '&': { color: 'rgba(0, 0, 0, 0.38)' } }} value="">
+          Role
+        </MenuItem>
+        {options.map(renderOptions)}
+      </MuiTextField>
+    </Fragment>
   )
 }
 
-export default memo(RoleField)
+export { usePositionEnums }
+export default memo(Position)

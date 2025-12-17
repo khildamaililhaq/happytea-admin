@@ -33,6 +33,9 @@ const serialize = (obj, options = {}, formData = new FormData(), key) => {
   }
   //
   if (isUndefined(obj)) {
+    if (key === 'default_driver_id') {
+      return formData.append(key, '')
+    }
     return formData
   }
   if (isNull(obj)) {

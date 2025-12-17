@@ -1,15 +1,14 @@
 import { createTheme } from '@mui/material/styles'
-import { red } from '@mui/material/colors'
 import { idID } from '@mui/material/locale'
 
 const theme = createTheme(
   {
     palette: {
       primary: {
-        main: red[800],
+        main: '#F034FF',
       },
       success: {
-        main: '#4CAF50',
+        main: '#43FF34',
         contrastText: '#ffffff',
       },
       warning: {

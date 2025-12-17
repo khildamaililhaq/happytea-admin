@@ -44,7 +44,7 @@ const TextFieldNumber = ({
       onValueChange={handleValueChange}
       inputRef={ref}
       customInput={MuiTextField}
-      fullWidth
+      width
       size="small"
       helperText={flattenErrors[`${name}.message`]}
       error={flattenErrors[`${name}.message`]}

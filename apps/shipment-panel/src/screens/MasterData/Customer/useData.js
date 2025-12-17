@@ -1,3 +1,4 @@
+//
 import { useMemo } from 'react'
 import { customer as api } from '@api'
 import useDestroyHandler from '@lib/useDestroyHandler'
@@ -14,7 +15,7 @@ function useData(data) {
 
   return useMemo(
     () =>
-      (data ?? [])?.map?.((datum) => ({
+      (data ?? [])?.map((datum) => ({
         ...datum,
         handleDestroy: handleDestroy(datum?.id),
       })),

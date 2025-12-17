@@ -9,7 +9,16 @@ import { useQuery } from 'react-query'
 import { Controller, useFormContext } from 'react-hook-form'
 import { Typography } from '@mui/material'
 
-const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...props }) => {
+const AsyncField = ({
+  name,
+  api,
+  searchKey,
+  label,
+  disabled,
+  getOptionLabel,
+  addedParams,
+  ...props
+}) => {
   const {
     setValue,
     getValues,
@@ -38,6 +47,7 @@ const AsyncField = ({ name, api, searchKey, label, disabled, getOptionLabel, ...
       params: {
         'searches[0][key]': searchKey,
         'searches[0][value]': e.target.value,
+        ...addedParams,
       },
     })
 

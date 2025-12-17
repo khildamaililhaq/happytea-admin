@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { useQuery } from 'react-query'
-import { permission as api } from '@api'
+import { orderManagement as api } from '@api'
 
 import {
   Table,
@@ -60,64 +60,14 @@ const sx = {
   },
 }
 
-function useSelect() {
-  return useCallback((result) => {
-    let rows
-    try {
-      rows = result.data.data.reduce((prev, curr) => {
-        const { id: permission_id, name: permission_name, title: permission_title } = curr
-        let next = prev
-        const split = permission_name.split('.')
-        const permission = split[split.length - 1]
-        const group_title = permission_title.split(' ').slice(1).join(' ')
-        const group = split.slice(0, split.length - 1).join('.')
-        const index = prev.findIndex((item) => item.group === group)
-        if (index !== -1) {
-          next[index] = {
-            ...next[index],
-            permissions: {
-              ...next[index]?.permissions,
-              [permission]: {
-                id: permission_id,
-                title: permission_title,
-                name: permission_name,
-              },
-            },
-          }
-        } else {
-          next = next.concat([
-            {
-              group_title,
-              group,
-              permissions: {
-                [permission]: { id: permission_id, name: permission_name, title: permission_title },
-              },
-            },
-          ])
-        }
-        return next
-      }, [])
-    } catch (e) {
-      rows = []
-    }
-    return {
-      ...result.data,
-      rows,
-    }
-  }, [])
-}
-
 function useIsChecked() {
   const { control } = useFormContext()
-  const values = useWatch({ control, defaultValue: { permissions: [] } })
-  const { permissions } = values
-  const names = useMemo(
-    () => permissions?.map((permission) => permission.name) ?? [],
-    [permissions]
-  )
+  const values = useWatch({ control, defaultValue: { items: [] } })
+  const { items } = values
+  const names = useMemo(() => items?.map((permission) => permission.name) ?? [], [items])
   return useCallback(
     (permission) => {
-      const val = names.includes(permission.name)
+      const val = names.includes(permission)
       return val
     },
     [names]
@@ -126,7 +76,7 @@ function useIsChecked() {
 
 const useHandleChange = () => {
   const { getValues, setValue } = useFormContext()
-  const permissions = getValues('permissions')
+  const permissions = getValues('items')
   return useCallback(
     (permission) => () => {
       let next = permissions
@@ -137,7 +87,7 @@ const useHandleChange = () => {
         next = next.filter((item) => item?.name !== permission?.name)
       }
       next = next.map(({ id, name }) => ({ id, name }))
-      setValue('permissions', next)
+      setValue('items', next)
     },
     [permissions, setValue]
   )
@@ -146,21 +96,16 @@ const useHandleChange = () => {
 function PermissionFields() {
   const isChecked = useIsChecked()
 
-  const select = useSelect()
   const handleChange = useHandleChange()
   const { isSuccess, data, isLoading, isFetching } = useQuery(
     ['permission-field', 'list'],
-    async () =>
-      api.index({
-        params: {
-          page: 1,
-          limit: 1000,
-        },
-      }),
+    api.permission,
     {
-      select,
+      // select,
     }
   )
+
+  const datas = data?.data || []
 
   return (
     <Stack direction="column" spacing={2}>
@@ -174,39 +119,29 @@ function PermissionFields() {
               <TableCell colSpan={2} sx={{ ...sx.tableCell, ...sx.tableCellHead }}>
                 Nama Permission
               </TableCell>
-              <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>Buat</TableCell>
-              <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>Lihat</TableCell>
-              <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>Ubah</TableCell>
-              <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>Hapus</TableCell>
+              <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>Cek</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {isSuccess &&
-              data.rows.map((item) => (
+              datas.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell sx={{ ...sx.tableCell, ...sx.tableCellSwitch }}>
-                    <Tooltip title={item.permissions.index.title}>
-                      <Switch
-                        checked={isChecked(item.permissions.index)}
-                        onChange={handleChange(item.permissions.index)}
+                  <TableCell sx={{ ...sx.tableCell }}>
+                    <Typography>{item?.description}</Typography>
+                  </TableCell>
+                  <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>
+                    {item?.group_title}
+                  </TableCell>
+                  <TableCell sx={sx.tableCell}>
+                    <Tooltip title={item?.name}>
+                      <Checkbox
+                        color="success"
+                        disabled={isLoading || isFetching}
+                        checked={isChecked(item?.name)}
+                        onChange={handleChange(item)}
                       />
                     </Tooltip>
                   </TableCell>
-                  <TableCell sx={{ ...sx.tableCell, ...sx.tableCellHead }}>
-                    {item.group_title}
-                  </TableCell>
-                  {['store', 'show', 'update', 'destroy'].map((action) => (
-                    <TableCell sx={sx.tableCell}>
-                      <Tooltip title={item.permissions[action].title}>
-                        <Checkbox
-                          color="success"
-                          disabled={isLoading || isFetching}
-                          checked={isChecked(item.permissions[action])}
-                          onChange={handleChange(item.permissions[action])}
-                        />
-                      </Tooltip>
-                    </TableCell>
-                  ))}
                 </TableRow>
               ))}
           </TableBody>

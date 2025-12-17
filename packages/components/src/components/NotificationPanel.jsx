@@ -18,38 +18,49 @@ import { ScrollBox } from '@sanlog/components'
 import { usePopupState } from 'material-ui-popup-state/hooks'
 import dayjs from 'dayjs'
 import parse from 'html-react-parser'
-import { useHistory, useLocation } from 'react-router-dom'
+import { useHistory, useLocation, Redirect } from 'react-router-dom'
+import { useQuery, useMutation, useQueryClient } from 'react-query'
+import { notification } from '@api'
 
 const path = {
   notification: '/',
 }
 
-function useNotification() {
+function useNotification(data) {
   return useMemo(
     () => ({
       hydrated: true,
-      list: [],
-      totalCount: 0,
-      unreadCount: 0,
-      readOneNotification: () => {},
+      list: data?.data,
+      totalCount: data?.meta?.total_data,
+      unreadCount: data?.meta?.unread_count,
+      readOneNotification: ({ url }) => <Redirect to={`app/${url}`} />,
     }),
-    []
+    [data]
   )
 }
 
 function NotificationPanel(props) {
+  const client = useQueryClient()
+  const fn = (id) => notification?.show?.(id)
+
+  const mutation = useMutation(fn)
+  const { mutate } = mutation
+  const { data } = useQuery(['notification'], notification.index, { refetchInterval: 120000 })
   const { icon: IconComponent } = props
   const { anchorEl, isOpen, open, close } = usePopupState({
     variant: 'popper',
     popupId: 'notification-menu',
   })
-  const { hydrated, list, totalCount, unreadCount, readOneNotification } = useNotification()
+  // eslint-disable-next-line max-len
+  const { hydrated, list, totalCount, unreadCount } = useNotification(data?.data)
 
   const { pathname } = useLocation()
   const history = useHistory()
 
   function handleClickNotif(item) {
-    readOneNotification(item.id)
+    mutate(item?.id)
+    client.invalidateQueries('notification')
+    history.push(item?.url)
   }
   function handleReadAllNotif() {}
 
@@ -131,7 +142,7 @@ function NotificationPanel(props) {
                         }}
                         sx={{
                           '&': {
-                            backgroundColor: !item.is_read ? '#FFEAED' : '#FFFFFF',
+                            backgroundColor: !item.is_open ? '#FFEAED' : '#FFFFFF',
                           },
                         }}
                       >
@@ -151,7 +162,7 @@ function NotificationPanel(props) {
                                   fontWeight: 600,
                                 }}
                               >
-                                {item.subject}
+                                {item.header}
                               </Typography>
                             </Fragment>
                           }

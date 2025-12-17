@@ -7,7 +7,6 @@ import useMapToDefault from '@lib/useMapToDefault'
 import useUpdateHandler from '@lib/useUpdateHandlerNoTransform'
 import FormActionButton from '@components/FormActionButton'
 import FormContainer from '@components/FormContainer'
-import { useTemporaryHandler } from '@lib/rolePermission'
 import useResolver from './useResolver'
 import useDefaultValues from './useDefaultValues'
 import config from './config'
@@ -21,10 +20,9 @@ function Edit() {
   const resolver = useResolver()
 
   // const { update: apiUpdate } = api
-  const temporaryHandler = useTemporaryHandler()
 
   const { handler: handleUpdate, isLoading: isLoadingUpdate } = useUpdateHandler(
-    temporaryHandler,
+    api.update,
     `Anda Akan Mengubah ${config.title}`,
     defaultValues
   )
@@ -36,7 +34,7 @@ function Edit() {
   const { id } = useParams()
 
   const showFn = (_id) => async () =>
-    (await api?.show?.(_id, { params: { includes: ['permissions'] } }))?.data ?? null
+    (await api?.show?.(_id, { params: { includes: ['items'] } }))?.data ?? null
 
   useQuery([config.name, 'show', { id }], showFn(id), {
     onSuccess: (values) => {
@@ -46,7 +44,7 @@ function Edit() {
 
   return (
     <FormContainer methods={methods} onSubmit={handleUpdate(id)} title={`Ubah ${config.title}`}>
-      <Fields disabled={isLoadingUpdate} />
+      <Fields disabled={isLoadingUpdate} isCreate />
       <FormActionButton />
     </FormContainer>
   )

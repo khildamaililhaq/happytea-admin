@@ -8,7 +8,8 @@ function useDefaultValues() {
   return useMemo(() => {
     const values = {
       name: '',
-      permissions: [],
+      items: [],
+      perm: [],
     }
     return {
       ...values,

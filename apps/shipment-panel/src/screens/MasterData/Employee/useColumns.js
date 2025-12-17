@@ -1,19 +1,20 @@
 import { useMemo } from 'react'
 import ActionCell from '@components/ActionCell'
-import { usePositionEnums } from '@components/PositionField'
+import { enums } from '@api'
+import { labelling } from '@components/SelectField'
 
 const useColumns = () => {
   const columns = useMemo(
     () => [
       { id: 'name', Header: 'Name', accessor: 'name' },
-      { Header: 'NIP', accessor: 'nip' },
+      { Header: 'KTP', accessor: 'identity_number' },
       { Header: 'HP', accessor: 'phone_number' },
-      { Header: 'Email', accessor: 'email' },
-      { Header: 'Role', accessor: 'user.role.name', disableSortBy: true },
+      { Header: 'Plant', accessor: 'plant.name' },
+      { Header: 'Role', accessor: 'role.name', disableSortBy: true },
       {
         Header: 'Jabatan',
         accessor: 'position',
-        Cell: ({ value }) => usePositionEnums().toLabel(value),
+        Cell: ({ value }) => labelling(enums.employee_positions, value),
       },
       { id: '_', Header: '', Cell: ActionCell, disableSortBy: true },
     ],

@@ -46,7 +46,7 @@ function useHandleChange(args) {
 }
 
 function DateField(props) {
-  const { name, label } = props
+  const { name, label, ...restProp } = props
   const { control, register } = useFormContext()
   const field = register(name)
   const { ref } = field
@@ -65,6 +65,7 @@ function DateField(props) {
           renderInput={renderInput}
           inputRef={inputRef}
           onChange={handleChange}
+          {...restProp}
         />
       )}
     </ClassNames>

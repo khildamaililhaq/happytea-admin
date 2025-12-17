@@ -11,7 +11,7 @@ function CreateButton(props) {
   return (
     <ButtonLink
       disableElevation
-      color="success"
+      color="secondary"
       variant="contained"
       startIcon={<SvgImage icon={AddIcon} sx={{ color: '#ffffff', width: 24, height: 24 }} />}
       to={`${path}/create`}

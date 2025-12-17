@@ -15,6 +15,7 @@ import config from './config'
 import useDefaultValues from './useDefaultValues'
 import useResolver from './useResolver'
 import sx from './sx'
+import serializer from './serializer'
 
 function Edit() {
   //
@@ -56,24 +57,10 @@ function Edit() {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(handleUpdate())}>
+      <form onSubmit={methods.handleSubmit(handleUpdate(id))}>
         <Typography sx={{ fontWeight: 'bold', fontSize: '24px' }}>Ubah {config.title}</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} sm={12} md={4} lg={4} xl={4}>
-            <Box sx={sx.mapStyles}>
-              <LonLatPicker longName="long" latName="lat" />
-              <Stack direction="row" alignItems="center">
-                <ListItemText
-                  primary="Status Tujuan"
-                  secondary="Menonaktifkan ini akan membuat data tujuan tidak dapat digunakan"
-                  sx={sx.listItemText}
-                  primaryTypographyProps={{ sx: sx.textPrimary }}
-                />
-                <FieldSwitch name="is_active" />
-              </Stack>
-            </Box>
-          </Grid>
-          <Grid item xs={12} sm={12} md={8} lg={8} xl={8}>
+          <Grid item xs={12} sm={12} md={12} lg={12} xl={12}>
             <Box sx={sx.paperStyles}>
               <Fields disabled={isLoadingUpdate} />
               <FormActionButton />
